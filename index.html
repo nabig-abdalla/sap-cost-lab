@@ -268,7 +268,7 @@ select.inp{font-family:var(--f-body);direction:rtl;text-align:right}
 @media (max-width:980px){.ledger{border-inline-start:0;border-top:1px solid var(--sim-line)}}
 .ledger h4{margin:0;font:600 13px/1.2 var(--f-body);color:#4c535b}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:500 11.5px/1 var(--f-mono);padding:5px 7px;border-radius:3px;background:#ffffff;border:1px solid var(--sim-line);color:var(--fg2)}
+.chip{font:600 11.5px/1 var(--f-body);padding:5px 7px;border-radius:3px;background:#ffffff;border:1px solid var(--sim-line);color:var(--fg2)}
 .chip.on{border-color:var(--head);color:var(--head)}
 .lines{display:grid;gap:6px;font-size:13.5px}
 .lines .ln{display:grid;grid-template-columns:1fr auto;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--sim-line)}
@@ -330,22 +330,179 @@ select.inp{font-family:var(--f-body);direction:rtl;text-align:right}
 .foot a{color:var(--muted);text-decoration:none}
 .foot a:hover{color:var(--fg)}
 .foot .mono{direction:ltr;unicode-bidi:isolate}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:70;background:var(--head);color:#fff;padding:8px 12px;border-radius:4px}.skip:focus{top:8px}
 .toast{position:fixed;z-index:50;bottom:calc(70px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--head);color:#ffffff;border:1px solid var(--head);padding:9px 14px;border-radius:10px;font-size:14px}
+
+/* ===== واجهة مستوحاة من أنماط تطبيقات الأعمال: Shell Bar، Launchpad، Object Page، ALV ===== */
+.sro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.shell{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:1px solid var(--line2)}
+.shb{display:flex;align-items:center;gap:12px;min-height:56px}
+.shell .brand{flex:none}
+.shell::after{content:"";position:absolute;bottom:-1px;inset-inline-start:0;height:2px;width:var(--pgw,0%);background:var(--accent);display:none}
+.shell .nav{display:flex;gap:0;margin-inline-start:4px;align-items:center}
+.shell .nav a{padding:17px 10px 15px;border-radius:0;font-size:14px;color:var(--fg2);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.shell .nav a:hover{background:transparent;color:var(--head);border-bottom-color:var(--line2)}
+.shell .nav a.on{background:transparent;color:var(--head);font-weight:600;border-bottom-color:var(--head);box-shadow:none}
+.shell .nav .sep{width:1px;height:18px;background:var(--line2);margin-inline:6px}
+.cmdw{position:relative;margin-inline-start:auto;flex:0 1 300px;min-width:0}
+.cmd{width:100%;min-height:36px;border:1px solid var(--line2);border-radius:4px;background:var(--bg);padding:6px 10px;font:400 14px var(--f-body);color:var(--fg)}
+.cmd:focus{outline:2px solid var(--accent);outline-offset:0;background:#fff}
+ul.srl,#sr{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:45;list-style:none;margin:0;padding:4px 0;background:#fff;border:1px solid var(--line2);border-radius:4px;max-height:min(60vh,420px);overflow-y:auto;min-width:min(340px,calc(100vw - 32px))}
+#sr .srg{padding:8px 12px 4px;font-size:12px;font-weight:600;color:var(--muted)}
+#sr .sri{padding:8px 12px;cursor:pointer;display:grid;gap:2px}
+#sr .sri b{font-weight:600;color:var(--head);font-size:14px}
+#sr .sri span{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+#sr .sri.on,#sr .sri:hover{background:var(--accent-soft)}
+.pg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--fg2);white-space:nowrap}
+.pgm{display:inline-block;width:64px;height:4px;background:var(--line);border-radius:2px;overflow:hidden;vertical-align:middle}
+.pgm i{display:block;height:100%;background:var(--accent)}
+.pgt{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.mpb,.icb{border:1px solid var(--line2);background:var(--surface);border-radius:4px;min-height:36px;padding:4px 10px;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--fg2)}
+.mpb:hover,.icb:hover{border-color:var(--head);color:var(--head)}
+.icb{display:none}
+#startbtn{min-height:36px;white-space:nowrap}
+.shell .subnav{display:none}
+@media (max-width:1440px){.shell .nav{display:none}.shell .subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+  .shell .subnav::-webkit-scrollbar{display:none}
+  .shell .subnav a{flex:none;padding:5px 11px;border:1px solid var(--line2);border-radius:4px;text-decoration:none;font-size:13.5px;color:var(--fg2)}
+  .shell .subnav a.on{border-color:var(--head);color:#fff;background:var(--head)}}
+@media (max-width:760px){
+  .shb{flex-wrap:wrap;gap:8px;min-height:52px;padding-block:8px}
+  .brand small{display:none}
+  .icb{display:inline-block;margin-inline-start:auto}
+  .cmdw{display:none;order:9;flex:1 1 100%}
+  .shell.srch .cmdw{display:block}
+  .mpb{display:none}
+  .pg{display:none}
+  .shell::after{display:block}
+  .shb{flex-wrap:wrap}
+  #startbtn{padding:6px 10px;font-size:13.5px}
+  .icb{margin-inline-start:auto}
+}
+/* page header */
+.phd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:-28px}
+.back{border:1px solid var(--line2);background:var(--surface);border-radius:4px;padding:5px 12px;min-height:36px;font-size:13.5px;cursor:pointer;color:var(--head)}
+.back:hover{border-color:var(--head)}
+.bc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);min-width:0}
+.bc a{color:var(--accent);text-decoration:none}.bc a:hover{text-decoration:underline}
+.bc [aria-current]{color:var(--fg)}
+/* launchpad */
+.grp{gap:12px}
+.gh{font:600 15px/1.4 var(--f-body);color:var(--fg2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.tile{display:grid;grid-template-rows:auto 1fr auto;gap:6px;min-height:148px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);transition:border-color .15s;min-width:0}
+.tile:hover{border-color:var(--head)}
+.tile .tt{font:600 15px/1.45 var(--f-body);color:var(--head)}
+.tile .ts{font-size:13px;color:var(--muted);overflow-wrap:anywhere;line-height:1.5}
+.tile .ts .en{font-size:12px}
+.tile .tf{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--fg2);flex-wrap:wrap}
+.tile .kpi{font:500 26px/1 var(--f-mono);color:var(--head)}
+.tile.pri{border-color:var(--head);border-top-width:3px}
+@media (max-width:420px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:132px;padding:12px}}
+.hero .simwarn{margin-top:4px}
+/* object status */
+.ost{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:3px;white-space:nowrap}
+.ost.ok{color:var(--good);background:var(--good-soft)}
+.ost.part{color:var(--warn);background:var(--warn-soft)}
+.ost.none{color:var(--fg2);background:var(--surface2)}
+/* object page */
+.op{gap:32px}
+.oph{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:16px}
+.ophm{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ophm h1{font-size:clamp(24px,4.4vw,36px)}
+.attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0}
+.attrs div{display:grid;gap:2px}
+.attrs dt{font-size:12.5px;color:var(--muted)}
+.attrs dd{margin:0;font-weight:500;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.anch{position:sticky;top:calc(var(--shell-h,56px) + env(safe-area-inset-top,0px));z-index:20;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line2);margin-top:-12px}
+.anch::-webkit-scrollbar{display:none}
+.anch button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font-size:14px;color:var(--fg2);cursor:pointer;min-height:44px}
+.anch button:hover{color:var(--head);border-bottom-color:var(--line2)}
+section[id^="sec-"]{scroll-margin-top:calc(var(--shell-h,56px) + 56px)}
+.fav.on{color:var(--warn);border-color:#e1d3ae}
+/* ALV */
+.alv{border:1px solid var(--line2);border-radius:4px;background:var(--surface);min-width:0}
+.alvbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line2);background:var(--surface2)}
+.alvbar b{color:var(--head);font-weight:600}
+.alvt{overflow-x:auto}
+.alv table{font-size:14px}
+.alv th{background:var(--surface2);border-bottom:1px solid var(--line2);padding:0;white-space:nowrap}
+.alv th:not(:has(button)){padding:9px 12px}
+.alv th .srt{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 12px;cursor:pointer;font-weight:600;color:var(--fg2)}
+.alv th .srt:hover{color:var(--head)}
+.alv th .srt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.alv th .srt span{color:var(--muted);font-size:11px}
+.alv td{border-bottom:1px solid var(--line)}
+.alv tbody tr:hover td{background:#fafaf8}
+.alv td a{color:var(--accent);text-decoration:none}.alv td a:hover{text-decoration:underline}
+.alv td .sub{display:block;font-size:12.5px;margin-top:2px}
+.alv td.n{font-family:var(--f-mono);white-space:nowrap}
+@media (max-width:640px){
+  .alv table.stk thead{display:none}
+  .alv table.stk tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .alv table.stk td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}
+  .alv table.stk td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:12.5px;font-family:var(--f-body)}
+  .alv table.stk td.empty{padding-inline-start:0}.alv table.stk td.empty::before{display:none}
+}
+/* fields + F4 */
+.inpw{display:flex;align-items:stretch;min-width:0;max-width:100%}
+.inpw .inp{border-start-end-radius:0;border-end-end-radius:0;min-width:0;flex:1}
+.f4{border:1px solid var(--line2);border-inline-start:0;background:#e3e7eb;color:var(--head);font:500 12px var(--f-mono);padding:0 10px;border-start-end-radius:4px;border-end-end-radius:4px;cursor:pointer;min-width:40px}
+.f4:hover{background:#d6dbe1}
+.cbar .inpw{max-width:190px}
+/* guide */
+.guide{background:#fff;border:1px solid var(--sim-line);border-inline-start:3px solid var(--accent);border-radius:3px;padding:10px 12px;display:grid;gap:6px;font-size:14.5px}
+.guide .gtop{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.guide .gtop b{font-size:13px;color:var(--accent)}
+.hints{margin:0;padding-inline-start:18px;color:var(--warn);font-size:14px;display:grid;gap:4px}
+.lnk{all:unset;cursor:pointer;color:var(--accent);font-size:13.5px;text-decoration:underline;justify-self:start}
+.lnk:focus-visible{outline:2px solid var(--accent)}
+.ftb{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--sim-line);padding-top:12px}
+.simtabs{align-items:center}.simtabs .grow{flex:1}
+.status{align-items:center}.status .stx{flex:1;min-width:0}
+.mpbtn{border:1px solid var(--sim-line);background:#fff;border-radius:3px;padding:4px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap;color:var(--fg2)}
+.mpbtn:hover{border-color:var(--head)}
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:60;background:rgba(36,39,44,.35);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlgc{background:#fff;border:1px solid var(--line2);border-radius:6px;width:min(520px,100%);max-height:min(80vh,640px);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.dlgh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2);background:var(--surface2)}
+.dlgh h3{font:600 16px/1.4 var(--f-body)}
+.x{border:1px solid var(--line2);background:#fff;border-radius:4px;width:36px;height:36px;cursor:pointer}
+.dlgb{padding:14px 16px;overflow-y:auto;display:grid;gap:12px;align-content:start}
+.vhl,.mpl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vhi{width:100%;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:start;border:1px solid var(--line2);background:#fff;border-radius:4px;padding:10px 12px;cursor:pointer;min-height:44px}
+.vhi:hover,.vhi:focus{border-color:var(--head);background:var(--accent-soft)}
+.vhi b{color:var(--head)}
+.mpl li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mpl .ic{font:600 11px/1 var(--f-mono);border-radius:3px;padding:4px 6px}
+.mpl .ok .ic{background:var(--good-soft);color:var(--good)}.mpl .err .ic{background:var(--bad-soft);color:var(--bad)}.mpl .info .ic{background:var(--cool-soft);color:var(--cool)}
+.mpl time{font-size:12px;color:var(--muted)}
+.keys td{padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px}
+kbd{font:500 12px var(--f-mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:3px;padding:1px 6px;background:#fff}
+@media (max-width:640px){.dlg{place-items:end stretch;padding:0}.dlgc{width:100%;border-radius:8px 8px 0 0;max-height:85vh}}
 </style>
 </head>
 <body>
 <script>document.documentElement.lang="ar";document.documentElement.dir="rtl"</script>
-<header class="top">
-  <div class="wrap">
+<button class="skip" data-jump="app">تخطَّ إلى المحتوى</button>
+<header class="shell" id="shell">
+  <div class="wrap shb">
     <a class="brand" href="#home" aria-label="CMA in Action، الصفحة الرئيسية"><span class="mark">CiA</span><span><b>CMA in Action</b><small>محاسبة التكاليف الصناعية في SAP S/4HANA</small></span></a>
-    <nav class="nav" id="nav" aria-label="التنقل"></nav>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي"></nav>
+    <div class="cmdw"><input id="cmd" class="cmd" type="search" role="combobox" placeholder="ابحث أو اكتب رمز معاملة   /" aria-label="بحث في الدروس والقاموس ورموز المعاملات" aria-controls="sr" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false"><ul id="sr" role="listbox" aria-label="نتائج البحث" hidden></ul></div>
+    <button class="icb" data-search="1" aria-label="بحث أو رمز معاملة">بحث</button>
+    <span class="pg" id="pg" role="img"></span>
+    <button class="mpb" id="mpb" data-mp="1" aria-haspopup="dialog">الرسائل</button>
+    <a class="btn pri sm" id="startbtn" href="#intro">ابدأ التدريب</a>
   </div>
   <nav class="subnav" id="subnav" aria-label="التنقل"></nav>
 </header>
 <main id="app" tabindex="-1"></main>
 <footer class="foot" id="foot"></footer>
 <details class="cc" id="cc"></details>
-<div class="toast" id="toast" hidden></div>
+<div class="dlg" id="dlg" hidden></div>
+<div class="toast" id="toast" hidden role="status"></div>
 
 <script>
 const D = {"REVIEWED":"2026-12-16","VIDEO_SOON":"قريبًا: شرح عملي بالفيديو على برنامج SAP","SRC":{"S1":["SAP Learning · Discussing the Universal Journal","https://learning.sap.com/courses/outlining-cost-management-and-profitability-analysis/discussing-the-concept-of-the-universal-journal_f62cf151-5562-44f5-8ff6-df16fb232e94","SAP S/4HANA"],"S2":["SAP Learning · Defining General Ledger Account Types","https://learning.sap.com/courses/defining-general-ledger-master-records/defining-general-ledger-account-types","SAP S/4HANA"],"S3":["SAP Learning · Managing Master Data (Cost Center and Internal Order Accounting)","https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/managing-master-data-2","SAP S/4HANA"],"S4":["SAP Learning · Planning on Cost Centers and Internal Orders","https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/planning-on-cost-centers-and-internal-orders","SAP S/4HANA · التخطيط بدفاتر Analysis"],"S5":["SAP Learning · Defining the Quantity Structure","https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/defining-the-quantity-structure","SAP S/4HANA · Product Cost Planning"],"S6":["SAP Learning · Creating Single-Level Cost Estimates","https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/creating-single-level-cost-estimates","SAP S/4HANA · Product Cost Planning"],"S7":["SAP Learning · Understanding Mark and Release","https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/understanding-mark-and-release","SAP S/4HANA · مؤشر السعر S"],"S8":["SAP Learning · Outlining the MTS Production Process Steps","https://learning.sap.com/courses/explaining-scenarios-in-production-accounting/outlining-the-mts-production-process-steps_bb95bf39-7d88-429c-ad78-00b67605fa9d","إنتاج للمخزون بأمر إنتاج · نطاق 3F0 المرتبط بالأحداث، والنطاق القديم BEI"],"S9":["SAP Learning · Recalling the Cost Objects used in Lot-based Production Processes","https://learning.sap.com/courses/detailing-production-accounting-by-order/recalling-the-cost-objects-used-in-lot-based-production-processes-make-to-stock-scenario_ed5967e2-223c-49c4-98a8-bd52e53a28c1","إنتاج بالدفعات للمخزون"],"S10":["SAP Learning · Using Process Orders","https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/using-process-orders","SAP S/4HANA · Cost Object Controlling"],"S11":["SAP Learning · Performing Variance Calculation","https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/performing-variance-calculation","SAP S/4HANA · Cost Object Controlling"],"S12":["SAP Learning · Calculating Work in Process (WIP)","https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/calculating-work-in-process-wip","SAP S/4HANA · Product Cost by Period"],"S13":["SAP Learning · Performing Settlement","https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/performing-settlement","SAP S/4HANA · مجمّع تكلفة المنتج"],"S14":["SAP Learning · Analyzing Costs from Partial Goods Receipts to a Production Order","https://learning.sap.com/courses/detailing-production-accounting-by-order/analyzing-costs-from-partial-goods-receipts-to-a-production-order_f50c3afc-dc5b-4c58-8554-62638005c416","أمر إنتاج للمخزون"],"S15":["SAP Learning · Explaining the Cost Component Split","https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/explaining-the-cost-component-split","SAP S/4HANA · Product Cost Planning"],"S16":["SAP Learning · Key Features of SAP S/4HANA Manufacturing for PEO","https://learning.sap.com/learning-journeys/exploring-sap-s-4hana-manufacturing-for-production-engineering-and-operations-peo/identifying-key-features-of-sap-s-4hana-manufacturing-for-production-engineering-and-operations","SAP S/4HANA Manufacturing for PEO"],"S17":["SAP Learning · Understanding Shop Floor Orders in SAP S/4HANA PEO","https://learning.sap.com/courses/s-4hana-peo-foundational-setup-and-basic-processes/understanding-shop-floor-orders-in-sap-s-4hana-peo","SAP S/4HANA PEO"],"S18":["SAP Help Portal · Manage G/L Account Master Data","https://help.sap.com/doc/3e37f3538e39b277e10000000a44538d/3.7/en-US/1279a753b9cfdb72e10000000a4450e5.html","تطبيق Fiori"],"S20":["SAP Help Portal · Variance Calculation (KKS1H)","https://help.sap.com/saphelp_sfin100/helpdata/en/b7/518f53797b590de10000000a44176d/content.htm","SAP Accounting powered by SAP HANA"],"S21":["SAP Learning · Evaluating Production Variances in Margin Analysis","https://learning.sap.com/courses/detailing-profitability-accounting-for-discrete-industries/evaluating-production-variances-in-margin-analysis_a669fe8c-a22b-436f-b96b-3d8d02443d40","SAP S/4HANA Cloud Public Edition · إنتاج للمخزون · ترحيل مرتبط بالأحداث"],"U1":["بيانات تدريبية زوّدها معد المنصة: أمر صرف 210 كغ وأنتج 950 قطعة سليمة بمعيار 200 غرام للقطعة","","بيانات تدريبية"],"U2":["بيانات تدريبية زوّدها معد المنصة: سعر كيلو خام PVC بدون ضريبة 6.370 ر.س","","بيانات تدريبية"],"S22":["SAP Help Portal · Settlement in Product Cost by Order or Period","https://help.sap.com/doc/21ccd8530439414de10000000a174cb4/2.6/en-US/5c35d85275c8d142e10000000a4450e5.html","Product Cost Controlling · إصدار المنتج غير محدد في الصفحة · تذكر المعالجة الجماعية المبنية على SAP HANA"],"S23":["SAP Help Portal · Period-End Closing in Product Cost by Order: Scenario","https://help.sap.com/saphelp_me60/helpdata/en/42/15435310cfd873e10000000a4450e5/content.htm","SAP ERP 6.0 · Product Cost by Order"],"S24":["SAP Help Portal · Closing a Production Order (CLSD)","https://help.sap.com/saphelp_me60/helpdata/en/da/ffb753128eb44ce10000000a174cb4/content.htm","SAP ERP 6.0 · Production Orders"],"S25":["SAP Help Portal · Create Production Order (CO01)","https://help.sap.com/saphelp_erp60_sp/helpdata/en/21/3e8c53f894ee23e10000000a174cb4/content.htm","SAP ERP 6.0 · Production Orders"],"S26":["SAP Learning · Posting a Goods Issue with Reference","https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/posting-a-goods-issue-with-reference","SAP S/4HANA · Inventory Management"],"S27":["SAP Learning · Posting a Goods Receipt with Reference","https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/posting-a-goods-receipt-with-reference","SAP S/4HANA · Inventory Management"],"S28":["SAP Help Portal · Time Ticket Confirmation for Production Order (CO11N)","https://help.sap.com/saphelp_erp60_sp/helpdata/en/f3/bbb8535c39b44ce10000000a174cb4/content.htm","SAP ERP 6.0 · Shop Floor Control"],"S29":["SAP Learning · Creating and Releasing Shop Floor Orders","https://learning.sap.com/courses/s-4hana-peo-foundational-setup-and-basic-processes/creating-and-releasing-shop-floor-orders","SAP S/4HANA PEO"]},"UNITS":[{"n":1,"name":"الأساس","en":"Foundations","q":"من أين يأتي رقم التكلفة؟"},{"n":2,"name":"التخطيط","en":"Planning","q":"كم يجب أن تكون التكلفة؟"},{"n":3,"name":"التنفيذ","en":"Execution","q":"كم كانت التكلفة فعلاً؟"},{"n":4,"name":"الإقفال والرقابة","en":"Closing & Control","q":"لماذا اختلفت، وكيف يُقفل الأمر؟"}],"LESSONS":[{"id":"intro","unit":1,"title":"دورة التكلفة في المنشأة الصناعية","en":"Manufacturing Cost Flow","mfg":"تصنيع منفصل بأمر إنتاج","question":"أمر إنتاج اكتمل هذا الشهر وبقي عليه 127.40 ر.س {U1} {U2}. من أين جاء هذا الرقم، وكيف وصل إلى الحسابات؟","why":"لا يمكن الحكم على رصيد قبل معرفة المستند الذي أنشأه، والمرحلة التي حدث فيها، والكائن الذي حمله","fwTitle":"ثلاثة أسئلة تحدد مسار أي تكلفة","fw":[{"h":"في أي مرحلة؟","en":"Process Step","t":"توثق SAP مراحل أمر الإنتاج للمخزون: تقدير التكلفة، إنشاء الأمر بلا ترحيلات فعلية، صرف المواد، التأكيد، استلام المنتج بالسعر المعياري عادةً، ثم WIP والانحراف والتسوية {S8}"},{"h":"على أي كائن؟","en":"Cost Object","t":"التكلفة تُسجَّل على مركز تكلفة أو على أمر إنتاج. والتأكيد يخفض مركز التكلفة المرتبط بمركز العمل ويزيد الأمر {S8}. وكل القيود تُحفظ في دفتر اليومية الموحد Universal Journal، أي الجدول ACDOCA {S1}"},{"h":"بأي نوع حساب؟","en":"G/L Account Type","t":"Primary Costs or Revenue للتكاليف الأولية مثل الرواتب، وSecondary Costs لتدفقات القيمة الداخلية مثل تحميل التكاليف غير المباشرة {S2}"}],"fwNote":"التوقيت يعتمد على الإعداد: في نطاق 3F0 المرتبط بالأحداث تُحسب بعض الخطوات آلياً، أما النطاق القديم BEI فيتطلب تشغيلها في نهاية الفترة {S8}","sim":{"id":"order","label":"تتبّع الأمر نفسه في محاكي أمر الإنتاج"},"steps":["حدد مرحلة المستند: صرف أو تأكيد أو استلام {S8}","حدد الكائن الذي حمل القيد: مركز تكلفة أو أمر إنتاج {S1}","حدد نوع الحساب: Primary Costs or Revenue أو Secondary Costs {S2}"],"qs":["intro-q1","intro-q3","intro-q4"],"take":["الرصيد 127.40 ر.س هو الفرق بين قيمة المواد المصروفة وقيمة الاستلام بالسعر المعياري {S8} {U1} {U2}","اسأل عن كل رقم: أي مرحلة، وأي كائن، وأي نوع حساب"],"docs":["مستندات صرف المواد على الأمر {S8}","تأكيدات العمليات {S8}","مستند استلام المنتج وكميته {S8}"],"example":{"title":"أمر من بياناتك: تكلفة المادة فقط","cols":["المرحلة","الكمية","السعر","المبلغ (ر.س)"],"rows":[["صرف المواد للأمر {S8}","210 كغ {U1}","6.370 ر.س/كغ {U2}","1,337.70"],["استلام المنتج بالمعيار {S8}","950 قطعة × 0.200 كغ {U1}","6.370 ر.س/كغ {U2}","-1,210.30"],["الرصيد على الأمر","","","127.40"]],"total":2,"basis":"أساس المقارنة: قيمة الاستلام بالسعر المعياري للكمية السليمة المستلمة {S8}"}},{"id":"master-data","unit":1,"title":"بيانات التصنيع التي يقرؤها التقدير","en":"Manufacturing Master Data","mfg":"تصنيع منفصل وبالعمليات","question":"تقدير تكلفة منتج لا يطابق ما ينتجه الخط. هل المشكلة في الأسعار، أم في البيانات التي بُني عليها التقدير؟","why":"إذا قرأ التقدير بيانات تختلف عن بيانات التنفيذ، يظهر فرق لا علاقة له بأداء الخط","fwTitle":"أربعة كائنات تحدد كمية التكلفة","fw":[{"h":"قائمة المواد","en":"Bill of Materials (BOM)","t":"المكونات وكمياتها. لتُستخدم في تقدير التكلفة يجب أن تكون حالتها «مُصدرة»، وتُحدَّد أهمية كل بند للتكلفة على مستوى البند {S5}"},{"h":"مسار التصنيع","en":"Routing","t":"مركز العمل والمدة والنشاط في كل عملية، وهي من محددات تكلفة الإنتاج {S5}"},{"h":"مركز العمل","en":"Work Center","t":"يُربط بمركز تكلفة واحد في كل مرة. القيم المعيارية تحدد الكمية، وسعر نوع النشاط يحدد التكلفة {S5}"},{"h":"نسخة الإنتاج","en":"Production Version","t":"إلزامية، وتعرّف تركيبة فريدة من المسار وقائمة المواد وحجم الدفعة، وتُدار في عرضي MRP 4 وCosting 1 {S5}"}],"fwNote":"في التصنيع بالعمليات يحل محل المسار وصفة رئيسية Master Recipe، وتُربط الموارد بمراكز التكلفة وأنواع أنشطتها {S10}","steps":["تحقق أن حالة قائمة المواد «مُصدرة» وأن بنودها مهمة للتكلفة {S5}","راجع مركز العمل والمدة والنشاط في كل عملية {S5}","راجع نسخة الإنتاج في عرضي MRP 4 وCosting 1 {S5}"],"qs":["md-q2","md-q3"],"take":["ابدأ بنسخة الإنتاج، لأنها تحدد قائمة المواد والمسار وحجم الدفعة معاً {S5}","راجع البيانات قبل الأسعار"],"docs":["نسخة الإنتاج {S5}","حالة قائمة المواد وأهمية بنودها للتكلفة {S5}","عمليات المسار ومراكز العمل {S5}"],"example":{"title":"ما يقرؤه تقدير التكلفة من كل كائن","cols":["الكائن","ما يحدده للتكلفة","المرجع"],"rows":[["قائمة المواد BOM","المكونات وكمياتها، بشرط حالة مُصدرة","{S5}"],["مسار التصنيع Routing","مركز العمل والمدة والنشاط لكل عملية","{S5}"],["مركز العمل Work Center","الربط بمركز التكلفة، وتحويل القيم المعيارية إلى تكلفة","{S5}"],["نسخة الإنتاج Production Version","تركيبة المسار وقائمة المواد وحجم الدفعة","{S5}"]],"total":-1,"basis":""}},{"id":"cost-centers","unit":1,"title":"مراكز التكلفة وسعر النشاط","en":"Cost Centers & Activity Types","mfg":"جميع طرق التصنيع","question":"كيف تُحسب تكلفة ساعة التشغيل التي تُحمَّل على أوامر الإنتاج؟","why":"سعر النشاط هو ما يحوّل ساعات التأكيد إلى تكلفة على الأمر","fwTitle":"ثلاثة عناصر لتكلفة النشاط","fw":[{"h":"مركز التكلفة","en":"Cost Center","t":"مجال مسؤولية يتكبد التكاليف ويؤثر فيها، ويُجمع في هرمية قياسية {S3}"},{"h":"نوع النشاط","en":"Activity Type","t":"يصنف ما يؤديه المركز، ويعمل أساساً لتحميل التكاليف على المستفيدين {S3}"},{"h":"السعر المخطط","en":"Planned Activity Price","t":"يُخطط السعر الثابت في دفتر Analysis، ويظهر بعد النقل في عمود Price Fixed في KP26. وفي KP06: تكاليف الخطة الثابتة = الاستهلاك المخطط × السعر الثابت {S4}"}],"fwNote":"عند التأكيد يخفض النظام مركز التكلفة المرتبط بمركز العمل ويزيد أمر الإنتاج {S8}","sim":{"id":"kp","label":"خطط سعر النشاط في المحاكي: KP26 ثم KP06"},"steps":["خطط السعر الثابت لنوع النشاط {S4}","راجع عمود Price Fixed في KP26 بعد النقل {S4}","راجع تكاليف الخطة الثابتة في KP06 {S4}"],"qs":["cc-q4","cc-q5"],"take":["100 ساعة × 50 EUR = 5,000 EUR تكاليف خطة ثابتة في مثال SAP {S4}","التأكيد ينقل التكلفة من مركز التكلفة إلى الأمر {S8}"],"docs":["عمود Price Fixed في KP26 {S4}","تكاليف الخطة الثابتة في KP06 {S4}"],"example":{"title":"مثال SAP الموثق لتكاليف الخطة","cols":["البند","القيمة"],"rows":[["الاستهلاك المخطط للنشاط","100 ساعة {S4}"],["السعر الثابت","50 EUR للساعة {S4}"],["تكاليف الخطة الثابتة","5,000 EUR {S4}"]],"total":2,"basis":"أساس الحساب: الاستهلاك المخطط × السعر الثابت {S4}"}},{"id":"product-costing","unit":2,"title":"حساب تكلفة المنتج","en":"Product Costing","mfg":"تصنيع منفصل","question":"منتج وزنه 200 غرام من خام PVC سعره 6.370 ر.س للكيلو {U1} {U2}. كم تكلفة مادته، وبأي رقم يُقارن أمر الإنتاج؟","why":"الخلط بين المعيار للقطعة والتكلفة المستهدفة للأمر يعطي انحرافاً خاطئاً","fwTitle":"ثلاثة أرقام، لكل منها أساس","fw":[{"h":"المعيار للقطعة","en":"Standard Cost Estimate","t":"يحدده متغير التكاليف Costing Variant بتقييم البنود وتواريخ صلاحية الأسعار، وإن لم يُدخل حجم دفعة يُستخدم حجمها من بيانات المادة {S6}. وتفصيل مكوّنات التكلفة Cost Component Split يبين المواد والأجور والماكينات والتكاليف غير المباشرة {S15}"},{"h":"التكلفة المستهدفة","en":"Target Costs","t":"الكمية السليمة الفعلية × تكلفة القطعة {S21}"},{"h":"التكلفة الفعلية","en":"Actual Costs","t":"تنشأ عند صرف المواد للأمر وتزيد بالتأكيد {S8}"}],"fwNote":"التفصيل الرئيسي وحده يحدّث نتائج التقدير المعياري في بيانات المادة {S15}","sim":{"id":"order","label":"احسب المعيار في الخطوة الأولى من محاكي أمر الإنتاج"},"steps":["حدد متغير التكاليف وحجم الدفعة قبل إنشاء التقدير {S6}","راجع تفصيل مكوّنات التكلفة بعد الحفظ {S6}","تحقق أن التفصيل الرئيسي هو المستخدم لتحديث السعر المعياري {S15}"],"qs":["pc-q4","pc-q5"],"take":["مادة القطعة: 0.200 × 6.370 = 1.274 ر.س {U1} {U2}","الأمر يُقارن بالتكلفة المستهدفة لـ 950 قطعة سليمة: 1,210.30 ر.س {S21} {U1}"],"docs":["تقدير التكلفة المعياري وتفصيل مكوّناته {S6} {S15}","كمية الاستلام السليمة {S8}"],"example":{"title":"تكلفة المادة فقط من بياناتك","cols":["البند","الحساب","المبلغ (ر.س)"],"rows":[["المعيار للقطعة","0.200 كغ {U1} × 6.370 {U2}","1.274"],["التكلفة المستهدفة للكمية السليمة","950 قطعة {U1} × 1.274","1,210.30"],["التكلفة الفعلية للمادة","210 كغ {U1} × 6.370 {U2}","1,337.70"]],"total":-1,"basis":"أساس المقارنة: الكمية السليمة الفعلية × تكلفة القطعة {S21}"}},{"id":"standard-cost","unit":2,"title":"إصدار التكلفة المعيارية","en":"Standard Cost: Mark and Release","mfg":"مواد بمؤشر سعر S","question":"تقدير جديد رفع السعر المعياري لمادة في المخزون. متى يتغير تقييم المخزون، وبكم؟","why":"توقيت إعادة التقييم يحدد الفترة التي يظهر فيها أثرها","fwTitle":"ثلاث حالات للتقدير","fw":[{"h":"تقدير جديد","en":"KA · KF","t":"التقديرات الجديدة تكون بحالة KA أو KF {S7}"},{"h":"التعليم","en":"Marking · VO","t":"يغيّر الحالة إلى VO ويضع السعر المستقبلي، ولا تحدث إعادة تقييم. ويمكن تكراره {S7}"},{"h":"الإصدار","en":"Release · FR","t":"يغيّر الحالة إلى FR، ويجعل السعر المستقبلي سعراً معيارياً حالياً، وينقل الحالي إلى حقل السعر السابق، ويعيد تقييم المخزون. مسموح مرة واحدة لكل فترة إذا كانت مفتوحة عبر MMPV {S7}"}],"sim":{"id":"std","label":"نفّذ التعليم والإصدار في المحاكي"},"steps":["تحقق أن الفترة مفتوحة عبر MMPV {S7}","علّم التقدير ليصبح سعراً مستقبلياً بحالة VO {S7}","أصدر التقدير ليصبح السعر الحالي بحالة FR {S7}","راجع قيد إعادة تقييم المخزون {S7}"],"qs":["sc-q3","sc-q4"],"take":["إعادة التقييم تحدث عند الإصدار فقط: 10 وحدات × (15 − 10) = 50 في مثال SAP {S7}","إصدار واحد لكل فترة، فراجع التقدير قبل الإصدار {S7}"],"docs":["حالة التقدير KA وVO وFR {S7}","حقول السعر المستقبلي والحالي والسابق {S7}","قيد إعادة تقييم المخزون {S7}"],"example":{"title":"مثال SAP الموثق لإعادة التقييم","cols":["البند","القيمة"],"rows":[["الكمية في المخزون","10 وحدات {S7}"],["السعر المعياري قبل الإصدار","10 {S7}"],["السعر المعياري بعد الإصدار","15 {S7}"],["قيمة المخزون","من 100 إلى 150 {S7}"],["ربح إعادة التقييم","50 {S7}"]],"total":4,"basis":"أساس الحساب: الكمية × (السعر الجديد − السعر القديم) {S7}"}},{"id":"production-orders","unit":3,"title":"تنفيذ أمر الإنتاج","en":"Production Orders","mfg":"تصنيع منفصل","question":"أمر صرف 210 كغ خام وأنتج 950 قطعة سليمة، والمعيار 200 غرام للقطعة {U1}. هل استهلك الخط ما يسمح به المعيار؟","why":"مدير الإنتاج يقول إن الخط عمل بشكل طبيعي، والمستندات وحدها تحسم ذلك","fwTitle":"ثلاثة مستندات تغيّر رصيد الأمر","fw":[{"h":"صرف المواد","en":"Goods Issue · 261","t":"ينشئ التكاليف الفعلية على الأمر {S8}. وعند الصرف بالرجوع إلى حجز الأمر يحدد النظام نوع الحركة 261 {S26}"},{"h":"التأكيد","en":"Confirmation · CO11N","t":"يخفض مركز التكلفة ويزيد الأمر {S8}. وفي معاملة CO11N يمكن ترحيل حركات المخزون مع التأكيد {S28}"},{"h":"استلام المنتج","en":"Goods Receipt · 101","t":"يُرحَّل بنوع الحركة 101 {S27}، ويُدائن الأمر بالكمية المسلّمة × السعر المعياري عادةً، كما في مثال SAP: 6 × 1,650 EUR = 9,900 EUR {S14}"}],"fwNote":"الأمر نفسه يُنشأ بالمعاملة CO01 {S25}، وحالته عند الإنشاء «منشأ» بلا ترحيلات فعلية {S8}","sim":{"id":"order","label":"نفّذ CO01 ثم MIGO 261 ثم CO11N ثم MIGO 101 في المحاكي"},"steps":["راجع مستندات صرف المواد على الأمر {S8}","راجع تأكيدات العمليات {S8}","راجع كمية الاستلام وقيمته بالسعر المعياري {S14}"],"qs":["po-q1","po-q3","po-q4"],"take":["المسموح للإنتاج الفعلي: 950 × 0.200 = 190 كغ، والمصروف 210 كغ، والفرق 20 كغ {U1}","الفرق يُفسَّر من مستندات الصرف أولاً {S21}"],"docs":["مستندات صرف المواد على الأمر {S8}","تأكيدات العمليات {S8}","مستند استلام المنتج وكميته {S8}"],"example":{"title":"أمر من بياناتك","cols":["البند","القيمة"],"rows":[["الكمية السليمة","950 قطعة {U1}"],["المعيار الصافي","200 غرام للقطعة {U1}"],["المواد المصروفة","210 كغ {U1}"],["الكمية المسموح بها للإنتاج الفعلي","190 كغ"],["الفرق","20 كغ"]],"total":4,"basis":"أساس المقارنة: الكمية السليمة الفعلية × المعيار للقطعة"}},{"id":"process-orders","unit":3,"title":"التصنيع بالعمليات","en":"Process Orders","mfg":"تصنيع بالعمليات","question":"منشأة تنتج بعمليات مستمرة وتخرج منتجات مشتركة. ما الذي يتغير في تجميع التكلفة عن أمر الإنتاج؟","why":"مكان تجميع التكلفة يحدد مستوى قراءة WIP والانحراف","fwTitle":"ثلاثة فروق موثقة","fw":[{"h":"الكائن والبيانات","en":"Process Order · Master Recipe","t":"أمر العملية كائن التكلفة في التصنيع بالعمليات، والفروق عن أمر الإنتاج في المصطلحات وبعض خصائص الإنتاج أكثر منها في أسلوب التكلفة {S9}. ويستخدم وصفة رئيسية وقائمة مواد، والموارد مرتبطة بمراكز التكلفة وأنواع أنشطتها {S10}"},{"h":"ما يدخل في التكلفة","en":"Relevant to Costing","t":"المراحل وحدها مهمة للتكلفة، ويجب أن تحمل مؤشر Relevant to costing، وقيمها المعيارية تحدد التواريخ والطاقة والتكاليف {S10}"},{"h":"مكان التجميع","en":"Co-Products · By-Products","t":"دون إنتاج مشترك تُحدَّث التكاليف على رأس الأمر. وفي الإنتاج المشترك تُجمع على رأس الأمر ثم تُوزع على بنود المنتجات المشتركة في نهاية الفترة. والمنتجات الثانوية تُقيَّم بسعر من بيانات المادة أو بهيكل توزيع {S10}"}],"steps":["تحقق من مؤشر Relevant to costing على مراحل الوصفة {S10}","راجع ربط الموارد بمراكز التكلفة وأنواع الأنشطة {S10}","في الإنتاج المشترك راجع هيكل التوزيع {S10}"],"qs":["pr-q4","pr-q5"],"take":["المراحل المعلَّمة للتكلفة وحدها تحدد التكاليف المخططة {S10}","في الإنتاج المشترك تُقرأ الانحرافات على مستوى بند الأمر {S10}"],"docs":["مراحل الوصفة الرئيسية وقيمها المعيارية {S10}","صرف المواد على الأمر {S10}","هيكل التوزيع للمنتجات المشتركة {S10}"],"example":{"title":"أين تُجمع التكلفة في أمر العملية","cols":["الحالة","مكان تجميع التكلفة","المرجع"],"rows":[["دون إنتاج مشترك","رأس الأمر","{S10}"],["إنتاج مشترك","رأس الأمر، ثم توزيع على البنود في نهاية الفترة","{S10}"],["WIP والانحرافات في الإنتاج المشترك","على مستوى بند الأمر","{S10}"]],"total":-1,"basis":""}},{"id":"peo","unit":3,"title":"التجميع المعقد في PEO","en":"Production Engineering and Operations (PEO)","mfg":"إنتاج منخفض الحجم عالي التعقيد","question":"منشأة تجمع معدات بوحدات متسلسلة وتغييرات هندسية متكررة. ما الذي يقدمه PEO لتتبع التنفيذ؟","why":"تحديد السيناريو الصحيح يسبق أي حديث عن التكلفة","fwTitle":"ثلاث طبقات في PEO","fw":[{"h":"السيناريو","en":"Scope","t":"PEO موجّه للإنتاج منخفض الحجم عالي التعقيد كثير التغيير، والعمليات المعتمدة بكثافة على العمل اليدوي {S16}"},{"h":"البيانات الهندسية","en":"EBOM → MBOM · Shop Floor Routing","t":"تُحوَّل قائمة المواد الهندسية EBOM إلى قائمة تصنيع MBOM مرتبة حسب تسلسل البناء، ومسارات الورشة تُدار بالإصدارات، وعملياتها تضم أنشطة العملية Operation Activities {S16}"},{"h":"التنفيذ","en":"Shop Floor Order","t":"أمر الورشة نسخة موسعة من أمر الإنتاج، ويُسند إلى نسخة إنتاج مبنية على MBOM ومسار مُدارين بالإصدارات {S17}. ويُنشأ بالمعاملتين CO01 وCO02 أو بتطبيقات Fiori المقابلة {S29}. والتأكيد على مستوى نشاط العملية، وللوحدات المتسلسلة على مستوى الرقم التسلسلي {S17}"}],"steps":["حدد إن كان الإنتاج منخفض الحجم عالي التعقيد كثير التغيير {S16}","راجع نسخة الإنتاج وMBOM ومسار الورشة في الأمر {S17}","تابع التأكيدات على مستوى نشاط العملية أو الرقم التسلسلي {S17}"],"qs":["peo-q2","peo-q3"],"take":["أمر الورشة يتيح تتبع التنفيذ على مستوى نشاط العملية والرقم التسلسلي {S17}"],"docs":["نسخة الإنتاج المسندة لأمر الورشة {S17}","إصدار MBOM ومسار الورشة {S16} {S17}","تأكيدات أنشطة العملية {S17}"],"example":{"title":"شروط استخدام أمر الورشة","cols":["الشرط","المرجع"],"rows":[["تفعيل ميزة EPO للمصنع","{S17}"],["نسخة إنتاج بمسار وMBOM مُدارين بالإصدارات","{S17}"]],"total":-1,"basis":""}},{"id":"actual-cost","unit":4,"title":"إقفال أمر الإنتاج","en":"Closing: Variance, Settlement, Close","mfg":"تصنيع منفصل","question":"اكتمل الأمر وبقي عليه 127.40 ر.س {U1} {U2}. ما الخطوات التي تنقل الرصيد إلى الحسابات، وبأي ترتيب؟","why":"ترتيب خاطئ يعني تسوية رصيد لم يُحلَّل، أو أمراً مغلقاً يمنع التصحيح","fwTitle":"ترتيب الإقفال: الانحراف ثم التسوية ثم الإغلاق","ordered":true,"fw":[{"h":"حساب الانحراف","en":"Variance Calculation · KKS1H","t":"يُحسب WIP حتى تصبح حالة الأمر «مُسلَّم» أو «مكتمل فنياً» {S12}، ثم الانحراف. ولا يُحسب إلا بوجود مفتاح انحراف في السجل الرئيسي {S11}. وفي SAP Accounting powered by SAP HANA تُحسب انحرافات أوامر الإنتاج بالمعاملة KKS1H {S20}"},{"h":"التسوية","en":"Settlement · CO88","t":"يُحسب WIP والانحراف قبل التسوية {S22}. وتنقل التسوية الفرق بين مدين الأمر ودائنه إلى المحاسبة المالية: مع مؤشر السعر S إلى حساب فروق الأسعار، ومع V إلى حساب المخزون {S22}. والتسوية الفعلية الجماعية لأوامر الإنتاج بالمعاملة CO88، ونسختها المبنية على SAP HANA هي CO88H {S22}"},{"h":"الإغلاق","en":"Close · CLSD","t":"شرط حالة «مغلق» CLSD أن يكون الأمر بحالة REL أو TECO وأن يكون رصيده صفراً، وبعدها لا تُقبل تأكيدات ولا حركات مخزون {S24}. والأوامر المغلقة تُستبعد من الإقفال الدوري {S23}"}],"fwNote":"الترتيب أعلاه من توثيق Product Cost by Order، حيث يأتي WIP ثم الانحراف ثم التسوية {S23}. أما في نطاق 3F0 المرتبط بالأحداث فيُحسب الانحراف بعد اكتمال كمية الأمر، ثم تُطلق التسوية آلياً {S8}","sim":{"id":"order","label":"نفّذ KKS1H ثم CO88 ثم الإغلاق في المحاكي، وجرّب الترتيب الخاطئ"},"steps":["تحقق من ترحيل كل مستندات الصرف والتأكيد والاستلام {S8}","راجع حالة الأمر: WIP يُحسب حتى «مُسلَّم» أو «مكتمل فنياً» {S12}","احسب الانحراف، ثم نفّذ التسوية {S22}","أغلق الأمر بعد أن يصبح رصيده صفراً {S24}"],"qs":["ac-q3","cl-q1","cl-q2","cl-q3","ac-q4"],"take":["الترتيب: الانحراف ثم التسوية ثم الإغلاق {S22} {S24}","الإغلاق قبل التسوية غير ممكن، لأن شرطه رصيد صفر {S24}","مع مؤشر السعر S يذهب الرصيد 127.40 ر.س إلى حساب فروق الأسعار {S22} {U1} {U2}"],"docs":["رصيد الأمر بعد الاستلام {S14}","نتيجة حساب الانحراف {S11}","مستند التسوية {S22}","حالة الأمر CLSD {S24}"],"example":{"title":"رصيد الأمر من بياناتك: المادة فقط","cols":["البند","المبلغ (ر.س)"],"rows":[["صرف 210 كغ × 6.370","1,337.70"],["استلام 950 × 1.274","-1,210.30"],["الرصيد","127.40"]],"total":2,"basis":"أساس الحساب: الرصيد = التكاليف الفعلية − قيمة الاستلام {S14}"}},{"id":"variance","unit":4,"title":"تحليل الانحرافات","en":"Variance Analysis","mfg":"تصنيع منفصل","question":"انتهى الأمر برصيد 127.40 ر.س {U1} {U2}. إلى أي فئة ينتمي هذا الانحراف، وما مصدره؟","why":"الفئة تحدد من يُسأل: المشتريات عن السعر، أو الإنتاج عن الكمية","fwTitle":"جانبان لفئات الانحراف","fw":[{"h":"الأساس","en":"Target Cost Version 0","t":"في النسخة 0 يساوي إجمالي الانحراف رصيد الأمر، والتكاليف الفعلية هي تكاليف الرقابة، والتقدير المعياري هو التكلفة المستهدفة {S11}"},{"h":"جانب المدخلات","en":"Input Side","t":"Scrap وInput Price وInput Quantity وResource-Usage وRemaining Input Variance {S11}"},{"h":"جانب المخرجات","en":"Output Side","t":"Mixed-Price وLot Size وOutput Price وRemaining Variance {S11}"}],"fwNote":"في مثال SAP المرتبط بالأحداث، صرف 21 قطعة من مادة بدل 20 مخططة أنتج انحراف كمية للمادة {S21}","sim":{"id":"order","label":"شاهد تفكيك الانحراف خطوة بخطوة في KKS1H بالمحاكي"},"steps":["تحقق من وجود مفتاح انحراف في عرض التكلفة لبيانات المادة {S11}","احسب الانحرافات على نسخة التكلفة المستهدفة 0 {S11}","قارن كميات الصرف بالكميات المخططة لكل مادة {S21}"],"qs":["va-q3","va-q4","va-q5"],"take":["20 كغ زائدة × 6.370 = 127.40 ر.س انحراف كمية مادة {U1} {U2} {S21}","سعر الكيلو واحد في الصرف والمعيار {U2}، فلا انحراف سعر في هذه البيانات"],"docs":["مفتاح الانحراف في عرض التكلفة {S11}","مستندات صرف المواد على الأمر {S8}","كمية الاستلام السليمة {S21}"],"example":{"title":"انحراف كمية المادة من بياناتك","cols":["البند","القيمة"],"rows":[["الكمية المسموح بها","950 × 0.200 = 190 كغ {U1}"],["الكمية المصروفة","210 كغ {U1}"],["الفرق","20 كغ"],["السعر المعياري","6.370 ر.س/كغ {U2}"],["قيمة الفرق","127.40 ر.س"]],"total":4,"basis":"أساس المقارنة: صرف كمية أكبر من المخطط ينتج انحراف كمية للمادة {S21}"}},{"id":"factory","unit":4,"title":"تتبع الانحراف إلى المستند","en":"Tracing Variances to Documents","mfg":"تصنيع منفصل","question":"لجنة التكاليف تسأل عن 127.40 ر.س {U1} {U2}. أي مستند يفسر الرقم قبل أي حكم على الأداء؟","why":"الحكم على الأداء قبل قراءة المستند يحمّل الخطأ لغير صاحبه","fwTitle":"ثلاثة مستندات، بترتيب المراجعة","ordered":true,"fw":[{"h":"الصرف","en":"Goods Issue","t":"ينشئ التكاليف الفعلية {S8}، وهو سبب انحراف كمية المادة في مثال SAP {S21}"},{"h":"الاستلام","en":"Goods Receipt","t":"كميته السليمة هي أساس التكلفة المستهدفة {S21}"},{"h":"التأكيد","en":"Confirmation","t":"يحمّل تكلفة العمليات على الأمر {S8}"}],"steps":["اجمع مستندات الصرف وقارن كمياتها بالمخطط {S21}","تحقق من كمية الاستلام التي بُنيت عليها التكلفة المستهدفة {S21}","راجع تأكيدات العمليات {S8}"],"qs":["fa-q3"],"take":["127.40 ر.س تعادل 20 كغ مصروفة فوق المسموح، والتحقق يبدأ بمستندات الصرف {S21} {U1} {U2}"],"docs":["مستندات صرف المواد {S8}","مستند الاستلام وكميته {S8}","تأكيدات العمليات {S8}"],"example":{"title":"ترتيب المراجعة لأمر بياناتك","cols":["الخطوة","المستند","المرجع"],"rows":[["1","مستندات صرف المواد على الأمر: 210 كغ","{S8} {U1}"],["2","كمية الاستلام السليمة: 950 قطعة","{S21} {U1}"],["3","تأكيدات العمليات","{S8}"]],"total":-1,"basis":""}}],"QS":{"intro-q1":{"id":"intro-q1","type":"mcq","prompt":"ما الجدول الذي توثقه SAP لدفتر اليومية الموحد في S/4HANA؟","options":[["ACDOCA",null],["COEP","ليس الجدول الذي توثقه SAP لدفتر اليومية الموحد {S1}"],["BSEG","ليس الجدول الذي توثقه SAP لدفتر اليومية الموحد {S1}"],["MSEG","ليس الجدول الذي توثقه SAP لدفتر اليومية الموحد {S1}"]],"correct":0,"tags":[null,"خطأ في اسم جدول دفتر اليومية الموحد","خطأ في اسم جدول دفتر اليومية الموحد","خطأ في اسم جدول دفتر اليومية الموحد"],"solution":"الاسم التقني لدفتر اليومية الموحد هو ACDOCA، ويجمع بيانات FI وCO في بنود واحدة {S1}"},"intro-q3":{"id":"intro-q3","type":"mcq","prompt":"تأكيد عملية يخفض مركز التكلفة ويزيد أمر الإنتاج. أي نوع حساب تخصصه SAP لهذا التدفق الداخلي؟","options":[["Secondary Costs",null],["Primary Costs or Revenue","هذا النوع للتكاليف الأولية مثل الرواتب {S2}"],["Balance Sheet","حساب ميزانية يُرحَّل رصيده للسنة التالية {S2}"],["Non-operating Expense or Income","لمصروفات أو إيرادات خارج النشاط الرئيسي {S2}"]],"correct":0,"tags":[null,"خلط بين التكلفة الأولية والثانوية","خلط بين حسابات الميزانية والتكلفة","خلط بين النشاط الرئيسي وغيره"],"solution":"التأكيد يخفض مركز التكلفة ويزيد الأمر {S8}، وSecondary Costs حسابات لتدفقات القيمة الداخلية {S2}"},"intro-q4":{"id":"intro-q4","type":"mcq","prompt":"في نطاق 3F0 المرتبط بالأحداث، متى يُحسب الانحراف على أمر الإنتاج؟","options":[["بعد اكتمال كمية الأمر كاملة",null],["عند كل صرف للمواد","صرف المواد ينشئ التكاليف الفعلية، والانحراف يُحسب بعد اكتمال الكمية {S8}"],["في نهاية الفترة فقط بتشغيل يدوي","هذا وصف النطاق القديم BEI {S8}"],["عند إنشاء الأمر","عند الإنشاء لا توجد ترحيلات فعلية {S8}"]],"correct":0,"tags":[null,"خلط بين التكلفة الفعلية والانحراف","خلط بين المعالجة الدورية والمرتبطة بالأحداث","خلط بين حالات الأمر"],"solution":"في 3F0 يُحسب الانحراف بعد إنهاء كامل كمية الأمر، ثم تُطلق التسوية آلياً {S8}"},"md-q2":{"id":"md-q2","type":"mcq","prompt":"أي كائن يعرّف تركيبة فريدة من المسار وقائمة المواد وحجم الدفعة؟","options":[["Production Version",null],["Work Center","مركز العمل يُربط بمركز تكلفة وتُنفذ عليه العمليات {S5}"],["Costing Variant","متغير التكاليف يحدد استراتيجية التقييم وتواريخ صلاحية الأسعار {S6}"],["Cost Center","مركز التكلفة يحدد مجال مسؤولية عن التكاليف {S3}"]],"correct":0,"tags":[null,"خلط بين مركز العمل ونسخة الإنتاج","خلط بين بيانات الكميات وبيانات التقييم","خلط بين مركز التكلفة ونسخة الإنتاج"],"solution":"نسخة الإنتاج إلزامية وتعرّف تركيبة المسار وقائمة المواد وحجم الدفعة {S5}"},"md-q3":{"id":"md-q3","type":"mcq","prompt":"ما شرط استخدام قائمة المواد في تخطيط تقدير التكلفة؟","options":[["أن تكون حالتها مُصدرة",null],["أن تحتوي على بند واحد فقط","لا يوجد هذا الشرط في المرجع {S5}"],["أن تكون مرتبطة بمركز تكلفة","مركز العمل هو المرتبط بمركز التكلفة {S5}"],["أن يُدخل لها سعر يدوي","الأسعار تأتي من التقييم وأسعار الأنشطة {S5}"]],"correct":0,"tags":[null,"شرط غير موثق","خلط بين قائمة المواد ومركز العمل","خلط بين الكميات والأسعار"],"solution":"يجب أن تكون حالة قائمة المواد «مُصدرة» لتُستخدم في تخطيط تقدير التكلفة {S5}"},"cc-q4":{"id":"cc-q4","type":"num","prompt":"إذا خُطط استهلاك 100 ساعة من نشاط بسعر ثابت 50 EUR، كم تكاليف الخطة الثابتة؟","unit":"EUR","answer":5000,"tol":0.5,"wrongs":[[150,0.5,"جمع الكمية والسعر بدل ضربهما","تكاليف الخطة = الاستهلاك × السعر {S4}"],[2,0.01,"قسمة الكمية على السعر","تكاليف الخطة = الاستهلاك × السعر {S4}"]],"solution":"100 × 50 = 5,000 EUR {S4}"},"cc-q5":{"id":"cc-q5","type":"mcq","prompt":"حساب يُسجَّل عليه مصروف الرواتب كعنصر تكلفة. ما نوعه في SAP؟","options":[["Primary Costs or Revenue",null],["Secondary Costs","لتدفقات القيمة الداخلية مثل تحميل التكاليف غير المباشرة {S2}"],["Balance Sheet","حساب ميزانية يُرحَّل رصيده للسنة التالية {S2}"],["Non-operating Expense or Income","لمصروفات أو إيرادات خارج النشاط الرئيسي {S2}"]],"correct":0,"tags":[null,"خلط بين التكلفة الأولية والثانوية","خلط بين حسابات الميزانية والتكلفة","خلط بين النشاط الرئيسي وغيره"],"solution":"الرواتب من أمثلة Primary Costs or Revenue {S2}"},"pc-q4":{"id":"pc-q4","type":"num","prompt":"احسب التكلفة المعيارية للمادة في القطعة: 200 غرام بسعر 6.370 ر.س للكيلو","unit":"ر.س","answer":1.274,"tol":0.0006,"wrongs":[[1274,0.6,"استخدام الغرامات بدل الكيلوغرام","حوّل 200 غرام إلى 0.200 كغ قبل الضرب"],[31.85,0.01,"قسمة السعر على الوزن","التكلفة = الوزن بالكيلو × السعر"]],"solution":"0.200 × 6.370 = 1.274 ر.س للقطعة"},"pc-q5":{"id":"pc-q5","type":"mcq","prompt":"أمر أنتج 950 قطعة سليمة وتكلفة مادته الفعلية 1,337.70 ر.س. بأي رقم تقارنها لقياس الانحراف؟","options":[["Target Costs = 1,210.30",null],["Standard Cost Estimate للقطعة = 1.274","هذا معيار القطعة الواحدة، والمقارنة تكون للكمية السليمة الفعلية {S21}"],["Planned Costs للأمر","التكاليف المخططة مبنية على الكمية المخططة {S8}، والمقارنة بالمستهدفة {S11}"],["قيمة صرف المواد","هذه التكلفة الفعلية نفسها {S8}"]],"correct":0,"tags":[null,"خلط بين معيار القطعة والتكلفة المستهدفة","المقارنة بالتكاليف المخططة بدل المستهدفة","مقارنة الفعلي بنفسه"],"solution":"التكلفة المستهدفة = 950 × 1.274 = 1,210.30 ر.س {S21}"},"sc-q3":{"id":"sc-q3","type":"num","prompt":"10 وحدات في المخزون، والسعر المعياري تغيّر من 10 إلى 15 عند الإصدار. كم مبلغ إعادة التقييم؟","unit":"","answer":50,"tol":0.01,"wrongs":[[150,0.01,"إدخال قيمة المخزون الجديدة بدل الفرق","المطلوب الفرق: 150 − 100"],[5,0.01,"إدخال فرق السعر للوحدة","اضرب فرق السعر في الكمية"]],"solution":"10 × (15 − 10) = 50، وقيمة المخزون من 100 إلى 150 {S7}"},"sc-q4":{"id":"sc-q4","type":"mcq","prompt":"متى يُعاد تقييم مخزون مادة بمؤشر سعر S حسب مثال SAP؟","options":[["عند الإصدار Release",null],["عند التعليم Marking","التعليم لا ينتج عنه إعادة تقييم {S7}"],["عند إنشاء التقدير بحالة KA","الإنشاء لا يغيّر السعر الحالي {S7}"],["عند فتح الفترة","فتح الفترة شرط للإصدار وليس إعادة تقييم {S7}"]],"correct":0,"tags":[null,"خلط بين التعليم والإصدار","خلط بين إنشاء التقدير وإصداره","خلط بين شرط الإصدار وأثره"],"solution":"الإصدار يجعل السعر المستقبلي سعراً حالياً ويعيد تقييم المخزون {S7}"},"po-q1":{"id":"po-q1","type":"num","prompt":"كم الكمية المعيارية المسموح بها من الخام للإنتاج السليم الفعلي؟","unit":"كغ","answer":190,"tol":0.05,"wrongs":[[20,0.05,"إدخال الفرق بدل الكمية المسموح بها","20 كغ هو الفرق، والمطلوب الكمية المسموح بها"],[210,0.05,"إدخال الكمية المصروفة","الكمية المسموح بها = 950 × 0.200"]],"solution":"950 × 0.200 كغ = 190 كغ · الفرق عن المصروف 20 كغ"},"po-q3":{"id":"po-q3","type":"mcq","prompt":"بأي قيمة يُدائن أمر الإنتاج عند استلام المنتج في مثال SAP؟","options":[["الكمية المسلّمة × السعر المعياري",null],["التكلفة الفعلية للأمر","الاستلام يُقيَّم بسعر أولي، عادةً المعياري {S8}"],["التكاليف المخططة للأمر","قيمة التسليم تُحسب من الكمية المسلّمة {S14}"],["قيمة المواد المصروفة","هذه تكلفة فعلية على جانب المدين {S8}"]],"correct":0,"tags":[null,"خلط بين الاستلام والتكلفة الفعلية","خلط بين الاستلام والتكاليف المخططة","خلط بين الصرف والاستلام"],"solution":"قيمة التسليم = الكمية المسلّمة × السعر المعياري عادةً، مثل 6 × 1,650 EUR = 9,900 EUR {S14}"},"pr-q4":{"id":"pr-q4","type":"mcq","prompt":"أي عناصر الوصفة الرئيسية تدخل في حساب تكلفة أمر العملية؟","options":[["المراحل التي تحمل مؤشر Relevant to costing",null],["كل العمليات دون شرط","المراحل وحدها مهمة للتكلفة {S10}"],["الموارد الثانوية فقط","القيم المعيارية للمراحل هي التي تحدد التكاليف {S10}"],["قائمة المواد فقط","المراحل وقيمها المعيارية تحدد تكاليف التشغيل {S10}"]],"correct":0,"tags":[null,"تجاهل مؤشر الأهمية للتكلفة","خلط بين الموارد والمراحل","إغفال تكاليف التشغيل"],"solution":"المراحل وحدها مهمة للتكلفة، وتحتاج مؤشر Relevant to costing {S10}"},"pr-q5":{"id":"pr-q5","type":"mcq","prompt":"في الإنتاج المشترك، أين تُجمع التكاليف الفعلية لأمر العملية؟","options":[["على رأس الأمر، ثم تُوزع على البنود في نهاية الفترة",null],["على كل بند مباشرة عند الصرف","التوزيع على البنود يتم في نهاية الفترة {S10}"],["على مركز التكلفة","صرف المواد يُدين الأمر {S10}"],["على المنتج الثانوي فقط","المنتجات الثانوية تُطرح تكلفتها بطريقة صافي القيمة {S10}"]],"correct":0,"tags":[null,"خلط بين التجميع والتوزيع","خلط بين الأمر ومركز التكلفة","خلط بين المنتج المشترك والثانوي"],"solution":"التكاليف الفعلية تُجمع على رأس الأمر وتُوزع على بنود الأمر في نهاية الفترة {S10}"},"peo-q2":{"id":"peo-q2","type":"mcq","prompt":"أي سيناريو يوجَّه له PEO حسب SAP؟","options":[["إنتاج منخفض الحجم عالي التعقيد كثير التغيير ويعتمد على العمل اليدوي",null],["إنتاج بالعمليات المستمرة بأوامر عملية","أوامر العملية للتصنيع بالعمليات {S9}"],["أي إنتاج عالي الحجم بلا تغييرات","PEO موجّه للإنتاج منخفض الحجم كثير التغيير {S16}"],["المشتريات فقط","PEO حل للتصنيع {S16}"]],"correct":0,"tags":[null,"خلط بين PEO والتصنيع بالعمليات","عكس نطاق PEO","خلط بين التصنيع والمشتريات"],"solution":"PEO موجّه للإنتاج منخفض الحجم عالي التعقيد كثير التغيير، والعمليات المعتمدة على العمل اليدوي {S16}"},"peo-q3":{"id":"peo-q3","type":"mcq","prompt":"على أي مستوى يتم التأكيد في أمر ورشة PEO لمنتج متسلسل؟","options":[["الرقم التسلسلي على مستوى نشاط العملية",null],["مستوى الأمر فقط","هذا في الأوامر التقليدية {S17}"],["مستوى المصنع","التأكيد يتم على نشاط العملية {S17}"],["مستوى مركز التكلفة","التأكيد يتم على نشاط العملية {S17}"]],"correct":0,"tags":[null,"خلط بين الأمر التقليدي وأمر الورشة","مستوى تأكيد غير موثق","مستوى تأكيد غير موثق"],"solution":"للوحدات المتسلسلة يتم التأكيد على الرقم التسلسلي على مستوى نشاط العملية {S17}"},"ac-q3":{"id":"ac-q3","type":"num","prompt":"كم رصيد الأمر بعد الاستلام؟ المادة المصروفة 1,337.70 ر.س، وقيمة الاستلام 1,210.30 ر.س","unit":"ر.س","answer":127.4,"tol":0.02,"wrongs":[[2548,0.02,"جمع الاستلام بدل طرحه","الاستلام يخفض رصيد الأمر {S14}"]],"solution":"1,337.70 − 1,210.30 = 127.40 ر.س {S14}"},"ac-q4":{"id":"ac-q4","type":"mcq","prompt":"حتى متى يُحسب الإنتاج تحت التشغيل WIP؟","options":[["حتى تصبح حالة الأمر «مُسلَّم» أو «مكتمل فنياً»",null],["حتى أول تأكيد","يُحسب حتى حالة مُسلَّم أو مكتمل فنياً {S12}"],["حتى إنشاء الأمر","عند الإنشاء لا توجد ترحيلات فعلية {S8}"],["حتى صرف أول مادة","يُحسب حتى حالة مُسلَّم أو مكتمل فنياً {S12}"]],"correct":0,"tags":[null,"خلط في توقيت WIP","خلط بين الإنشاء وWIP","خلط في توقيت WIP"],"solution":"WIP يُحسب حتى تصبح حالة الأمر «مُسلَّم» أو «مكتمل فنياً» {S12}"},"va-q3":{"id":"va-q3","type":"num","prompt":"احسب قيمة فرق كمية المادة: 20 كغ زائدة بسعر معياري 6.370 ر.س للكيلو","unit":"ر.س","answer":127.4,"tol":0.02,"wrongs":[[1337.7,0.02,"إدخال التكلفة الفعلية كلها","المطلوب قيمة الفرق فقط: 20 × 6.370"],[63.7,0.02,"استخدام نصف الفرق","الفرق 210 − 190 = 20 كغ"]],"solution":"20 × 6.370 = 127.40 ر.س"},"va-q4":{"id":"va-q4","type":"mcq","prompt":"ما شرط حساب الانحرافات على كائن تكلفة في SAP؟","options":[["وجود مفتاح انحراف في سجله الرئيسي",null],["وجود سعر معياري فقط","الشرط الموثق هو مفتاح الانحراف {S11}"],["أن تكون الفترة مفتوحة","هذا شرط الإصدار في Mark and Release {S7}"],["أن يكون الأمر بحالة «منشأ»","عند الإنشاء لا توجد ترحيلات فعلية {S8}"]],"correct":0,"tags":[null,"إغفال مفتاح الانحراف","خلط بين شرط الإصدار وشرط الانحراف","خلط بين حالات الأمر"],"solution":"لا تُحسب الانحرافات إلا إذا خُزّن مفتاح انحراف في السجل الرئيسي لكائن التكلفة {S11}"},"va-q5":{"id":"va-q5","type":"mcq","prompt":"أي فئة من فئات جانب المخرجات وليست من جانب المدخلات؟","options":[["Lot Size Variance",null],["Input Quantity Variance","من فئات جانب المدخلات {S11}"],["Scrap","من فئات جانب المدخلات {S11}"],["Resource-Usage Variance","من فئات جانب المدخلات {S11}"]],"correct":0,"tags":[null,"خلط بين جانبي المدخلات والمخرجات","خلط بين جانبي المدخلات والمخرجات","خلط بين جانبي المدخلات والمخرجات"],"solution":"فئات جانب المخرجات: Mixed-Price وLot Size وOutput Price وRemaining Variance {S11}"},"fa-q3":{"id":"fa-q3","type":"mcq","prompt":"في مثال SAP، أي مستند فسّر انحراف كمية المادة؟","options":[["مستند صرف المواد: 21 قطعة بدل 20",null],["مستند الاستلام","الاستلام يُقيَّم بالسعر المعياري {S14}"],["تقدير التكلفة","التقدير هو أساس التكلفة المستهدفة {S11}"],["مفتاح الانحراف","المفتاح شرط لحساب الانحراف وليس سببه {S11}"]],"correct":0,"tags":[null,"خلط بين الصرف والاستلام","خلط بين المعيار وسبب الانحراف","خلط بين شرط الحساب وسببه"],"solution":"صرف 21 قطعة بدل 20 مخططة أنتج انحراف كمية للمادة {S21}"},"po-q4":{"id":"po-q4","type":"mcq","prompt":"عند صرف المواد لأمر الإنتاج بالرجوع إلى حجزه، أي نوع حركة يحدده النظام؟","options":[["261",null],["101","101 لاستلام المنتج من الأمر {S27}"],["CO88","CO88 معاملة تسوية وليست نوع حركة {S22}"],["KKS1H","KKS1H معاملة حساب الانحراف {S20}"]],"correct":0,"tags":[null,"خلط بين الصرف والاستلام","خلط بين نوع الحركة والمعاملة","خلط بين نوع الحركة والمعاملة"],"solution":"عند الصرف بالرجوع إلى حجز الأمر يحدد النظام نوع الحركة 261 {S26}"},"cl-q1":{"id":"cl-q1","type":"mcq","prompt":"أمر إنتاج اكتمل وبقي عليه رصيد. ما الترتيب الصحيح لإقفاله في Product Cost by Order؟","options":[["الانحراف ← التسوية ← الإغلاق",null],["التسوية ← الانحراف ← الإغلاق","يُحسب WIP والانحراف قبل التسوية {S22}"],["الإغلاق ← الانحراف ← التسوية","الأمر المغلق لا يقبل ترحيلات، وشرط إغلاقه رصيد صفر {S24}"],["الانحراف ← الإغلاق ← التسوية","الإغلاق يشترط رصيداً صفراً، والرصيد لا يصبح صفراً قبل التسوية {S22} {S24}"]],"correct":0,"tags":[null,"تسوية قبل حساب الانحراف","إغلاق قبل الإقفال","إغلاق قبل التسوية"],"solution":"الانحراف أولاً {S23}، ثم التسوية التي تنقل الفرق إلى المحاسبة المالية {S22}، ثم الإغلاق بعد أن يصبح الرصيد صفراً {S24}"},"cl-q2":{"id":"cl-q2","type":"mcq","prompt":"ما شرطا إغلاق أمر الإنتاج بحالة CLSD حسب SAP Help؟","options":[["حالة REL أو TECO، ورصيد الأمر صفر",null],["حالة «منشأ» فقط","الشرط حالة REL أو TECO {S24}"],["حساب WIP فقط","الشرط رصيد صفر وحالة REL أو TECO {S24}"],["إصدار سعر معياري جديد","الإصدار يخص تقدير التكلفة لا إغلاق الأمر {S7}"]],"correct":0,"tags":[null,"خطأ في حالة الأمر","خطأ في شرط الإغلاق","خلط بين الإصدار والإغلاق"],"solution":"يجب أن يكون الأمر بحالة REL أو TECO، ورصيده صفراً {S24}"},"cl-q3":{"id":"cl-q3","type":"mcq","prompt":"أي معاملة يوثقها SAP Help للتسوية الفعلية الجماعية لأوامر الإنتاج؟","options":[["CO88",null],["KKS1H","KKS1H لحساب الانحراف {S20}"],["MMPV","MMPV لفتح الفترة {S7}"],["KP26","KP26 لتخطيط أسعار الأنشطة {S4}"]],"correct":0,"tags":[null,"خلط بين الانحراف والتسوية","خلط بين فتح الفترة والتسوية","خلط بين التخطيط والتسوية"],"solution":"CO88 للتسوية الفعلية الجماعية لأوامر الإنتاج، وCO88H نسختها المبنية على SAP HANA {S22}"}},"GLOSSARY":[["دفتر اليومية الموحد","Universal Journal","ACDOCA","جدول واحد لبيانات FI والأصول وCO وتحليل الربحية ودفتر المواد في بنود واحدة","intro","S1"],["التكاليف الأولية أو الإيرادات","Primary Costs or Revenue","G/L Account Type","حساب قائمة دخل يعمل كعنصر تكلفة للتكاليف الأولية، مثل الرواتب والإدارة","intro","S2"],["التكاليف الثانوية","Secondary Costs","G/L Account Type","حساب قائمة دخل لتدفقات القيمة الداخلية مثل تحميل التكاليف غير المباشرة","intro","S2"],["صرف المواد","Goods Issue","—","سحب المواد من المخزون للأمر، فتنشأ التكاليف الفعلية","production-orders","S8"],["التأكيد","Confirmation","—","تأكيد العمليات يخفض مركز التكلفة ويزيد الأمر","production-orders","S8"],["استلام المنتج","Goods Receipt","—","يُقيَّم بالكمية المسلّمة × السعر المعياري عادةً ويُدائن الأمر","production-orders","S14"],["التسوية","Settlement","—","تُطلق بعد حساب الانحراف وتنقل التكلفة إلى المخزون أو تكلفة المبيعات","actual-cost","S8"],["قائمة المواد","Bill of Materials (BOM)","BOM","دليل لمكونات المادة، وتحتاج حالة مُصدرة لتُستخدم في التكلفة","master-data","S5"],["مسار التصنيع","Routing","—","عملياته ومراكز عملها ومددها وأنشطتها تحدد التكلفة","master-data","S5"],["مركز العمل","Work Center","—","يُربط بمركز تكلفة واحد في كل مرة","master-data","S5"],["نسخة الإنتاج","Production Version","MRP 4 · Costing 1","إلزامية، وتعرّف تركيبة المسار وقائمة المواد وحجم الدفعة","master-data","S5"],["الوصفة الرئيسية","Master Recipe","—","تضم عمليات ومراحل، ويستخدمها أمر العملية","process-orders","S10"],["المورد","Resource","—","تُنفذ عليه عمليات الوصفة، ويرتبط بمركز تكلفة وأنواع أنشطته","process-orders","S10"],["مركز التكلفة","Cost Center","—","مجال مسؤولية يتكبد التكاليف ويؤثر فيها","cost-centers","S3"],["نوع النشاط","Activity Type","KP26","يصنف الأنشطة ويعمل كأساس لتحميل التكاليف على المستفيدين","cost-centers","S3"],["المؤشر الإحصائي","Statistical Key Figure","—","عامل مرتبط بمراكز التكلفة يُستخدم كأساس للتوزيع","cost-centers","S3"],["متغير التكاليف","Costing Variant","—","يحدد استراتيجية التقييم وتواريخ صلاحية الأسعار","product-costing","S6"],["تفصيل مكوّنات التكلفة","Cost Component Split","—","مجموعة المكوّنات التي تكوّن التكلفة الإجمالية للمادة","product-costing","S15"],["التقدير المعياري","Standard Cost Estimate","—","يصبح السعر المعياري الحالي عند الإصدار، وهو التكلفة المستهدفة في نسخة 0","standard-cost","S7"],["التكاليف المخططة","Planned Costs","—","ناتجة عن تقدير التكلفة بهيكل الكميات","product-costing","S8"],["التكاليف المستهدفة","Target Costs","Version 0","في نسخة 0 هي التقدير المعياري، وفي مثال SAP المرتبط بالأحداث: الكمية السليمة × تكلفة القطعة المتغيرة","variance","S11"],["التكاليف الفعلية","Actual Costs","—","تنشأ عند صرف المواد للأمر، وهي تكاليف الرقابة في نسخة 0","actual-cost","S8"],["التعليم والإصدار","Mark and Release","MMPV","التعليم يضع السعر المستقبلي (VO)، والإصدار يجعله حالياً (FR) ويعيد التقييم","standard-cost","S7"],["مؤشر التحكم في السعر","Price Control","S · V","في تسوية مجمّع تكلفة المنتج: مع S إلى حساب فروق الأسعار، ومع V إلى حساب المخزون","standard-cost","S13"],["أمر الإنتاج","Production Order","—","كائن التكلفة في التصنيع المنفصل","production-orders","S9"],["أمر العملية","Process Order","—","كائن التكلفة في التصنيع بالعمليات","process-orders","S9"],["المنتج المشترك","Co-Product","—","له بند أمر مستقل، وتُوزع عليه التكاليف من رأس الأمر","process-orders","S10"],["المنتج الثانوي","By-Product","—","يُقيَّم بسعر بيانات المادة أو بهيكل توزيع","process-orders","S10"],["الإنتاج تحت التشغيل","Work in Process (WIP)","—","يُحسب حتى حالة مُسلَّم أو مكتمل فنياً","actual-cost","S12"],["التحميل غير المباشر","Overhead","—","يُحسب آلياً في نطاق 3F0 دون تشغيل نهاية فترة","actual-cost","S8"],["مفتاح الانحراف","Variance Key","—","شرط لحساب الانحرافات، يُخزن في عرض التكلفة لبيانات المادة","variance","S11"],["انحراف كمية المدخلات","Input Quantity Variance","—","من فئات جانب المدخلات","variance","S11"],["انحراف سعر المدخلات","Input Price Variance","—","من فئات جانب المدخلات","variance","S11"],["المتبقي من المدخلات","Remaining Input Variance","—","من فئات جانب المدخلات","variance","S11"],["انحراف الهالك","Scrap Variance","—","قيمة الفرق بين كمية الهالك المستهدفة والفعلية","variance","S11"],["أمر الورشة","Shop Floor Order","PEO","نسخة موسعة من أمر الإنتاج بنسخة إنتاج مُدارة بالإصدارات","peo","S17"],["مسار الورشة","Shop Floor Routing","PEO","مسار يُدار بالإصدارات ويضم أنشطة العملية","peo","S16"],["نشاط العملية","Operation Activity","PEO","مهمة تنفيذية تحت العملية، والتأكيد يتم عليها","peo","S17"],["هندسة الإنتاج وعملياته","Production Engineering and Operations (PEO)","PEO","حل للإنتاج منخفض الحجم عالي التعقيد كثير التغيير","peo","S16"],["إنشاء أمر إنتاج","Create Production Order","CO01","معاملة إنشاء أمر الإنتاج","production-orders","S25"],["صرف لأمر","Goods Issue for Order","261","نوع الحركة الذي يحدده النظام عند الصرف بالرجوع إلى حجز الأمر","production-orders","S26"],["تأكيد بإيصال وقت","Time Ticket Confirmation","CO11N","تأكيد أمر الإنتاج، ويمكن فيه ترحيل حركات المخزون","production-orders","S28"],["استلام من أمر","Goods Receipt for Order","101","نوع الحركة لاستلام المنتج من أمر الإنتاج","production-orders","S27"],["حساب الانحراف","Variance Calculation","KKS1H","حساب انحرافات أوامر الإنتاج في SAP Accounting powered by SAP HANA","actual-cost","S20"],["التسوية الجماعية لأوامر الإنتاج","Actual Settlement: Production Orders","CO88 · CO88H","تسوية فعلية جماعية لأوامر الإنتاج، وCO88H نسختها المبنية على SAP HANA","actual-cost","S22"],["مغلق","Closed","CLSD","حالة تمنع التأكيدات وحركات المخزون، وشرطها رصيد صفر وحالة REL أو TECO","actual-cost","S24"]],"COMPANIES":[{"name":"المراعي","en":"Almarai","site":"","country":"السعودية","sector":"أغذية ومشروبات","industrial":true,"solution":"RISE with SAP on Google Cloud · SAP S/4HANA","version":"غير محدد في المصدر","status":"live","src":"https://news.sap.com/mena/2025/01/almarai-deploys-sap-solutions-to-power-strategic-expansion/","srcName":"SAP News Center","date":"2025-01-08"},{"name":"هرفي للخدمات الغذائية","en":"Herfy Food Services","site":"","country":"السعودية","sector":"خدمات غذائية","industrial":false,"solution":"RISE with SAP Premium Edition · SAP S/4HANA · SAP BTP · SAP Datasphere","version":"غير محدد في المصدر","status":"announced","src":"https://news.sap.com/mena/2025/02/herfy-adopts-rise-with-sap/","srcName":"SAP News Center","date":"2025-02-12"},{"name":"الشركة السعودية الاستثمارية لإعادة التدوير","en":"Saudi Investment Recycling Company (SIRC)","site":"","country":"السعودية","sector":"إعادة التدوير وإدارة النفايات","industrial":true,"solution":"SAP S/4HANA · SAP Analytics Cloud · SAP Ariba · SAP SuccessFactors","version":"غير محدد في المصدر","status":"live","note":"الشركة الأم والتابعتان Akam وReviva","src":"https://news.sap.com/mena/2024/04/saudi-investment-recycling-company-and-sap-extend-partnership-with-new-deployment-and-mou-on-sustainability/","srcName":"SAP News Center","date":"2024-04-16"},{"name":"أرامكو السعودية","en":"Saudi Aramco","site":"https://www.aramco.com","country":"السعودية","sector":"نفط وغاز","industrial":true,"solution":"S/4 HANA · Business Technology Platform","version":"غير محدد في المصدر","status":"announced","note":"تحالف استراتيجي لتوسيع رقمنة أنظمة ERP","src":"https://www.aramco.com/en/news-media/news/2020/aramco-continues-progress-in-digital-transformation-with-sap-strategic-alliance","srcName":"أرامكو · خبر رسمي","date":"2020-12-28"},{"name":"اللجنة الأولمبية والبارالمبية السعودية","en":"Saudi Olympic and Paralympic Committee","site":"","country":"السعودية","sector":"حوكمة رياضية","industrial":false,"solution":"RISE with SAP · SAP S/4HANA · SAP SuccessFactors · SAP Ariba · SAP Analytics Cloud","version":"غير محدد في المصدر","status":"live","note":"المرحلة الأولى","src":"https://news.sap.com/mena/2025/02/saudi-olympic-and-paralympic-committee-and-sap-celebrate-successful-deployment-of-rise-with-sap-advancing-vision-2030-goals","srcName":"SAP News Center","date":"2025-02-24"},{"name":"نفط الهلال","en":"Crescent Petroleum","site":"","country":"الإمارات","sector":"نفط وغاز (المنبع)","industrial":true,"solution":"SAP S/4HANA Oil & Gas · Upstream Hydrocarbon Accounting Management","version":"Model Company 1809 (المرحلة الأولى)","status":"live","src":"https://news.sap.com/mena/2024/09/crescent-petroleum-extends-sap-deployment/","srcName":"SAP News Center","date":"2024-09-09"},{"name":"حديد الإمارات أركان","en":"Emirates Steel Arkan","site":"","country":"الإمارات","sector":"حديد ومواد بناء","industrial":true,"solution":"RISE with SAP · SAP S/4HANA · Supply Chain Management · SAP Digital Supply Chain Management","version":"غير محدد في المصدر","status":"announced","src":"https://news.sap.com/mena/2024/03/emirates-steel-arkan-enhances-efficiency-and-sustainability-with-sap-cloud-erp/","srcName":"SAP News Center","date":"2024-03-25"},{"name":"مجموعة يوسف بن أحمد كانو","en":"YBA Kanoo Group","site":"","country":"البحرين","sector":"مجموعة متنوعة: شحن ولوجستيات وصناعة وطاقة","industrial":false,"solution":"SAP S/4HANA Private Cloud Edition (RISE with SAP)","version":"Private Cloud Edition","status":"live","src":"https://news.sap.com/mena/2022/10/yba-kanoo-group-goes-live-with-sap/","srcName":"SAP News Center","date":"2022-10-20"}],"SITE":{"short":"نابغ عبدالله","cardRole":"خبير التكاليف الصناعية","name":"نابغ عبدالله محمد","role":"رئيس حسابات ومحاسب تكاليف صناعية · مرشح CMA","tagline":"مطوّر منصة CMA in Action · تدرّب ذاتياً على SAP S/4HANA عاماً كاملاً","bio":"طوّرت CMA in Action لمساعدة الطلاب والمحاسبين على تطبيق مفاهيم محاسبة التكاليف في SAP، من حساب تكلفة المنتج إلى تفسير انحرافات الإنتاج بالرجوع إلى مستندات المصنع وبياناته","photo":"avatar.jpg","linkedin":"","email":"nabigabdalla@gmail.com","phoneLocal":"0502083782","tel":"+966502083782","whatsapp":"https://wa.me/966502083782"}};
@@ -373,29 +530,86 @@ function lessonScore(l){const ids=l.qs;const ok=ids.filter(i=>ST.ans[i]&&ST.ans[
 function nextLesson(){return LESSONS.find(l=>!lessonScore(l).done)||null}
 function pillFor(l){const s=lessonScore(l);if(s.done)return`<span class="pill ok">مكتمل</span>`;if(s.tried)return`<span class="pill part">${s.ok}/${s.n}</span>`;return`<span class="pill">${s.n} أسئلة</span>`}
 
-/* ---------- chrome ---------- */
-const NAV=[["home","الرئيسية"],["lessons","الدروس"],["sim","المحاكي"],["progress","تقدمي"],["glossary","القاموس"],["companies","الشركات"],["sources","المراجع"],["story","القصة"]];
-function renderNav(r){const cur=LMAP[r]?"lessons":r;
-  const h=NAV.map(([id,t])=>`<a href="#${id}" class="${cur===id?"on":""}">${t}</a>`).join("");
-  $("#nav").innerHTML=h+`<a href="#intro" class="cta">ابدأ التدريب</a>`;$("#subnav").innerHTML=h;}
+/* ---------- extra state ---------- */
+ST.fav=ST.fav||[];ST.recent=ST.recent||[];ST.msgs=ST.msgs||[];
+const PAGES={home:"الرئيسية",lessons:"الدروس",sim:"المحاكي",progress:"تقدمي",glossary:"القاموس",companies:"دليل الشركات",sources:"المراجع الرسمية",story:"القصة"};
+const SIMS={order:{t:"أمر الإنتاج",d:"CO01 ← MIGO ← CO11N ← KKS1H ← CO88 ← CLSD"},std:{t:"التكلفة المعيارية",d:"MMPV ← التعليم ← الإصدار"},kp:{t:"سعر النشاط",d:"KP26 ← KP06"}};
+const TC_INDEX=[
+ ["CO01","إنشاء أمر الإنتاج","order",1,"{S25}"],["MIGO","صرف المواد 261 أو استلام المنتج 101","order","migo","{S26} {S27}"],
+ ["CO11N","تأكيد أمر الإنتاج","order",3,"{S28}"],["KKS1H","حساب انحرافات أوامر الإنتاج","order",5,"{S20}"],
+ ["CO88","التسوية الفعلية الجماعية لأوامر الإنتاج","order",6,"{S22}"],["CO88H","نسخة CO88 المبنية على SAP HANA","order",6,"{S22}"],
+ ["MMPV","فتح الفترة","std",0,"{S7}"],["KP26","تخطيط أسعار الأنشطة","kp",0,"{S4}"],["KP06","تخطيط تكاليف مركز التكلفة","kp",1,"{S4}"]];
+function logMsg(m){if(!m)return;ST.msgs.unshift({k:m.k,t:m.t,at:Date.now()});ST.msgs=ST.msgs.slice(0,40);save();msgBadge()}
+function msgBadge(){const b=$("#mpb");if(b)b.textContent=ST.msgs.length?`الرسائل ${ST.msgs.length}`:"الرسائل"}
+function isFav(id){return ST.fav.includes(id)}
+function favBtn(id){return `<button class="btn sm ghost fav ${isFav(id)?"on":""}" data-fav="${id}" aria-pressed="${isFav(id)}">${isFav(id)?"★ في المفضلة":"☆ أضف للمفضلة"}</button>`}
+function pushRecent(id){ST.recent=[id,...ST.recent.filter(x=>x!==id)].slice(0,6);save()}
+function itemInfo(id){if(LMAP[id])return{href:"#"+id,t:LMAP[id].title,s:"درس "+(LESSONS.indexOf(LMAP[id])+1)};
+  if(id.startsWith("sim-")){const k=id.slice(4);return SIMS[k]?{href:"#sim",t:"محاكي "+SIMS[k].t,s:SIMS[k].d,sim:k}:null}
+  if(PAGES[id])return{href:"#"+id,t:PAGES[id],s:"صفحة"};return null}
+function overall(){const all=LESSONS.flatMap(l=>l.qs),ok=all.filter(i=>ST.ans[i]&&ST.ans[i].ok).length;return{ok,n:all.length,pct:Math.round(ok/all.length*100)}}
+function statusOf(l){const s=lessonScore(l);return s.done?["ok","مكتمل"]:s.tried?["part","قيد التقدم"]:["none","لم يبدأ"]}
+function stBadge(l){const [c,t]=statusOf(l);return `<span class="ost ${c}">${t}</span>`}
+
+/* ---------- shell ---------- */
+const NAVM=[["home","الرئيسية"],["lessons","الدروس"],["sim","المحاكي"],["progress","تقدمي"]];
+const NAVX=[["glossary","القاموس"],["companies","الشركات"],["sources","المراجع"],["story","القصة"]];
+function renderShell(r){const cur=LMAP[r]?"lessons":r,o=overall(),nx=nextLesson(),last=ST.last&&LMAP[ST.last];
+  const a=(L)=>L.map(([id,t])=>`<a href="#${id}" class="${cur===id?"on":""}" ${cur===id?'aria-current="page"':""}>${t}</a>`).join("");
+  $("#nav").innerHTML=a(NAVM)+`<span class="sep" aria-hidden="true"></span>`+a(NAVX);
+  $("#subnav").innerHTML=a(NAVM)+a(NAVX);
+  const go=last&&!lessonScore(last).done?last:nx;
+  $("#startbtn").href=go?"#"+go.id:"#progress";$("#startbtn").textContent=o.ok?(go?"أكمل التدريب":"راجع تقدمك"):"ابدأ التدريب";
+  $("#pg").innerHTML=`<span class="pgt">${o.pct}%</span><span class="pgm" aria-hidden="true"><i style="width:${o.pct}%"></i></span>`;
+  document.documentElement.style.setProperty("--pgw",o.pct+"%");
+  $("#pg").title=`التقدم: ${o.ok} من ${o.n} إجابة صحيحة`;$("#pg").setAttribute("aria-label",$("#pg").title);
+  msgBadge();
+}
 function renderChrome(){
   $("#cc").innerHTML=`<summary aria-label="بطاقة التواصل"><span class="d"></span><b>${SITE.short}</b><span>${SITE.cardRole}</span></summary>
    <div class="body"><a href="mailto:${SITE.email}">${SITE.email}</a><a href="tel:${SITE.tel}">${SITE.phoneLocal}</a></div>`;
   if(window.innerWidth>=1500)$("#cc").open=true;
-  $("#foot").innerHTML=`<div class="wrap"><span>CMA in Action · محاسبة التكاليف الصناعية في SAP S/4HANA · مبادرة مستقلة غير تابعة لـ SAP أو IMA</span>
+  $("#foot").innerHTML=`<div class="wrap"><span>CMA in Action · محاسبة التكاليف الصناعية في SAP S/4HANA · مبادرة مستقلة غير تابعة لـ SAP أو IMA · واجهة تدريبية مستوحاة من تجربة SAP وليست منها</span>
    <span class="ct"><span>${SITE.short} · ${SITE.cardRole}</span><a class="mono" href="mailto:${SITE.email}">${SITE.email}</a><a class="mono" href="tel:${SITE.tel}">${SITE.phoneLocal}</a></span></div>`;
 }
+/* page header: breadcrumb + back */
+function pageHead(trail){return `<div class="phd"><button class="back" data-back="1" aria-label="رجوع (F3)">→ رجوع</button><nav class="bc" aria-label="مسار التنقل"><a href="#home">الرئيسية</a>${trail.map((x,i)=>`<span aria-hidden="true">‹</span>${x[1]&&i<trail.length-1?`<a href="${x[1]}">${esc(x[0])}</a>`:`<span ${i===trail.length-1?'aria-current="page"':""}>${esc(x[0])}</span>`}`).join("")}</nav></div>`}
 
-/* ---------- views ---------- */
+/* ---------- ALV ---------- */
+const ALVS={};
+function alv(id,cols,rows,opt={}){const st=ALVS[id]||(ALVS[id]={k:opt.sort||null,d:1});
+  let R=rows.slice();if(st.k){const c=cols.find(c=>c.k===st.k);const g=c&&c.sv||(r=>r[st.k]);R.sort((a,b)=>{const x=g(a),y=g(b);return (typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"ar"))*st.d})}
+  const th=cols.map(c=>`<th scope="col" class="${c.cls||""}">${c.ns?esc(c.l):`<button class="srt" data-alv="${id}" data-k="${c.k}" aria-label="ترتيب حسب ${esc(c.l)}">${esc(c.l)}<span aria-hidden="true">${st.k===c.k?(st.d>0?" ▲":" ▼"):" ⇅"}</span></button>`}</th>`).join("");
+  const tb=R.length?R.map(r=>`<tr>${cols.map(c=>`<td data-l="${esc(c.l)}" class="${c.cls||""}">${c.r?c.r(r):esc(r[c.k])}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${cols.length}" class="empty">${opt.empty||"لا توجد نتائج"}</td></tr>`;
+  return `<div class="alv"><div class="alvbar"><b>${esc(opt.title||"")}</b><span class="muted small">العناصر (${R.length})</span></div><div class="alvt"><table class="stk"><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div></div>`}
+
+/* ---------- launchpad ---------- */
+function tile(o){return `<a class="tile ${o.cls||""}" href="${o.href}" ${o.sim?`data-sim="${o.sim}"`:""} ${o.lab?`aria-label="${esc(o.lab)}"`:""}><span class="tt">${o.t}</span><span class="ts">${o.s||""}</span><span class="tf">${o.f||""}</span></a>`}
 function vHome(){
-  const nx=nextLesson(), last=ST.last&&LMAP[ST.last]?LMAP[ST.last]:null;
+  const nx=nextLesson(), last=ST.last&&LMAP[ST.last]?LMAP[ST.last]:null,o=overall();
   const resume=last?`<a class="btn" href="#${last.id}">أكمل من حيث توقفت: ${esc(last.title)}</a>`:"";
+  const startT=[tile({href:nx?"#"+nx.id:"#progress",cls:"pri",t:o.ok?"الدرس التالي":"ابدأ التدريب",s:nx?esc(nx.title):"أكملت كل الدروس",f:nx?`درس ${LESSONS.indexOf(nx)+1} من ${LESSONS.length}`:""})];
+  if(last)startT.push(tile({href:"#"+last.id,t:"أكمل من حيث توقفت",s:esc(last.title),f:stBadge(last)}));
+  startT.push(tile({href:"#progress",t:"تقدمي",s:`${o.ok} من ${o.n} إجابة صحيحة`,f:`<span class="kpi">${o.pct}%</span><span class="pgm"><i style="width:${o.pct}%"></i></span>`}));
+  startT.push(tile({href:"#sim",sim:"order",t:"محاكي أمر الإنتاج",s:SIMS.order.d,f:`${Object.keys(SS("order").done).length}/8 خطوات`}));
+  const grp=(t,tiles)=>tiles.length?`<section class="grp"><h2 class="gh">${t}</h2><div class="tiles">${tiles.join("")}</div></section>`:"";
+  const favT=ST.fav.map(itemInfo).filter(Boolean).map(x=>tile({href:x.href,sim:x.sim,t:esc(x.t),s:esc(x.s),f:"★"}));
+  const recT=ST.recent.map(itemInfo).filter(Boolean).map(x=>tile({href:x.href,sim:x.sim,t:esc(x.t),s:esc(x.s)}));
+  const unitG=D.UNITS.map(u=>grp(`${u.n}. ${u.name} · ${u.q}`,LESSONS.filter(l=>l.unit===u.n).map(l=>{const s=lessonScore(l);return tile({href:"#"+l.id,t:esc(l.title),s:`<span class="en">${esc(l.en)}</span>`,f:`${stBadge(l)}<span class="num">${s.ok}/${s.n}</span>`})}))).join("");
+  const simG=grp("المحاكيات",Object.entries(SIMS).map(([k,v])=>tile({href:"#sim",sim:k,t:v.t,s:`<span class="en">${v.d}</span>`,f:`${Object.keys(SS(k).done).length}/${k==="order"?8:k==="std"?3:2} خطوات`})));
+  const refG=grp("المراجع والأدوات",[tile({href:"#glossary",t:"القاموس",s:`${D.GLOSSARY.length} مصطلحاً`}),tile({href:"#companies",t:"دليل الشركات",s:`${D.COMPANIES.length} شركات`}),tile({href:"#sources",t:"المراجع الرسمية",s:`${Object.keys(SRC).length} مرجعاً`}),tile({href:"#story",t:"القصة",s:"لماذا بنيت المنصة"})]);
   return `<div class="view">
   <section class="hero">
     <span class="kicker">CMA in Action</span>
     <h1>تتبّع تكلفة الإنتاج في SAP، من أرض المصنع إلى تقرير الانحراف</h1>
     <p class="lead">مسار عربي مجاني في محاسبة التكاليف الصناعية على SAP S/4HANA. تبدأ بأمر إنتاج ببيانات تدريبية محددة، وتحسب تكلفته، وتنفّذه في محاكاة تدريبية، ثم تفسّر انحرافه وتقفله بالترتيب الصحيح</p>
-    <div class="btns"><a class="btn pri" href="#intro">ابدأ التدريب</a><a class="btn" href="#sim">جرّب المحاكي</a>${resume}</div>
+    <div class="btns"><a class="btn pri" href="${nx?"#"+nx.id:"#intro"}">ابدأ التدريب</a><a class="btn" href="#sim">جرّب المحاكي</a>${resume}</div>
+    ${SIM_WARN}
+  </section>
+  ${grp("ابدأ",startT)}${grp("المفضلة",favT)}${grp("آخر ما فُتح",recT)}
+  ${unitG}${simG}${refG}
+  <section>
+    <span class="kicker">الحالة التي تتدرب عليها</span>
     <div class="trail" aria-label="الحالة التي تتدرب عليها">
       <div class="t"><span class="c">GI · 261</span><span class="v">1,337.70</span><span class="l">صرف 210 كغ خام PVC</span></div>
       <div class="t"><span class="c">GR · 101</span><span class="v">−1,210.30</span><span class="l">استلام 950 قطعة بالمعيار</span></div>
@@ -405,7 +619,6 @@ function vHome(){
     </div>
     <p class="small muted">الأرقام بالريال من بيانات تدريبية زوّدها معد المنصة ${rf("{U1} {U2}")}، والمعاملات وقواعدها من مراجع SAP الرسمية ${rf("{S26} {S27} {S20} {S22} {S24}")}</p>
   </section>
-
   <section>
     <span class="kicker">الخلاصة</span>
     <h2>ما ستتعلمه في ${LESSONS.length} درساً</h2>
@@ -416,13 +629,6 @@ function vHome(){
     </div>
     <p class="note">كل معلومة فنية أو محاسبية تحمل رمز مرجعها الرسمي، مثل ${rf("{S8}")}. اضغطه لتفتح صفحة SAP Learning أو SAP Help Portal التي تثبتها</p>
   </section>
-
-  <section>
-    <span class="kicker">المسار</span>
-    <h2>أربع وحدات، كل وحدة تجيب عن سؤال</h2>
-    ${unitsHTML()}
-  </section>
-
   <section class="card">
     <div class="story">
       <div class="stack">
@@ -437,7 +643,6 @@ function vHome(){
       </div>
     </div>
   </section>
-
   <section>
     <span class="kicker">الفيديو</span>
     <h2>${esc(D.VIDEO_SOON)}</h2>
@@ -446,41 +651,51 @@ function vHome(){
 }
 function feedbackBtns(){const sub=encodeURIComponent("ملاحظات على CMA in Action");
   return `<div class="btns"><a class="btn pri sm" href="mailto:${SITE.email}?subject=${sub}">أرسل ملاحظاتك بالبريد</a><a class="btn sm" href="${SITE.whatsapp}" target="_blank" rel="noopener">واتساب</a><button class="copy" data-copy="${SITE.email}">نسخ البريد</button></div>`}
-function unitsHTML(){
-  return `<div class="units">${D.UNITS.map(u=>{const ls=LESSONS.filter(l=>l.unit===u.n);
-    return `<div class="card unit"><header><span class="n">0${u.n}</span><h3>${u.name}</h3><span class="q">${u.q}</span></header>
-    <ul class="ll">${ls.map(l=>`<li><a href="#${l.id}"><span class="ix">${String(LESSONS.indexOf(l)+1).padStart(2,"0")}</span><span class="tt">${esc(l.title)}<small>${esc(l.en)}</small></span>${pillFor(l)}</a></li>`).join("")}</ul></div>`}).join("")}</div>`;
-}
+
+/* ---------- lessons list (ALV) ---------- */
+let LF={q:"",unit:"all",st:"all"};
 function vLessons(){const nx=nextLesson();
-  return `<div class="view"><section><span class="kicker">الدروس</span><h1>مسار التكاليف الصناعية</h1>
+  return `<div class="view">${pageHead([["الدروس"]])}<section><span class="kicker">الدروس</span><h1>مسار التكاليف الصناعية</h1>
   <p class="lead">كل درس يبدأ بسؤال عمل، ثم الإطار الذي يجيب عنه، ثم التطبيق بالأرقام، ثم الخلاصة</p>
   ${nx?`<div class="btns"><a class="btn pri" href="#${nx.id}">الدرس التالي: ${esc(nx.title)}</a></div>`:""}
-  ${unitsHTML()}</section></div>`}
+  <div class="filters" role="search"><input class="inp" id="lq" type="search" placeholder="ابحث في الدروس" value="${esc(LF.q)}" aria-label="بحث في الدروس">
+  <select class="inp" id="lu" aria-label="الوحدة"><option value="all">كل الوحدات</option>${D.UNITS.map(u=>`<option value="${u.n}" ${LF.unit==String(u.n)?"selected":""}>${u.n}. ${u.name}</option>`).join("")}</select>
+  <select class="inp" id="ls" aria-label="الحالة"><option value="all">كل الحالات</option>${[["ok","مكتمل"],["part","قيد التقدم"],["none","لم يبدأ"]].map(([v,t])=>`<option value="${v}" ${LF.st===v?"selected":""}>${t}</option>`).join("")}</select></div>
+  <div id="lal">${lessonALV()}</div></section></div>`}
+function lessonALV(){const q=LF.q.trim().toLowerCase();
+  const rows=LESSONS.map((l,i)=>({l,i:i+1,title:l.title,unit:l.unit,mfg:l.mfg,ok:lessonScore(l).ok,st:statusOf(l)[1],stc:statusOf(l)[0]}))
+   .filter(r=>(LF.unit==="all"||String(r.unit)===LF.unit)&&(LF.st==="all"||r.stc===LF.st)&&(!q||[r.l.title,r.l.en,r.l.question,r.l.mfg].join(" ").toLowerCase().includes(q)));
+  return alv("lessons",[{k:"i",l:"#",cls:"n",sv:r=>r.i},{k:"title",l:"الدرس",r:r=>`<a href="#${r.l.id}">${esc(r.title)}</a><span class="en sub">${esc(r.l.en)}</span>`},{k:"unit",l:"الوحدة",sv:r=>r.unit,r:r=>esc(D.UNITS.find(u=>u.n===r.unit).name)},{k:"mfg",l:"نوع التصنيع"},{k:"ok",l:"صحيح",cls:"n",sv:r=>r.ok,r:r=>`${r.ok}/${r.l.qs.length}`},{k:"st",l:"الحالة",r:r=>stBadge(r.l)}],rows,{title:"الدروس",sort:"i",empty:"لا يوجد درس يطابق البحث"})}
 
 function exampleHTML(ex){if(!ex)return"";
   return `<div class="stack"><h3>${rf(esc(ex.title))}</h3><div class="tbl"><table><thead><tr>${ex.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${ex.rows.map((r,i)=>`<tr class="${i===ex.total?"tot":""}">${r.map((c,j)=>`<td class="${/^[-−]?[\d,]+(\.\d+)?$/.test(String(c).trim())?"n":""}">${rf(esc(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex.basis?`<p class="basis">${rf(esc(ex.basis))}</p>`:""}</div>`}
 
+/* ---------- lesson object page ---------- */
 function vLesson(l){
-  ST.last=l.id;save();
-  const i=LESSONS.indexOf(l),prev=LESSONS[i-1],next=LESSONS[i+1],u=D.UNITS.find(x=>x.n===l.unit);
-  return `<div class="view narrow wrap0">
-  <div class="lhead">
-    <div class="crumb"><a href="#lessons">الدروس</a><span>/</span><span>الوحدة ${u.n} · ${u.name}</span><span>/</span><span>الدرس ${i+1} من ${LESSONS.length}</span></div>
-    <h1>${esc(l.title)}</h1><span class="en">${esc(l.en)}</span>
-    <div class="tags"><span class="pill">${esc(l.mfg)}</span>${pillFor(l)}</div>
-  </div>
-  <section class="qbox"><span class="kicker">سؤال العمل</span><p class="qq">${rf(esc(l.question))}</p><p class="why">${esc(l.why)}</p></section>
-  <section><span class="kicker">الإطار</span><h2>${esc(l.fwTitle)}</h2>
+  ST.last=l.id;pushRecent(l.id);save();
+  const i=LESSONS.indexOf(l),prev=LESSONS[i-1],next=LESSONS[i+1],u=D.UNITS.find(x=>x.n===l.unit),s=lessonScore(l);
+  const anchors=[["sec-q","سؤال العمل"],["sec-fw","الإطار"],["sec-app","التطبيق"],["sec-ex","التمرين"],["sec-take","الخلاصة"]];
+  return `<div class="view op">
+  ${pageHead([["الدروس","#lessons"],[`الوحدة ${u.n} · ${u.name}`,"#lessons"],[l.title]])}
+  <header class="oph">
+    <div class="ophm"><div class="stack"><h1>${esc(l.title)}</h1><span class="en">${esc(l.en)}</span></div><div class="opha" id="ophs">${stBadge(l)}</div></div>
+    <dl class="attrs"><div><dt>الوحدة</dt><dd>${u.n}. ${esc(u.name)}</dd></div><div><dt>الدرس</dt><dd class="num">${i+1} / ${LESSONS.length}</dd></div><div><dt>نوع التصنيع</dt><dd>${esc(l.mfg)}</dd></div>
+    <div><dt>إجابات صحيحة</dt><dd id="ophk"><span class="num">${s.ok}/${s.n}</span><span class="pgm"><i style="width:${Math.round(s.ok/s.n*100)}%"></i></span></dd></div></dl>
+    <div class="btns">${l.sim?`<a class="btn pri sm" href="#sim" data-sim="${l.sim.id}">افتح المحاكي</a>`:""}<button class="btn sm" data-jump="sec-ex">انتقل إلى التمرين</button>${favBtn(l.id)}</div>
+  </header>
+  <nav class="anch" aria-label="أقسام الدرس">${anchors.map(([id,t])=>`<button data-jump="${id}">${t}</button>`).join("")}</nav>
+  <section class="qbox" id="sec-q"><span class="kicker">سؤال العمل</span><p class="qq">${rf(esc(l.question))}</p><p class="why">${esc(l.why)}</p></section>
+  <section id="sec-fw"><span class="kicker">الإطار</span><h2>${esc(l.fwTitle)}</h2>
     <div class="fw">${l.fw.map((p,k)=>`<div class="p"><div class="hd">${l.ordered?`<span class="o">${k+1}</span>`:""}<b>${esc(p.h)}</b></div><span class="en">${esc(p.en)}</span><p>${rf(esc(p.t))}</p></div>`).join("")}</div>
     ${l.fwNote?`<p class="note">${rf(esc(l.fwNote))}</p>`:""}
   </section>
-  <section><span class="kicker">التطبيق</span><h2>بالأرقام وفي SAP</h2>
+  <section id="sec-app"><span class="kicker">التطبيق</span><h2>بالأرقام وفي SAP</h2>
     ${exampleHTML(l.example)}
     <div class="stack"><h3>خطوات المراجعة في SAP</h3><ol class="steps">${l.steps.map(s=>`<li>${rf(esc(s))}</li>`).join("")}</ol></div>
     ${l.sim?`<div class="simcta"><span>${esc(l.sim.label)}</span><a class="btn sm" href="#sim" data-sim="${l.sim.id}">افتح المحاكي</a></div>`:""}
-    <div class="stack"><h3>تمرين</h3><div class="qz">${l.qs.map((qid,k)=>qHTML(QS[qid],k)).join("")}</div></div>
   </section>
-  <section class="take"><span class="kicker">الخلاصة</span>
+  <section id="sec-ex"><span class="kicker">التمرين</span><h2>تمرين</h2><div class="qz">${l.qs.map((qid,k)=>qHTML(QS[qid],k)).join("")}</div></section>
+  <section class="take" id="sec-take"><span class="kicker">الخلاصة</span>
     <ul>${l.take.map(t=>`<li>${rf(esc(t))}</li>`).join("")}</ul>
     <div class="stack"><b class="small">المستندات التي تراجعها</b><ul class="clean small muted">${l.docs.map(t=>`<li>${rf(esc(t))}</li>`).join("")}</ul></div>
   </section>
@@ -489,9 +704,9 @@ function vLesson(l){
 }
 function qHTML(q,k){if(!q)return"";const a=ST.ans[q.id];
   let body;
-  if(q.type==="mcq"){body=`<div class="opts">${q.options.map((o,j)=>{let c="";if(a&&a.v===j)c=a.ok?"ok":"no";return `<button class="opt ${c}" data-q="${q.id}" data-o="${j}">${rf(esc(o[0]))}</button>`}).join("")}</div>`}
-  else{body=`<div class="numrow"><input class="inp" id="in-${q.id}" inputmode="decimal" autocomplete="off" aria-label="إجابتك" value="${a?esc(a.v):""}"><span class="muted small">${esc(q.unit||"")}</span><button class="btn sm" data-qn="${q.id}">تحقق</button></div>`}
-  return `<div class="qi" id="q-${q.id}"><p class="pr"><span class="num muted">${k+1}.</span> ${rf(esc(q.prompt))}</p>${body}<div id="fb-${q.id}">${a?fbHTML(q,a):""}</div></div>`}
+  if(q.type==="mcq"){body=`<div class="opts" role="group" aria-label="الخيارات">${q.options.map((o,j)=>{let c="";if(a&&a.v===j)c=a.ok?"ok":"no";return `<button class="opt ${c}" data-q="${q.id}" data-o="${j}">${rf(esc(o[0]))}</button>`}).join("")}</div>`}
+  else{body=`<div class="numrow"><label class="sro" for="in-${q.id}">إجابتك</label><input class="inp" id="in-${q.id}" inputmode="decimal" autocomplete="off" value="${a?esc(a.v):""}"><span class="muted small">${esc(q.unit||"")}</span><button class="btn sm" data-qn="${q.id}">تحقق</button></div>`}
+  return `<div class="qi" id="q-${q.id}"><p class="pr"><span class="num muted">${k+1}.</span> ${rf(esc(q.prompt))}</p>${body}<div id="fb-${q.id}" aria-live="polite">${a?fbHTML(q,a):""}</div></div>`}
 function fbHTML(q,a){
   if(a.ok)return `<div class="fb ok"><b>صحيح</b><span>${rf(esc(q.solution))}</span></div>`;
   let why="";
@@ -503,62 +718,73 @@ function answer(qid,v){const q=QS[qid];let ok;
   ST.ans[qid]={v,ok,at:new Date().toISOString()};save();
   const box=document.getElementById("q-"+qid),k=[...box.parentNode.children].indexOf(box);
   box.outerHTML=qHTML(q,k);
-  const l=LESSONS.find(l=>l.qs.includes(qid));if(l){const t=document.querySelector(".lhead .tags");if(t)t.innerHTML=`<span class="pill">${esc(l.mfg)}</span>${pillFor(l)}`}
+  const l=LESSONS.find(l=>l.qs.includes(qid));
+  logMsg({k:ok?"ok":"err",t:`${l?esc(l.title)+": ":""}السؤال ${k+1} ${ok?"صحيح":"غير صحيح"}`});
+  if(l){const s=lessonScore(l);const a=$("#ophs");if(a)a.innerHTML=stBadge(l);const b=$("#ophk");if(b)b.innerHTML=`<span class="num">${s.ok}/${s.n}</span><span class="pgm"><i style="width:${Math.round(s.ok/s.n*100)}%"></i></span>`}
+  renderShell(curRoute());
 }
 
-/* ---------- progress view ---------- */
+/* ---------- progress ---------- */
 function vProgress(){
   const all=LESSONS.flatMap(l=>l.qs),ok=all.filter(i=>ST.ans[i]&&ST.ans[i].ok).length,tried=all.filter(i=>ST.ans[i]).length;
   const done=LESSONS.filter(l=>lessonScore(l).done).length,nx=nextLesson(),last=ST.last&&LMAP[ST.last];
-  return `<div class="view"><section><span class="kicker">تقدمي</span><h1>أين وصلت</h1>
+  const simRows=Object.entries(SIMS).map(([k,v])=>({k,t:v.t,d:Object.keys(SS(k).done).length,n:k==="order"?8:k==="std"?3:2}));
+  return `<div class="view">${pageHead([["تقدمي"]])}<section><span class="kicker">تقدمي</span><h1>أين وصلت</h1>
   <p class="muted small">يُحفظ تقدمك في هذا المتصفح فقط</p>
   <div class="stats"><div class="stat"><span class="v num">${done}/${LESSONS.length}</span><span class="k">دروس مكتملة</span></div>
   <div class="stat"><span class="v num">${ok}/${all.length}</span><span class="k">إجابات صحيحة</span></div>
   <div class="stat"><span class="v num">${tried}</span><span class="k">أسئلة حاولتها</span></div></div>
-  <div class="bar" aria-hidden="true"><i style="width:${Math.round(ok/all.length*100)}%"></i></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(ok/all.length*100)}" aria-label="نسبة الإجابات الصحيحة"><i style="width:${Math.round(ok/all.length*100)}%"></i></div>
   <div class="btns">${last?`<a class="btn" href="#${last.id}">أكمل من حيث توقفت: ${esc(last.title)}</a>`:""}${nx?`<a class="btn pri" href="#${nx.id}">الدرس التالي: ${esc(nx.title)}</a>`:`<span class="pill ok">أكملت كل الدروس</span>`}</div>
   </section>
-  <section><h2>نتائج الاختبارات</h2><div class="tbl"><table><thead><tr><th>الدرس</th><th>صحيح</th><th>الحالة</th></tr></thead><tbody>
-  ${LESSONS.map(l=>{const s=lessonScore(l);return `<tr><td><a href="#${l.id}">${esc(l.title)}</a></td><td class="n">${s.ok}/${s.n}</td><td>${pillFor(l)}</td></tr>`}).join("")}</tbody></table></div>
+  <section><h2>نتائج الاختبارات</h2>${alv("prog",[{k:"i",l:"#",cls:"n",sv:r=>r.i},{k:"t",l:"الدرس",r:r=>`<a href="#${r.l.id}">${esc(r.t)}</a>`},{k:"ok",l:"صحيح",cls:"n",sv:r=>r.ok,r:r=>`${r.ok}/${r.n}`},{k:"st",l:"الحالة",r:r=>stBadge(r.l)}],
+   LESSONS.map((l,i)=>{const s=lessonScore(l);return{l,i:i+1,t:l.title,ok:s.ok,n:s.n,st:statusOf(l)[1]}}),{title:"نتائج الاختبارات",sort:"i"})}
+  ${alv("simp",[{k:"t",l:"المحاكي"},{k:"d",l:"الخطوات المنجزة",cls:"n",sv:r=>r.d,r:r=>`${r.d}/${r.n}`},{k:"go",l:"فتح",ns:1,r:r=>`<a href="#sim" data-sim="${r.k}">افتح</a>`}],simRows,{title:"المحاكيات"})}
   <div class="btns"><button class="btn sm ghost" data-reset="1">مسح تقدمي</button></div></section></div>`}
 
-/* ---------- glossary ---------- */
-let GQ="";
-function vGlossary(){return `<div class="view"><section><span class="kicker">القاموس</span><h1>المصطلحات المهنية</h1>
+/* ---------- glossary (ALV) ---------- */
+let GQ="",GL="all";
+function vGlossary(){return `<div class="view">${pageHead([["القاموس"]])}<section><span class="kicker">القاموس</span><h1>المصطلحات المهنية</h1>
   <p class="lead">${D.GLOSSARY.length} مصطلحاً بالعربية والإنجليزية، لكل منها مرجعه ودرسه</p>
-  <div class="filters"><input class="inp" id="gq" type="search" placeholder="ابحث بالعربية أو الإنجليزية أو الرمز" value="${esc(GQ)}" aria-label="بحث في المصطلحات"></div>
-  <div class="gl" id="gl">${glossList()}</div></section></div>`}
-function glossList(){const q=GQ.trim().toLowerCase();const L=D.GLOSSARY.filter(g=>!q||g.slice(0,4).join(" ").toLowerCase().includes(q));
-  if(!L.length)return `<p class="empty">لا يوجد مصطلح يطابق البحث</p>`;
-  return L.map(g=>`<div class="g"><div><b>${esc(g[0])}</b><span class="en">${esc(g[1])}${g[2]&&g[2]!=="—"?` · ${esc(g[2])}`:""}</span></div><div><p>${esc(g[3])} ${rf("{"+g[5]+"}")}</p>${LMAP[g[4]]?`<a class="small muted" href="#${g[4]}">الدرس: ${esc(LMAP[g[4]].title)}</a>`:""}</div></div>`).join("")}
+  <div class="filters" role="search"><input class="inp" id="gq" type="search" placeholder="ابحث بالعربية أو الإنجليزية أو الرمز" value="${esc(GQ)}" aria-label="بحث في المصطلحات">
+  <select class="inp" id="gl1" aria-label="الدرس"><option value="all">كل الدروس</option>${LESSONS.map(l=>`<option value="${l.id}" ${GL===l.id?"selected":""}>${esc(l.title)}</option>`).join("")}</select></div>
+  <div id="gl">${glossList()}</div></section></div>`}
+function glossList(){const q=GQ.trim().toLowerCase();const L=D.GLOSSARY.filter(g=>(GL==="all"||g[4]===GL)&&(!q||g.slice(0,4).join(" ").toLowerCase().includes(q)));
+  return alv("gloss",[{k:"ar",l:"المصطلح",r:r=>`<b>${esc(r.ar)}</b>`},{k:"en",l:"English",r:r=>`<span class="en">${esc(r.en)}</span>`},{k:"code",l:"الرمز",r:r=>r.code&&r.code!=="—"?`<code class="tc">${esc(r.code)}</code>`:"—"},{k:"m",l:"المعنى",ns:1,r:r=>`${esc(r.m)} ${rf("{"+r.src+"}")}`},{k:"lt",l:"الدرس",r:r=>LMAP[r.les]?`<a href="#${r.les}">${esc(LMAP[r.les].title)}</a>`:""}],
+   L.map(g=>({ar:g[0],en:g[1],code:g[2],m:g[3],les:g[4],src:g[5],lt:LMAP[g[4]]?LMAP[g[4]].title:""})),{title:"المصطلحات",empty:"لا يوجد مصطلح يطابق البحث"})}
 
-/* ---------- companies ---------- */
+/* ---------- companies (ALV) ---------- */
 let CF={q:"",country:"all",sector:"all",status:"all"};
 function vCompanies(){const C=D.COMPANIES,cs=[...new Set(C.map(c=>c.country))],ss=[...new Set(C.map(c=>c.sector))];
-  return `<div class="view"><section><span class="kicker">دليل الشركات</span><h1>شركات في الشرق الأوسط تستخدم SAP</h1>
+  return `<div class="view">${pageHead([["دليل الشركات"]])}<section><span class="kicker">دليل الشركات</span><h1>شركات في الشرق الأوسط تستخدم SAP</h1>
   <p class="lead">من إعلانات SAP News Center أو الشركة نفسها فقط. «تشغيل موثق» يعني أن المصدر أعلن بدء التشغيل، و«مشروع معلن» يعني أنه أعلن الاتفاق أو التبني. وما لم يذكره المصدر نكتب أمامه «غير محدد في المصدر»</p>
-  <div class="filters"><input class="inp" id="cq" type="search" placeholder="ابحث باسم الشركة أو الحل" value="${esc(CF.q)}" aria-label="بحث في الشركات">
+  <div class="filters" role="search"><input class="inp" id="cq" type="search" placeholder="ابحث باسم الشركة أو الحل" value="${esc(CF.q)}" aria-label="بحث في الشركات">
   <select class="inp" id="cc1" aria-label="الدولة"><option value="all">كل الدول</option>${cs.map(c=>`<option ${CF.country===c?"selected":""}>${esc(c)}</option>`).join("")}</select>
   <select class="inp" id="cc2" aria-label="القطاع"><option value="all">كل القطاعات</option>${ss.map(c=>`<option ${CF.sector===c?"selected":""}>${esc(c)}</option>`).join("")}</select>
   <select class="inp" id="cc3" aria-label="الحالة"><option value="all">كل الحالات</option><option value="live" ${CF.status==="live"?"selected":""}>تشغيل موثق</option><option value="announced" ${CF.status==="announced"?"selected":""}>مشروع معلن</option></select></div>
-  <div class="co" id="co">${companyList()}</div></section></div>`}
+  <div id="co">${companyList()}</div></section></div>`}
 function companyList(){const q=CF.q.trim().toLowerCase();
   const L=D.COMPANIES.filter(c=>(CF.country==="all"||c.country===CF.country)&&(CF.sector==="all"||c.sector===CF.sector)&&(CF.status==="all"||c.status===CF.status)&&(!q||[c.name,c.en,c.solution].join(" ").toLowerCase().includes(q)));
-  if(!L.length)return `<p class="empty">لا توجد شركة تطابق البحث</p>`;
-  return L.map(c=>`<article class="card c"><div class="top2"><div><h3>${esc(c.name)}</h3><span class="en">${esc(c.en)}</span></div><span class="badge ${c.status==="live"?"live":"ann"}">${c.status==="live"?"تشغيل موثق":"مشروع معلن"}</span></div>
-  <dl><dt>الدولة</dt><dd>${esc(c.country)}</dd><dt>القطاع</dt><dd>${esc(c.sector)}</dd><dt>الحل</dt><dd>${esc(c.solution)}</dd><dt>الإصدار</dt><dd>${esc(c.version)}</dd>${c.note?`<dt>ملاحظة</dt><dd>${esc(c.note)}</dd>`:""}<dt>الموقع</dt><dd>${c.site?`<a href="${c.site}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\//,""))}</a>`:"غير محدد في المصدر"}</dd>
-  <dt>المصدر</dt><dd><a href="${c.src}" target="_blank" rel="noopener">${esc(c.srcName)}</a> · <span class="num">${esc(c.date)}</span></dd><dt>آخر مراجعة</dt><dd class="num">${esc(D.REVIEWED)}</dd></dl></article>`).join("")}
+  return alv("comp",[{k:"name",l:"الشركة",r:c=>`<b>${esc(c.name)}</b><span class="en sub">${esc(c.en)}</span>${c.note?`<span class="sub muted">${esc(c.note)}</span>`:""}<span class="sub small">الموقع: ${c.site?`<a href="${c.site}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\//,""))}</a>`:"غير محدد في المصدر"}</span>`},
+   {k:"country",l:"الدولة"},{k:"sector",l:"القطاع"},{k:"solution",l:"الحل",ns:1},{k:"version",l:"الإصدار"},
+   {k:"status",l:"الحالة",r:c=>`<span class="badge ${c.status==="live"?"live":"ann"}">${c.status==="live"?"تشغيل موثق":"مشروع معلن"}</span>`},
+   {k:"date",l:"المصدر",sv:c=>c.date,r:c=>`<a href="${c.src}" target="_blank" rel="noopener">${esc(c.srcName)}</a><span class="sub num">${esc(c.date)}</span><span class="sub small muted">آخر مراجعة <span class="num">${esc(D.REVIEWED)}</span></span>`}],L,{title:"الشركات",empty:"لا توجد شركة تطابق البحث"})}
 
-/* ---------- sources ---------- */
-function vSources(){const ids=Object.keys(SRC).sort((a,b)=>a[0]===b[0]?parseInt(a.slice(1))-parseInt(b.slice(1)):a[0]==="S"?-1:1);
-  return `<div class="view narrow"><section><span class="kicker">المراجع</span><h1>المراجع الرسمية</h1>
+/* ---------- sources (ALV) ---------- */
+let SQ="";
+function vSources(){
+  return `<div class="view">${pageHead([["المراجع الرسمية"]])}<section class="narrow0"><span class="kicker">المراجع</span><h1>المراجع الرسمية</h1>
   <p class="lead">لا تنشر المنصة معلومة فنية أو محاسبية دون مرجع رسمي من SAP Learning أو SAP Help Portal. ما تعذّر توثيقه حُذف من المحتوى</p>
   <p class="note">كل مرجع يذكر الإصدار أو السيناريو الذي يغطيه. لا تعمّم معلومة من إصدار على آخر. رموز <span class="ref u">U</span> تشير إلى بيانات تدريبية زوّدها معد المنصة</p>
-  <div class="src">${ids.map(id=>{const s=SRC[id];return `<div class="r" id="ref-${id}"><span class="id">${id}</span><div>${s[1]?`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`:`<span>${esc(s[0])}</span>`}<small>${esc(s[2])}</small></div></div>`}).join("")}</div>
+  <div class="filters" role="search"><input class="inp" id="sq" type="search" placeholder="ابحث في المراجع" value="${esc(SQ)}" aria-label="بحث في المراجع"></div>
+  <div id="srl">${sourceList()}</div>
   <p class="small muted">آخر مراجعة للمحتوى: <span class="num">${esc(D.REVIEWED)}</span></p></section></div>`}
+function sourceList(){const q=SQ.trim().toLowerCase();
+  const rows=Object.keys(SRC).map(id=>({id,n:(id[0]==="S"?0:1000)+parseInt(id.slice(1)),t:SRC[id][0],u:SRC[id][1],v:SRC[id][2]})).filter(r=>!q||[r.id,r.t,r.v].join(" ").toLowerCase().includes(q));
+  return alv("src",[{k:"id",l:"الرمز",sv:r=>r.n,r:r=>`<span class="num" id="ref-${r.id}">${r.id}</span>`},{k:"t",l:"المرجع",r:r=>r.u?`<a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)}</a>`:esc(r.t)},{k:"v",l:"الإصدار أو السيناريو"}],rows,{title:"المراجع",sort:"id"})}
 
 /* ---------- story ---------- */
-function vStory(){return `<div class="view"><section class="narrow"><span class="kicker">القصة</span><h1>لماذا بنيت CMA in Action</h1>
+function vStory(){return `<div class="view">${pageHead([["القصة"]])}<section class="narrow"><span class="kicker">القصة</span><h1>لماذا بنيت CMA in Action</h1>
   <div class="prose">
    <p>قبل عام أجريت مقابلة في شركة نقي للمياه، وقُبلت، لكننا لم نتفق على الراتب</p>
    <p>لم تُتح لي فرصة العمل على SAP في وظيفة، فقررت أن أتدرّب عليه ذاتياً. استمر ذلك عاماً كاملاً</p>
@@ -581,45 +807,98 @@ function vStory(){return `<div class="view"><section class="narrow"><span class=
    <div><span class="k">الجوال</span><span class="num">${SITE.phoneLocal}</span><button class="copy" data-copy="${SITE.phoneLocal}">نسخ</button></div>
    ${SITE.linkedin?`<div><span class="k">LinkedIn</span><a href="${SITE.linkedin}" target="_blank" rel="noopener">الملف الشخصي</a></div>`:""}</div></div></div></section></div>`}
 
-/* ---------- simulator ---------- */
-const SIM_WARN=`<div class="simwarn" role="note"><i>SIM</i><span><b>محاكاة تدريبية.</b> ليست نظام SAP، ولا نسخة من شاشاته الرسمية. الشاشات مبسطة للتدريب، وكل قاعدة أو رقم فيها مرتبط بمرجعه الرسمي أو ببيانات المنصة</span></div>`;
+/* ---------- search ---------- */
+function searchIndex(q){q=q.trim().toLowerCase();if(!q)return[];const out=[];const Q=q.toUpperCase().replace(/\s+/g,"");
+  TC_INDEX.forEach(t=>{if(t[0].startsWith(Q)||t[1].includes(q))out.push({g:"المعاملات",t:t[0],s:t[1],act:{tc:t[0]},exact:t[0]===Q})});
+  LESSONS.forEach((l,i)=>{if([l.title,l.en,l.question,l.mfg].join(" ").toLowerCase().includes(q))out.push({g:"الدروس",t:l.title,s:`درس ${i+1} · ${l.en}`,href:"#"+l.id})});
+  D.GLOSSARY.forEach(g=>{if(g.slice(0,4).join(" ").toLowerCase().includes(q))out.push({g:"القاموس",t:g[0],s:g[1]+(g[2]&&g[2]!=="—"?" · "+g[2]:""),href:"#glossary",gq:g[1]})});
+  Object.entries(PAGES).forEach(([k,v])=>{if(v.includes(q))out.push({g:"الصفحات",t:v,s:"صفحة",href:"#"+k})});
+  out.sort((a,b)=>(b.exact?1:0)-(a.exact?1:0));return out.slice(0,12)}
+let SR=[],SRI=-1;
+function renderSR(){const box=$("#sr"),q=$("#cmd").value;SR=searchIndex(q);SRI=SR.length?0:-1;
+  if(!q.trim()){box.hidden=true;$("#cmd").setAttribute("aria-expanded","false");return}
+  let g="",h="";SR.forEach((r,i)=>{if(r.g!==g){g=r.g;h+=`<li class="srg" role="presentation">${g}</li>`}h+=`<li role="option" id="sr-${i}" class="sri ${i===SRI?"on":""}" data-sri="${i}" aria-selected="${i===SRI}"><b>${esc(r.t)}</b><span>${esc(r.s)}</span></li>`});
+  box.innerHTML=h||`<li class="srg">لا نتائج. جرّب رمز معاملة مثل CO01 أو اسم درس</li>`;box.hidden=false;$("#cmd").setAttribute("aria-expanded","true");
+  if(SRI>=0)$("#cmd").setAttribute("aria-activedescendant","sr-"+SRI)}
+function openSR(i){const r=SR[i];if(!r)return;$("#sr").hidden=true;$("#cmd").value="";$("#cmd").blur();
+  if(r.act&&r.act.tc){openTcode(r.act.tc)}else{if(r.gq){GQ=r.gq}location.hash=r.href.slice(1);if(location.hash===r.href)render()}}
+function openTcode(code){const t=TC_INDEX.find(x=>x[0]===code);if(!t)return false;SIMTAB=t[2];const s=SS(t[2]);let st=t[3];if(st==="migo")st=s.done[2]?4:2;s.cur=st;s.msg={k:"info",t:`فُتحت ${code}: ${t[1]}`};logMsg(s.msg);save();
+  if(location.hash==="#sim")render();else location.hash="sim";return true}
+
+/* ---------- simulator shell ---------- */
+const SIM_WARN=`<div class="simwarn" role="note"><i>SIM</i><span><b>محاكاة تدريبية مستوحاة من تجربة SAP.</b> ليست نظام SAP، ولا نسخة من واجهاته أو شاشاته أو علاماته الرسمية، ولا تستخدم شعاره أو أيقوناته. الشاشات مبسطة للتدريب، وكل قاعدة أو رقم فيها مرتبط بمرجعه الرسمي أو ببيانات المنصة</span></div>`;
 let SIMTAB="order";
 const DEF={
- order:()=>({cur:0,done:{},w:"200",p:"6.370",stdAns:"",qty:"950",created:false,rel:false,gi:"",yld:"",gr:"",varAns:"",pc:"S",settled:false,closed:false,lines:[],msg:null}),
- std:()=>({cur:0,done:{},stock:"10",old:"10",fut:"15",period:false,status:"KA",released:false,revAns:"",msg:null}),
- kp:()=>({cur:0,done:{},price:"50",qty:"100",planAns:"",msg:null})
+ order:()=>({cur:0,done:{},w:"200",p:"6.370",stdAns:"",qty:"950",created:false,rel:false,gi:"",yld:"",gr:"",varAns:"",pc:"S",settled:false,closed:false,lines:[],msg:null,miss:{},hint:{}}),
+ std:()=>({cur:0,done:{},stock:"10",old:"10",fut:"15",period:false,status:"KA",released:false,revAns:"",msg:null,miss:{},hint:{}}),
+ kp:()=>({cur:0,done:{},price:"50",qty:"100",planAns:"",msg:null,miss:{},hint:{}})
 };
-function SS(id){if(!ST.sim[id])ST.sim[id]=DEF[id]();return ST.sim[id]}
+function SS(id){if(!ST.sim[id])ST.sim[id]=DEF[id]();const s=ST.sim[id];s.miss=s.miss||{};s.hint=s.hint||{};return s}
 const ORDER_STEPS=[
  {t:"حساب المعيار للقطعة",tc:"—"},{t:"إنشاء الأمر وإصداره",tc:"CO01"},{t:"صرف المواد",tc:"MIGO · 261"},{t:"التأكيد",tc:"CO11N"},
  {t:"استلام المنتج",tc:"MIGO · 101"},{t:"حساب الانحراف",tc:"KKS1H"},{t:"التسوية",tc:"CO88"},{t:"إغلاق الأمر",tc:"CLSD"}];
 const STD_STEPS=[{t:"فتح الفترة",tc:"MMPV"},{t:"التعليم",tc:"Marking"},{t:"الإصدار",tc:"Release"}];
 const KP_STEPS=[{t:"تخطيط السعر الثابت",tc:"KP26"},{t:"تكاليف الخطة",tc:"KP06"}];
-const TCODES={order:{"CO01":1,"MIGO":"migo","CO11N":3,"KKS1H":5,"CO88":6},std:{"MMPV":0},kp:{"KP26":0,"KP06":1}};
-
-function vSim(){
-  return `<div class="view"><section><span class="kicker">المحاكي</span><h1>نفّذ الأمر خطوة بخطوة</h1>
+const TCODES={order:{"CO01":1,"MIGO":"migo","CO11N":3,"KKS1H":5,"CO88":6,"CO88H":6},std:{"MMPV":0},kp:{"KP26":0,"KP06":1}};
+/* الإرشاد: المهمة، ثم تلميحان متدرجان لا يذكران الناتج */
+const GUIDE={
+ order:[
+  ["احسب تكلفة مادة القطعة من الوزن وسعر الكيلو، وأدخل الناتج ثم اضغط تحقق",["السعر بالكيلو والوزن بالغرام. وحّد الوحدة أولاً","حوّل الغرامات إلى كيلو بالقسمة على 1000، ثم اضرب في سعر الكيلو"]],
+  ["احفظ الأمر بالمعاملة CO01، ثم أصدره",["زر الحفظ أولاً ثم زر الإصدار","الأمر بحالة «منشأ» لا يقبل ترحيلات فعلية {S8}"]],
+  ["اكتب MIGO في حقل رمز المعاملة، وأدخل الكمية المصروفة من بيانات الأمر، ثم رحّل",["استخدم F4 لترى قيم بيانات الأمر التدريبية","الكمية بالكيلو كما في مستند الصرف {U1}"]],
+  ["اكتب CO11N وأدخل الكمية السليمة المنتجة، ثم رحّل التأكيد",["الكمية السليمة بالقطعة لا بالكيلو","استخدم F4 لترى قيمة بيانات الأمر {U1}"]],
+  ["اكتب MIGO مرة أخرى لاستلام المنتج، ثم رحّل",["الاستلام يُقيَّم بالسعر المعياري {S14}","الكمية المستلمة هي الكمية السليمة"]],
+  ["اكتب KKS1H واحسب إجمالي الانحراف من الحقلين المعروضين",["الانحراف يقارن الفعلي بالمستهدف {S11}","اطرح المستهدفة من الفعلية، لا العكس"]],
+  ["اكتب CO88، راجع مؤشر السعر، ونفّذ التسوية",["التسوية تأتي بعد حساب الانحراف {S22}","مؤشر السعر يحدد الحساب المستقبِل {S22}"]],
+  ["أغلق الأمر بعد أن يصبح رصيده صفراً",["شرط الإغلاق رصيد صفر وحالة REL أو TECO {S24}","إن بقي رصيد، فارجع إلى الانحراف ثم التسوية"]]],
+ std:[
+  ["اكتب MMPV وافتح الفترة",["الإصدار يحتاج فترة مفتوحة {S7}","زر فتح الفترة في الشاشة"]],
+  ["راجع الكمية والسعرين، ثم علّم التقدير",["التعليم يضع السعر المستقبلي فقط {S7}","لا تتغير قيمة المخزون عند التعليم {S7}"]],
+  ["احسب مبلغ إعادة التقييم وأدخله، ثم أصدر",["إعادة التقييم تخص الكمية في المخزون {S7}","اضرب الكمية في الفرق بين السعر الجديد والقديم"]]],
+ kp:[
+  ["اكتب KP26، راجع السعر الثابت، ثم انقله",["القيمة الافتراضية من مثال SAP {S4}","زر نقل السعر في الشاشة"]],
+  ["اكتب KP06، احسب تكاليف الخطة الثابتة وأدخلها",["تكاليف الخطة تربط الكمية بالسعر {S4}","اضرب الاستهلاك المخطط في السعر الثابت"]]]
+};
+/* F4: قيم تدريبية لا تشمل حقول النواتج */
+const VH={
+ "o-w":[["200","الوزن الصافي للقطعة بالغرام","{U1}"]],"o-p":[["6.370","سعر كيلو خام PVC بدون ضريبة","{U2}"]],
+ "o-qty":[["950","الكمية السليمة من بيانات الأمر","{U1}"]],"o-gi":[["210","الكمية المصروفة بالكيلو","{U1}"]],
+ "o-y":[["950","الكمية السليمة بالقطعة","{U1}"]],"o-gr":[["950","الكمية السليمة المستلمة","{U1}"]],
+ "o-pc":[["S","سعر معياري","{S22}"],["V","متوسط متحرك","{S22}"]],
+ "s-stock":[["10","الكمية في مثال SAP","{S7}"]],"s-old":[["10","السعر قبل الإصدار في مثال SAP","{S7}"]],"s-fut":[["15","السعر بعد الإصدار في مثال SAP","{S7}"]],
+ "k-price":[["50","السعر الثابت في مثال SAP (EUR)","{S4}"]],"k-qty":[["100","الاستهلاك المخطط بالساعات في مثال SAP","{S4}"]]
+};
+function vhTc(){return Object.keys(TCODES[SIMTAB]).map(c=>{const t=TC_INDEX.find(x=>x[0]===c);return [c,t?t[1]:"",t?t[4]:""]})}
+function vSim(){pushRecent("sim-"+SIMTAB);
+  return `<div class="view">${pageHead([["المحاكي"],[SIMS[SIMTAB].t]])}<section><span class="kicker">المحاكي</span><h1>نفّذ الأمر خطوة بخطوة</h1>
   <p class="lead">اكتب رمز المعاملة أو اختر الخطوة، أدخل الكميات، وتابع رصيد الأمر بعد كل مستند. جرّب أيضاً الترتيب الخاطئ لترى لماذا يرفضه النظام</p>
   ${SIM_WARN}
-  <div class="simtabs" role="tablist">${[["order","أمر الإنتاج"],["std","التكلفة المعيارية"],["kp","سعر النشاط"]].map(([id,t])=>`<button role="tab" class="${SIMTAB===id?"on":""}" data-tab="${id}" aria-selected="${SIMTAB===id}">${t}</button>`).join("")}</div>
+  <div class="simtabs" role="tablist" aria-label="المحاكيات">${Object.entries(SIMS).map(([id,v])=>`<button role="tab" class="${SIMTAB===id?"on":""}" data-tab="${id}" aria-selected="${SIMTAB===id}">${v.t}</button>`).join("")}<span class="grow"></span>${favBtn("sim-"+SIMTAB)}<button class="btn sm ghost" data-keys="1" aria-label="اختصارات لوحة المفاتيح">اختصارات ؟</button></div>
   <div id="simbox">${simBox()}</div></section></div>`}
+function guideHTML(s,steps){const g=GUIDE[SIMTAB][s.cur];if(!g)return"";const lv=Math.max(s.hint[s.cur]||0,Math.min(2,s.miss[s.cur]||0));
+  return `<div class="guide" aria-live="polite"><div class="gtop"><b>الخطوة ${s.cur+1} من ${steps.length}</b>${s.done[s.cur]?`<span class="ost ok">منجزة</span>`:""}</div><p>${rf(esc(g[0]))}</p>
+  ${lv?`<ul class="hints">${g[1].slice(0,lv).map(h=>`<li>تلميح: ${rf(esc(h))}</li>`).join("")}</ul>`:""}
+  ${lv<2&&!s.done[s.cur]?`<button class="lnk" data-hint="1">${lv?"تلميح آخر":"أحتاج تلميحاً"}</button>`:""}</div>`}
 function simBox(){const s=SS(SIMTAB);const steps=SIMTAB==="order"?ORDER_STEPS:SIMTAB==="std"?STD_STEPS:KP_STEPS;
   const doneN=Object.keys(s.done).length;
   return `<div class="console">
-  <div class="cbar"><label for="tc">رمز المعاملة</label><input class="inp" id="tc" autocomplete="off" spellcheck="false" placeholder="${SIMTAB==="order"?"CO01":SIMTAB==="std"?"MMPV":"KP26"}" aria-label="رمز المعاملة"><button class="btn sm" data-tcgo="1">تنفيذ</button>
-   <span class="hint">${doneN}/${steps.length} خطوات · <button class="copy" data-simreset="1">إعادة البدء</button></span></div>
+  <div class="cbar"><label for="tc">رمز المعاملة</label><div class="inpw"><input class="inp" id="tc" autocomplete="off" spellcheck="false" placeholder="${SIMTAB==="order"?"CO01":SIMTAB==="std"?"MMPV":"KP26"}"><button class="f4" data-f4="tc" aria-label="قائمة رموز المعاملات (F4)">F4</button></div><button class="btn sm" data-tcgo="1">تنفيذ</button>
+   <span class="hint"><span class="pgm" aria-hidden="true"><i style="width:${Math.round(doneN/steps.length*100)}%"></i></span> ${doneN}/${steps.length} خطوات · <button class="copy" data-simreset="1">إعادة البدء</button></span></div>
   <div class="cgrid">
-   <ol class="stepper">${steps.map((x,i)=>`<li class="${s.done[i]?"done":""}"><button class="${s.cur===i?"on":""}" data-step="${i}"><span class="dot">${s.done[i]?"✓":i+1}</span><span>${x.t}<span class="tcx">${x.tc}</span></span></button></li>`).join("")}</ol>
-   <div class="screen">${SIMTAB==="order"?orderScreen(s):SIMTAB==="std"?stdScreen(s):kpScreen(s)}</div>
-   <aside class="ledger">${SIMTAB==="order"?orderLedger(s):SIMTAB==="std"?stdLedger(s):kpLedger(s)}</aside>
+   <ol class="stepper" aria-label="خطوات المحاكاة">${steps.map((x,i)=>`<li class="${s.done[i]?"done":""}"><button class="${s.cur===i?"on":""}" data-step="${i}" ${s.cur===i?'aria-current="step"':""}><span class="dot">${s.done[i]?"✓":i+1}</span><span>${x.t}<span class="tcx">${x.tc}</span></span></button></li>`).join("")}</ol>
+   <div class="screen">${guideHTML(s,steps)}${SIMTAB==="order"?orderScreen(s):SIMTAB==="std"?stdScreen(s):kpScreen(s)}
+    <div class="ftb"><button class="btn sm ghost" data-stepnav="-1" ${s.cur===0?"disabled":""}>→ الخطوة السابقة</button><button class="btn sm ghost" data-stepnav="1" ${s.cur===steps.length-1?"disabled":""}>الخطوة التالية ←</button></div></div>
+   <aside class="ledger" aria-label="ملخص الكائن">${SIMTAB==="order"?orderLedger(s):SIMTAB==="std"?stdLedger(s):kpLedger(s)}</aside>
   </div>
-  <div class="status ${s.msg?s.msg.k:"info"}" role="status" aria-live="polite"><span class="ic">${s.msg?(s.msg.k==="ok"?"OK":s.msg.k==="err"?"ERR":"INFO"):"INFO"}</span><span>${s.msg?rf(s.msg.t):"ابدأ من الخطوة المحددة، أو اكتب رمز المعاملة"}</span></div>
+  <div class="status ${s.msg?s.msg.k:"info"}" role="status" aria-live="polite"><span class="ic">${s.msg?(s.msg.k==="ok"?"OK":s.msg.k==="err"?"ERR":"INFO"):"INFO"}</span><span class="stx">${s.msg?rf(s.msg.t):"ابدأ من الخطوة المحددة، أو اكتب رمز المعاملة"}</span><button class="mpbtn" data-mp="1" aria-haspopup="dialog">الرسائل ${ST.msgs.length}</button></div>
   </div>`}
-function F(label,ref,inner){return `<div class="fld"><label>${label} ${rf(ref||"")}</label>${inner}</div>`}
-function inpF(id,val,ph){return `<input class="inp" id="${id}" inputmode="decimal" autocomplete="off" value="${esc(val)}" placeholder="${esc(ph||"")}">`}
+function F(label,ref,inner){const m=/id="([^"]+)"/.exec(inner);return `<div class="fld"><label ${m?`for="${m[1]}"`:""}>${label} ${rf(ref||"")}</label>${inner}</div>`}
+function inpF(id,val,ph){const i=`<input class="inp" id="${id}" inputmode="decimal" autocomplete="off" value="${esc(val)}" placeholder="${esc(ph||"")}">`;
+  return VH[id]?`<div class="inpw">${i}<button class="f4" data-f4="${id}" aria-label="قيم تدريبية (F4)">F4</button></div>`:i}
 function roF(v){return `<div class="ro">${v}</div>`}
 function row(k,v,hl){return `<div class="row ${hl?"hl":""}"><span>${k}</span><span class="num">${v}</span></div>`}
 function head(t,tc){return `<div class="sh"><code class="tc">${tc}</code><h3>${t}</h3></div>`}
+
 /* order math */
 function OM(s){const w=N(s.w),p=N(s.p),std=w/1000*p,gi=N(s.gi),gr=N(s.gr),yld=N(s.yld);
   const lines=s.lines,bal=lines.reduce((a,l)=>a+l.v,0);
@@ -652,7 +931,7 @@ function orderScreen(s){const m=OM(s);
    <div class="btns"><button class="btn pri sm" data-act="var" ${s.closed?"disabled":""}>احسب الانحراف</button></div>
    ${s.done[5]?varBreak(m):""}`;
   case 6:return head("تسوية الأمر","CO88")+`<p class="small muted">CO88 للتسوية الفعلية الجماعية لأوامر الإنتاج ${rf("{S22}")}. التسوية تنقل الفرق بين مدين الأمر ودائنه إلى المحاسبة المالية، ويُحسب WIP والانحراف قبلها ${rf("{S22}")}</p>
-   <div class="fields">${F("مؤشر السعر للمادة","{S22}",`<select class="inp" id="o-pc"><option value="S" ${s.pc==="S"?"selected":""}>S · سعر معياري</option><option value="V" ${s.pc==="V"?"selected":""}>V · متوسط متحرك</option></select>`)}${F("الحساب المستقبِل","{S22}",roF(s.pc==="S"?"حساب فروق الأسعار":"حساب المخزون"))}${F("رصيد الأمر الحالي (ر.س)","",roF(fmt(m.bal)))}</div>
+   <div class="fields">${F("مؤشر السعر للمادة","{S22}",`<div class="inpw"><select class="inp" id="o-pc"><option value="S" ${s.pc==="S"?"selected":""}>S · سعر معياري</option><option value="V" ${s.pc==="V"?"selected":""}>V · متوسط متحرك</option></select><button class="f4" data-f4="o-pc" aria-label="قيم تدريبية (F4)">F4</button></div>`)}${F("الحساب المستقبِل","{S22}",roF(s.pc==="S"?"حساب فروق الأسعار":"حساب المخزون"))}${F("رصيد الأمر الحالي (ر.س)","",roF(fmt(m.bal)))}</div>
    <div class="btns"><button class="btn pri sm" data-act="settle" ${s.settled||s.closed?"disabled":""}>تنفيذ التسوية</button></div>`;
   case 7:return head("إغلاق الأمر · حالة CLSD","CLSD")+`<p class="small muted">شرط الإغلاق: الأمر بحالة REL أو TECO، ورصيده صفر. بعد الإغلاق لا تُقبل تأكيدات ولا حركات مخزون ${rf("{S24}")}</p>
    <div class="calc">${row("الأمر مُصدر REL",s.rel?"✓":"✗")}${row("رصيد الأمر",fmt(m.bal)+(Math.abs(m.bal)<0.005?" ✓":" ✗"),1)}</div>
@@ -707,7 +986,7 @@ function kpLedger(s){return `<h4>مركز التكلفة</h4><div class="lines">
   <p class="small muted">عند التأكيد يخفض النظام مركز التكلفة ويزيد الأمر ${rf("{S8}")}</p>`}
 
 function val(id){const e=document.getElementById(id);return e?e.value:""}
-function simAct(a){const s=SS(SIMTAB),ok=t=>s.msg={k:"ok",t},err=t=>s.msg={k:"err",t};
+function simAct(a){const s=SS(SIMTAB),ok=t=>s.msg={k:"ok",t},err=t=>s.msg={k:"err",t};const cur0=s.cur,pm=s.msg;
  if(SIMTAB==="order"){
   ["w","p"].forEach(k=>{const v=val("o-"+k);if(v!=="")s[k]=v});
   const m0=OM(s);
@@ -737,43 +1016,110 @@ function simAct(a){const s=SS(SIMTAB),ok=t=>s.msg={k:"ok",t},err=t=>s.msg={k:"er
   if(a==="kp26"){const p=N(val("k-price"));if(!(p>0))err("أدخل سعراً صحيحاً");else{s.price=String(p);s.done[0]=1;ok("ظهر السعر في عمود Price Fixed {S4}. انتقل إلى KP06");s.cur=1}}
   else if(a==="kp06"){if(!s.done[0]){err("انقل السعر في KP26 أولاً");s.cur=0}else{s.qty=val("k-qty")||s.qty;s.planAns=val("k-plan");const t=N(s.qty)*N(s.price);if(Math.abs(N(s.planAns)-t)<=0.005){s.done[1]=1;ok(`صحيح: ${fmt(N(s.qty),0)} × ${fmt(N(s.price))} = ${fmt(t)} EUR {S4}`)}else err("غير صحيح. تكاليف الخطة الثابتة = الاستهلاك المخطط × السعر الثابت {S4}")}}
  }
- save();$("#simbox").innerHTML=simBox();
+ if(s.msg&&s.msg!==pm){logMsg(s.msg);if(s.msg.k==="err")s.miss[cur0]=(s.miss[cur0]||0)+1}
+ save();$("#simbox").innerHTML=simBox();renderShell(curRoute());
 }
 function tcGo(){const raw=(val("tc")||"").trim().toUpperCase().replace(/\s+/g,"");const s=SS(SIMTAB);const map=TCODES[SIMTAB];
   if(!raw){s.msg={k:"info",t:"اكتب رمز المعاملة، مثل "+Object.keys(map)[0]}}
   else if(!(raw in map)){s.msg={k:"err",t:`الرمز ${esc(raw)} غير متاح في هذه المحاكاة. المتاح: ${Object.keys(map).join("، ")}`}}
   else{let st=map[raw];if(st==="migo")st=s.done[2]?4:2;s.cur=st;s.msg={k:"info",t:`فُتحت ${esc(raw)}: ${(SIMTAB==="order"?ORDER_STEPS:SIMTAB==="std"?STD_STEPS:KP_STEPS)[st].t}`}}
-  save();$("#simbox").innerHTML=simBox();}
+  logMsg(s.msg);save();$("#simbox").innerHTML=simBox();}
+
+
+/* ---------- dialogs: value help, messages, shortcuts ---------- */
+let VHT=null,LASTF=null;
+function openDlg(title,body,ret){LASTF=ret||document.activeElement;const d=$("#dlg");d.innerHTML=`<div class="dlgc" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div class="dlgh"><h3 id="dlgt">${title}</h3><button class="x" data-close="1" aria-label="إغلاق (Esc)">✕</button></div><div class="dlgb">${body}</div></div>`;d.hidden=false;const f=d.querySelector(".vhi,button.x");if(f)f.focus()}
+function closeDlg(){const d=$("#dlg");if(d.hidden)return;d.hidden=true;d.innerHTML="";if(LASTF&&document.contains(LASTF))LASTF.focus()}
+function openVH(id){VHT=id;const list=id==="tc"?vhTc():VH[id];if(!list)return;
+  openDlg("مساعدة القيم F4 · قيم تدريبية",`<p class="small muted">اختر قيمة لتُدخلها في الحقل. القيم من بيانات المنصة أو أمثلة SAP، وليست بيانات نظام فعلي</p><ul class="vhl" role="listbox">${list.map((v,i)=>`<li><button class="vhi" role="option" data-vhv="${esc(v[0])}"><b class="num">${esc(v[0])}</b><span>${esc(v[1])} ${rf(v[2]||"")}</span></button></li>`).join("")}</ul>`,document.getElementById(id))}
+function pickVH(v){const el=document.getElementById(VHT);closeDlg();if(!el)return;el.value=v;el.dispatchEvent(new Event("change",{bubbles:true}));el.focus()}
+function openMP(){const ic={ok:"OK",err:"ERR",info:"INFO"};
+  openDlg(`الرسائل (${ST.msgs.length})`,ST.msgs.length?`<ul class="mpl">${ST.msgs.map(m=>`<li class="${m.k}"><span class="ic">${ic[m.k]||"INFO"}</span><span>${rf(m.t)}</span><time class="num">${new Date(m.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</time></li>`).join("")}</ul><div class="btns"><button class="btn sm ghost" data-mpclear="1">مسح الرسائل</button></div>`:`<p class="muted">لا رسائل بعد</p>`)}
+function openKeys(){openDlg("اختصارات لوحة المفاتيح",`<table class="keys"><tbody>
+ <tr><td><kbd>/</kbd> أو <kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>البحث أو كتابة رمز معاملة</td></tr>
+ <tr><td><kbd>Enter</kbd></td><td>تنفيذ رمز المعاملة أو فتح أول نتيجة</td></tr>
+ <tr><td><kbd>F4</kbd></td><td>قيم تدريبية للحقل الحالي</td></tr>
+ <tr><td><kbd>F8</kbd></td><td>تنفيذ الإجراء الأساسي في شاشة المحاكي</td></tr>
+ <tr><td><kbd>F3</kbd> أو <kbd>Alt</kbd>+<kbd>←</kbd></td><td>رجوع</td></tr>
+ <tr><td><kbd>Esc</kbd></td><td>إغلاق النافذة أو نتائج البحث</td></tr>
+ <tr><td><kbd>?</kbd></td><td>هذه القائمة</td></tr></tbody></table>`)}
 
 /* ---------- router ---------- */
 const VIEWS={home:vHome,lessons:vLessons,sim:vSim,progress:vProgress,glossary:vGlossary,companies:vCompanies,sources:vSources,story:vStory};
 const ALIAS={about:"story",dashboard:"progress",guide:"home",videos:"home"};
-function route(){let r=(location.hash||"#home").slice(1);r=ALIAS[r]||r;
+const HIST=[];
+function curRoute(){let r=(location.hash||"#home").slice(1);return ALIAS[r]||r}
+function parentOf(r){return LMAP[r]?"lessons":"home"}
+function render(){const r=curRoute();
   const html=LMAP[r]?vLesson(LMAP[r]):(VIEWS[r]||vHome)();
-  const app=$("#app");app.innerHTML=`<div class="wrap">${html}</div>`;renderNav(LMAP[r]||VIEWS[r]?r:"home");
-  if(route.prev!==undefined){window.scrollTo(0,0);app.focus({preventScroll:true})}route.prev=r;
-  document.title=(LMAP[r]?LMAP[r].title+" · ":"")+"CMA in Action";}
+  const app=$("#app");app.innerHTML=`<div class="wrap">${html}</div>`;renderShell(LMAP[r]||VIEWS[r]?r:"home");
+  document.title=(LMAP[r]?LMAP[r].title+" · ":(PAGES[r]&&r!=="home"?PAGES[r]+" · ":""))+"CMA in Action";}
+function route(){const r=curRoute();if(route.prev!==undefined&&route.prev!==r&&!route.back)HIST.push(route.prev);route.back=false;
+  render();if(route.prev!==undefined){window.scrollTo(0,0);$("#app").focus({preventScroll:true})}route.prev=r;}
+function goBack(){const p=HIST.pop()||parentOf(curRoute());if(p===curRoute())return;route.back=true;location.hash=p}
 window.addEventListener("hashchange",route);
-document.addEventListener("click",e=>{const t=e.target.closest("[data-q],[data-qn],[data-copy],[data-tab],[data-step],[data-act],[data-tcgo],[data-simreset],[data-sim],[data-reset]");if(!t)return;
-  if(t.dataset.q){answer(t.dataset.q,Number(t.dataset.o))}
-  else if(t.dataset.qn){answer(t.dataset.qn,val("in-"+t.dataset.qn))}
-  else if(t.dataset.copy){copyText(t.dataset.copy)}
-  else if(t.dataset.tab){SIMTAB=t.dataset.tab;$("#app .view").outerHTML=vSim()}
-  else if(t.dataset.step){SS(SIMTAB).cur=Number(t.dataset.step);SS(SIMTAB).msg=null;save();$("#simbox").innerHTML=simBox()}
-  else if(t.dataset.act){simAct(t.dataset.act)}
-  else if(t.dataset.tcgo){tcGo()}
-  else if(t.dataset.simreset){ST.sim[SIMTAB]=DEF[SIMTAB]();save();$("#simbox").innerHTML=simBox()}
-  else if(t.dataset.sim){SIMTAB=t.dataset.sim}
-  else if(t.dataset.reset){if(t.dataset.reset==="1"){t.dataset.reset="2";t.textContent="اضغط مرة أخرى للتأكيد"}else{ST.ans={};ST.last=null;save();route()}}
+function setShellH(){document.documentElement.style.setProperty("--shell-h",$("#shell").offsetHeight+"px")}
+window.addEventListener("resize",setShellH);
+
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".cmdw")){const b=$("#sr");if(b&&!b.hidden){b.hidden=true;$("#cmd").setAttribute("aria-expanded","false")}}
+  if(e.target.id==="dlg"){closeDlg();return}
+  const t=e.target.closest("[data-q],[data-qn],[data-copy],[data-tab],[data-step],[data-act],[data-tcgo],[data-simreset],[data-sim],[data-reset],[data-fav],[data-back],[data-jump],[data-alv],[data-f4],[data-vhv],[data-close],[data-mp],[data-mpclear],[data-keys],[data-sri],[data-hint],[data-stepnav],[data-search]");if(!t)return;
+  const d=t.dataset;
+  if(d.q){answer(d.q,Number(d.o))}
+  else if(d.qn){answer(d.qn,val("in-"+d.qn))}
+  else if(d.copy){copyText(d.copy)}
+  else if(d.tab){SIMTAB=d.tab;render()}
+  else if(d.step){SS(SIMTAB).cur=Number(d.step);SS(SIMTAB).msg=null;save();$("#simbox").innerHTML=simBox()}
+  else if(d.stepnav){const s=SS(SIMTAB);const n=(SIMTAB==="order"?ORDER_STEPS:SIMTAB==="std"?STD_STEPS:KP_STEPS).length;s.cur=Math.max(0,Math.min(n-1,s.cur+Number(d.stepnav)));s.msg=null;save();$("#simbox").innerHTML=simBox()}
+  else if(d.act){simAct(d.act)}
+  else if(d.tcgo){tcGo()}
+  else if(d.simreset){ST.sim[SIMTAB]=DEF[SIMTAB]();save();$("#simbox").innerHTML=simBox()}
+  else if(d.sim){SIMTAB=d.sim;if(location.hash==="#sim"){e.preventDefault();render()}}
+  else if(d.fav){ST.fav=isFav(d.fav)?ST.fav.filter(x=>x!==d.fav):[...ST.fav,d.fav];save();t.outerHTML=favBtn(d.fav);toast(isFav(d.fav)?"أُضيف إلى المفضلة":"أُزيل من المفضلة")}
+  else if(d.back){goBack()}
+  else if(d.jump){const el=document.getElementById(d.jump);if(el){el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});el.setAttribute("tabindex","-1");el.focus({preventScroll:true})}}
+  else if(d.alv){const st=ALVS[d.alv]||(ALVS[d.alv]={});st.d=st.k===d.k?-st.d:1;st.k=d.k;const map={lessons:["#lal",lessonALV],gloss:["#gl",glossList],comp:["#co",companyList],src:["#srl",sourceList]};
+    if(map[d.alv])$(map[d.alv][0]).innerHTML=map[d.alv][1]();else render();const b=document.querySelector(`[data-alv="${d.alv}"][data-k="${d.k}"]`);if(b)b.focus()}
+  else if(d.f4){openVH(d.f4)}
+  else if(d.vhv!==undefined){pickVH(d.vhv)}
+  else if(d.close){closeDlg()}
+  else if(d.mp){openMP()}
+  else if(d.mpclear){ST.msgs=[];save();closeDlg();msgBadge();if($("#simbox"))$("#simbox").innerHTML=simBox()}
+  else if(d.keys){openKeys()}
+  else if(d.sri){openSR(Number(d.sri))}
+  else if(d.hint){const s=SS(SIMTAB);s.hint[s.cur]=Math.min(2,Math.max(s.hint[s.cur]||0,Math.min(2,s.miss[s.cur]||0))+1);save();$("#simbox").innerHTML=simBox()}
+  else if(d.search){$("#shell").classList.add("srch");$("#cmd").focus()}
+  else if(d.reset){if(d.reset==="1"){d.reset="2";t.textContent="اضغط مرة أخرى للتأكيد"}else{ST.ans={};ST.last=null;ST.recent=[];save();render()}}
 });
-document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const t=e.target;if(t.id==="tc"){e.preventDefault();tcGo()}else if(t.id&&t.id.startsWith("in-")){e.preventDefault();answer(t.id.slice(3),t.value)}});
+document.addEventListener("keydown",e=>{const t=e.target,typing=/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName);
+  if(e.key==="Escape"){if(!$("#dlg").hidden){closeDlg();return}const b=$("#sr");if(!b.hidden){b.hidden=true;$("#cmd").setAttribute("aria-expanded","false");$("#cmd").blur()}$("#shell").classList.remove("srch");return}
+  if(!$("#dlg").hidden){if(e.key==="Tab"){const f=[...$("#dlg").querySelectorAll("button")];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}return}
+  if(t.id==="cmd"){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!SR.length)return;SRI=(SRI+(e.key==="ArrowDown"?1:-1)+SR.length)%SR.length;document.querySelectorAll(".sri").forEach(x=>{const on=Number(x.dataset.sri)===SRI;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});$("#cmd").setAttribute("aria-activedescendant","sr-"+SRI);const el=$("#sr-"+SRI);if(el)el.scrollIntoView({block:"nearest"})}
+    else if(e.key==="Enter"){e.preventDefault();const raw=t.value.trim().toUpperCase().replace(/\s+/g,"");if(openTcode(raw)){t.value="";$("#sr").hidden=true;t.blur();return}if(SRI>=0)openSR(SRI)}return}
+  if(e.key==="F4"){e.preventDefault();if(t.id&&(VH[t.id]||t.id==="tc"))openVH(t.id);return}
+  if(e.key==="F8"){const b=document.querySelector(".screen .btn.pri:not([disabled])");if(b){e.preventDefault();b.click()}return}
+  if(e.key==="F3"||(e.altKey&&e.key==="ArrowLeft")){e.preventDefault();goBack();return}
+  if(e.key==="Enter"){if(t.id==="tc"){e.preventDefault();tcGo();return}if(t.id&&t.id.startsWith("in-")){e.preventDefault();answer(t.id.slice(3),t.value);return}
+    if(t.closest&&t.closest(".screen")&&t.tagName==="INPUT"){const b=document.querySelector(".screen .btn.pri:not([disabled])");if(b){e.preventDefault();b.click()}return}}
+  if(typing)return;
+  if(e.key==="/"||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")){e.preventDefault();$("#shell").classList.add("srch");$("#cmd").focus()}
+  else if(e.key==="?"){e.preventDefault();openKeys()}
+});
 document.addEventListener("input",e=>{const t=e.target;
-  if(t.id==="gq"){GQ=t.value;$("#gl").innerHTML=glossList()}
-  else if(t.id==="cq"){CF.q=t.value;$("#co").innerHTML=companyList()}});
+  if(t.id==="cmd")renderSR();
+  else if(t.id==="gq"){GQ=t.value;$("#gl").innerHTML=glossList()}
+  else if(t.id==="cq"){CF.q=t.value;$("#co").innerHTML=companyList()}
+  else if(t.id==="lq"){LF.q=t.value;$("#lal").innerHTML=lessonALV()}
+  else if(t.id==="sq"){SQ=t.value;$("#srl").innerHTML=sourceList()}});
 document.addEventListener("change",e=>{const t=e.target;const m={cc1:"country",cc2:"sector",cc3:"status"};
   if(m[t.id]){CF[m[t.id]]=t.value;$("#co").innerHTML=companyList()}
+  else if(t.id==="lu"){LF.unit=t.value;$("#lal").innerHTML=lessonALV()}
+  else if(t.id==="ls"){LF.st=t.value;$("#lal").innerHTML=lessonALV()}
+  else if(t.id==="gl1"){GL=t.value;$("#gl").innerHTML=glossList()}
   else if(t.id==="o-pc"){SS("order").pc=t.value;save();$("#simbox").innerHTML=simBox()}});
-renderChrome();route();
+document.addEventListener("focusin",e=>{if(e.target.id==="cmd"&&e.target.value.trim())renderSR()});
+renderChrome();setShellH();route();
 </script>
 </body>
 </html>
