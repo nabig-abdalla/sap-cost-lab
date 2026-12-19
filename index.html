@@ -584,7 +584,7 @@ function watchSections(id){if(IO)IO.disconnect();if(!("IntersectionObserver" in 
       document.querySelectorAll(".anch button").forEach(b=>{const on=b.dataset.jump===v.target.id;b.classList.toggle("on",on);on?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")})}},{rootMargin:"-30% 0px -60% 0px",threshold:[0,1]});
   document.querySelectorAll('section[id^="sec-"]').forEach(s=>IO.observe(s))}
 function exDone(l){const s=lessonScore(l);if(!s.done)return"";const i=LESSONS.indexOf(l),nx=LESSONS[i+1];
-  return `<div class="donebox" role="status"><b>اكتمل الدرس</b><span>أجبت عن ${s.n} من ${s.n} إجابة صحيحة${ST.doneAt[l.id]?` · ${fmtDay(ST.doneAt[l.id])==="اليوم"?"اليوم":ST.doneAt[l.id]}`:""}</span>${nx?`<a class="btn pri sm" href="#${nx.id}">الدرس التالي: ${esc(nx.title)}</a>`:`<a class="btn pri sm" href="#progress">راجع تقدمك</a>`}</div>`}
+  return `<div class="donebox" role="status"><b>اكتمل الدرس</b><span>أجبت إجابة صحيحة عن أسئلة الدرس كلها (${s.n})${ST.doneAt[l.id]?` · ${fmtDay(ST.doneAt[l.id])==="اليوم"?"اليوم":ST.doneAt[l.id]}`:""}</span>${nx?`<a class="btn pri sm" href="#${nx.id}">الدرس التالي: ${esc(nx.title)}</a>`:`<a class="btn pri sm" href="#progress">راجع تقدمك</a>`}</div>`}
 function openReset(){openDlg("إعادة ضبط التقدم",`<p>سيُمسح من هذا المتصفح:</p><ul class="clean small"><li>إجاباتك والدروس المكتملة</li><li>آخر موضع وزر الاستئناف</li><li>صندوق الأخطاء ومواعيد المراجعة</li><li>حالة المحاكيات الثلاثة والرسائل</li></ul><p class="small muted">تبقى المفضلة. لا يمكن التراجع عن المسح</p>
   <div class="btns"><button class="btn sm danger" data-resetok="1">نعم، امسح التقدم</button><button class="btn sm" data-close="1">إلغاء</button></div>`)}
 function doReset(){Object.assign(ST,{ans:{},last:null,pos:null,doneAt:{},box:{},mastered:0,recent:[],sim:{},msgs:[]});save();closeDlg();toast("مُسح التقدم");render();renderShell(curRoute())}
@@ -1162,7 +1162,7 @@ function render(){const r=curRoute();
   if(LMAP[r])watchSections(r);else if(IO)IO.disconnect();}
 function route(){const r=curRoute();if(route.prev!==undefined&&route.prev!==r&&!route.back)HIST.push(route.prev);route.back=false;
   render();if(route.prev!==undefined){window.scrollTo(0,0);$("#app").focus({preventScroll:true})}route.prev=r;resumeScroll(r);}
-function resumeScroll(r){if(!RESUME)return;RESUME=false;const p=ST.pos;if(!p||p.id!==r||p.sec==="sec-q")return;const el=document.getElementById(p.sec);watchSections.lock=Date.now()+1500;if(el)requestAnimationFrame(()=>{el.scrollIntoView({block:"start"});el.setAttribute("tabindex","-1");el.focus({preventScroll:true})})}
+function resumeScroll(r){if(!RESUME)return;RESUME=false;const p=ST.pos;if(!p||p.id!==r||p.sec==="sec-q")return;const el=document.getElementById(p.sec);watchSections.lock=Date.now()+1500;if(el)setTimeout(()=>{el.scrollIntoView({block:"start"});el.setAttribute("tabindex","-1");el.focus({preventScroll:true})},0)}
 function goBack(){const p=HIST.pop()||parentOf(curRoute());if(p===curRoute())return;route.back=true;location.hash=p}
 window.addEventListener("hashchange",route);
 function setShellH(){document.documentElement.style.setProperty("--shell-h",$("#shell").offsetHeight+"px")}
