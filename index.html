@@ -1162,7 +1162,7 @@ function render(){const r=curRoute();
   if(LMAP[r])watchSections(r);else if(IO)IO.disconnect();}
 function route(){const r=curRoute();if(route.prev!==undefined&&route.prev!==r&&!route.back)HIST.push(route.prev);route.back=false;
   render();if(route.prev!==undefined){window.scrollTo(0,0);$("#app").focus({preventScroll:true})}route.prev=r;resumeScroll(r);}
-function resumeScroll(r){if(!RESUME)return;RESUME=false;const p=ST.pos;if(!p||p.id!==r||p.sec==="sec-q")return;const el=document.getElementById(p.sec);watchSections.lock=Date.now()+1500;if(el)setTimeout(()=>{el.scrollIntoView({block:"start"});el.setAttribute("tabindex","-1");el.focus({preventScroll:true})},0)}
+function resumeScroll(r){if(!RESUME)return;RESUME=false;const p=ST.pos;if(!p||p.id!==r||p.sec==="sec-q")return;const el=document.getElementById(p.sec);watchSections.lock=Date.now()+1500;if(el)setTimeout(()=>{el.scrollIntoView({block:"start",behavior:"instant"});el.setAttribute("tabindex","-1");el.focus({preventScroll:true})},0)}
 function goBack(){const p=HIST.pop()||parentOf(curRoute());if(p===curRoute())return;route.back=true;location.hash=p}
 window.addEventListener("hashchange",route);
 function setShellH(){document.documentElement.style.setProperty("--shell-h",$("#shell").offsetHeight+"px")}
