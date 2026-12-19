@@ -233,10 +233,10 @@
    "id": "P9",
    "cat": "sap",
    "cls": "official",
-   "name": "انتقال openSAP إلى SAP Learning",
-   "url": "https://learning.sap.com/opensap-course-migration",
+   "name": "إعلان openSAP عن الانتقال إلى SAP Learning",
+   "url": "https://open.sap.com/news",
    "lang": "EN",
-   "offers": "openSAP توقفت نهاية يوليو 2024، ونُقلت دوراتها إلى SAP Learning",
+   "offers": "توقفت منصة openSAP في 30 يوليو 2024، ونُقلت أكثر من 100 دورة إلى SAP Learning",
    "cert": "—",
    "note": ""
   },
@@ -607,9 +607,9 @@
    "cat": "res",
    "cls": "research",
    "name": "ISO 29993:2017 · خدمات التعلم خارج التعليم النظامي",
-   "url": "https://www.iso.org/standard/70467.html",
+   "url": "https://www.iso.org/standard/70357.html",
    "lang": "EN",
-   "offers": "متطلبات تحليل الاحتياج وتصميم الخدمة وتقييمها",
+   "offers": "متطلبات خدمات التعلم خارج التعليم النظامي، ومنها تصميم الخدمة والمعلومات المقدمة للمتعلم. رُوجع وثُبّت في 2023",
    "cert": "—",
    "note": "نستخدمه إطاراً للمقارنة فقط. المنصة غير حاصلة عليه"
   }
@@ -692,12 +692,12 @@
   },
   "S16": {
    "title": "SAP Learning · Key Features of SAP S/4HANA Manufacturing for PEO",
-   "url": "https://learning.sap.com/learning-journeys/exploring-sap-s-4hana-manufacturing-for-production-engineering-and-operations-peo/identifying-key-features-of-sap-s-4hana-manufacturing-for-production-engineering-and-operations",
+   "url": "https://learning.sap.com/courses/s-4hana-peo-foundational-setup-and-basic-processes/identifying-key-features-of-sap-s-4hana-manufacturing-for-production-engineering-and-operations_a278ded3-1b01-4f3f-9eb7-233229eeb990",
    "scope": "SAP S/4HANA Manufacturing for PEO"
   },
   "S17": {
    "title": "SAP Learning · Understanding Shop Floor Orders in SAP S/4HANA PEO",
-   "url": "https://learning.sap.com/courses/s-4hana-peo-foundational-setup-and-basic-processes/understanding-shop-floor-orders-in-sap-s-4hana-peo",
+   "url": "https://learning.sap.com/courses/s-4hana-peo-foundational-setup-and-basic-processes/understanding-shop-floor-orders-in-sap-s-4hana-peo_c9671af6-f1b2-4823-a6bc-e465b4447291",
    "scope": "SAP S/4HANA PEO"
   },
   "S18": {
@@ -731,8 +731,8 @@
    "scope": "SAP ERP 6.0 · Production Orders"
   },
   "S25": {
-   "title": "SAP Help Portal · Create Production Order (CO01)",
-   "url": "https://help.sap.com/saphelp_erp60_sp/helpdata/en/21/3e8c53f894ee23e10000000a174cb4/content.htm",
+   "title": "SAP Help Portal · Creating a Production Order (CO01)",
+   "url": "https://help.sap.com/saphelp_me60/helpdata/en/21/3e8c53f894ee23e10000000a174cb4/content.htm",
    "scope": "SAP ERP 6.0 · Production Orders"
   },
   "S26": {
@@ -746,13 +746,13 @@
    "scope": "SAP S/4HANA · Inventory Management"
   },
   "S28": {
-   "title": "SAP Help Portal · Time Ticket Confirmation for Production Order (CO11N)",
-   "url": "https://help.sap.com/saphelp_erp60_sp/helpdata/en/f3/bbb8535c39b44ce10000000a174cb4/content.htm",
+   "title": "SAP Help Portal · Goods Movements in the Confirmation Transaction (CO11N)",
+   "url": "https://help.sap.com/saphelp_me60/helpdata/en/f3/bbb8535c39b44ce10000000a174cb4/content.htm",
    "scope": "SAP ERP 6.0 · Shop Floor Control"
   },
   "S29": {
    "title": "SAP Learning · Creating and Releasing Shop Floor Orders",
-   "url": "https://learning.sap.com/courses/s-4hana-peo-foundational-setup-and-basic-processes/creating-and-releasing-shop-floor-orders",
+   "url": "https://learning.sap.com/courses/s-4hana-peo-foundational-setup-and-basic-processes/creating-and-releasing-shop-floor-orders_a3880a79-6dd1-4c58-866b-6ed8bd24899f",
    "scope": "SAP S/4HANA PEO"
   }
  },
@@ -1172,6 +1172,9 @@
   "لم يُعثر على ملف قرارات SOCPA التفصيلية لاعتماد IAS 2، والمرجع هو ملفا IFRS Foundation وIFAC",
   "أعداد المشتركين في YouTube لم تُسجل لأنها لم تظهر بصيغة قابلة للتحقق",
   "مزوّدو التدريب المستقلون فُحصوا بالاسم في دليل SAP فقط، ولم تُفحص وثائقهم التجارية",
+  "ثلاثة روابط PEO في SAP Learning تغيّر عنوانها وأعادت 404 أثناء الفحص، فاستُبدلت بالعناوين الحالية بعد التحقق من أن الدروس ما زالت تدعم المعلومة",
+  "ملفا منهج CMA يُنزَّلان من خادم IMA ولم يُفتحا مباشرة. الرابطان منقولان من صفحة IMA Middle East، والمحتوى متحقق منه عبر نسخة منشورة",
+  "صفحة ISO تعرض فحص حماية آلياً، فتحققنا من رقم المعيار وحالته عبر نتائج البحث في iso.org",
   "علاقة HOCK بالمحتوى العربي لـ CMA غير موثقة. الموثق إعلان FMAA بالعربية فقط"
  ]
 }
