@@ -1,0 +1,1177 @@
+{
+ "title": "CMA in Action · سجل المصادر والاعتماد",
+ "checked": "2026-12-19",
+ "platform_status": "منصة تدريبية مستقلة غير معتمدة من IMA أو SAP أو SOCPA",
+ "classes": {
+  "official": "رسمي",
+  "partner": "شريك في الدليل الرسمي",
+  "independent": "مستقل · هوية ظاهرة",
+  "unverified": "اعتماد غير متحقق",
+  "research": "بحث محكّم أو معيار دولي"
+ },
+ "categories": {
+  "cma": "منهج CMA",
+  "std": "المعايير المحاسبية",
+  "sap": "تدريب SAP الرسمي",
+  "prov": "مزوّدو التدريب",
+  "yt": "قنوات YouTube",
+  "plat": "المنصات والشهادات",
+  "res": "أساس معيار الجودة"
+ },
+ "sources": [
+  {
+   "id": "M1",
+   "cat": "cma",
+   "cls": "official",
+   "name": "IMA Middle East · امتحان CMA",
+   "url": "https://imamiddleeast.org/en/cma-certification/cma-exam/",
+   "lang": "EN",
+   "offers": "معلومات الامتحان ونوافذ الاختبار وروابط المنهج الرسمي",
+   "cert": "الشهادة تمنحها IMA",
+   "note": "الجزءان بأي ترتيب، والاختبار حاسوبي"
+  },
+  {
+   "id": "M2",
+   "cat": "cma",
+   "cls": "official",
+   "name": "CMA Content Specification Outlines 2024",
+   "url": "https://mc-69e30ef4-758e-4371-ac6f-2657-cdn-endpoint.azureedge.net/-/media/IMA/Files/Home/IMA-Certifications/CMA-Certification/2024-CMA-Content-Specification-Outlines-Final.ashx?rev=bda12cd818ae493887a558a7d11833a6&hash=2AEE12E0EFF94FF1C39908BF4D8DD526",
+   "lang": "EN",
+   "offers": "أقسام الجزء الأول وأوزانها. سارٍ منذ 1 سبتمبر 2024",
+   "cert": "—",
+   "note": "الرابط منشور في صفحة IMA Middle East. نستخدم عناوين الأقسام فقط"
+  },
+  {
+   "id": "M3",
+   "cat": "cma",
+   "cls": "official",
+   "name": "CMA Learning Outcome Statements 2024",
+   "url": "https://mc-69e30ef4-758e-4371-ac6f-2657-cdn-endpoint.azureedge.net/-/media/IMA/Files/Home/IMA-Certifications/CMA-Certification/2024-CMA-Learning-Outcome-Statement-Final.ashx?rev=22990bfa9df2420e92d232617b415786&hash=31ADF355DBE24BB884A8E80D21B81E0E",
+   "lang": "EN",
+   "offers": "مخرجات التعلم التفصيلية لكل موضوع",
+   "cert": "—",
+   "note": "مرجع للربط فقط. لم يُنسخ نصه"
+  },
+  {
+   "id": "M4",
+   "cat": "cma",
+   "cls": "official",
+   "name": "IMA Middle East · مزوّدو تدريب CMA المعتمدون",
+   "url": "https://imamiddleeast.org/?p=1577",
+   "lang": "EN",
+   "offers": "قائمة المزوّدين بفئات Platinum وGold وSilver وApproved",
+   "cert": "المزوّد يدرّب، وIMA تمنح الشهادة",
+   "note": "مرجع للتحقق من أي مزوّد قبل التسجيل"
+  },
+  {
+   "id": "M5",
+   "cat": "cma",
+   "cls": "partner",
+   "name": "HOCK International",
+   "url": "https://www.hockinternational.com/about-hock/",
+   "evidence": "https://eu.imanet.org/press-releases/2025/february/hock-international-named-an-ima-strategic-partner",
+   "lang": "EN",
+   "offers": "مواد دراسة وبنوك أسئلة لـ CMA",
+   "cert": "لا يمنح CMA. يمنحها IMA",
+   "note": "شريك استراتيجي لـ IMA بإعلان 11 فبراير 2025. لم نستخدم أي محتوى منه"
+  },
+  {
+   "id": "M6",
+   "cat": "cma",
+   "cls": "partner",
+   "name": "Learners Point Academy",
+   "url": "https://imamiddleeast.org/?p=1577",
+   "lang": "EN",
+   "offers": "تحضير CMA حضوري وعن بعد",
+   "cert": "لا يمنح CMA",
+   "note": "يظهر في قائمة IMA Middle East ضمن فئة Gold"
+  },
+  {
+   "id": "A1",
+   "cat": "std",
+   "cls": "official",
+   "name": "IAS 2 Inventories · IFRS Foundation",
+   "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+   "lang": "EN",
+   "offers": "المعيار الرسمي لقياس المخزون وتكلفته",
+   "cert": "—",
+   "note": "لم يُقرأ النص الكامل من الموقع الرسمي آلياً. أرقام الفقرات متحقق منها عبر نسخ منشورة للمعيار. نربط بالفقرات ولا ننسخها"
+  },
+  {
+   "id": "A2",
+   "cat": "std",
+   "cls": "official",
+   "name": "IFRS for SMEs · وحدة القسم 13 المخزون",
+   "url": "https://www.ifrs.org/content/dam/ifrs/supporting-implementation/smes/2026-modules/module-13.pdf",
+   "lang": "EN",
+   "offers": "مادة تعليمية رسمية لقسم المخزون في معيار المنشآت الصغيرة والمتوسطة",
+   "cert": "—",
+   "note": "الإصدار الثالث من المعيار صدر في فبراير 2025"
+  },
+  {
+   "id": "A3",
+   "cat": "std",
+   "cls": "official",
+   "name": "ملف السعودية لدى IFRS Foundation",
+   "url": "https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/saudi-arabia/",
+   "lang": "EN",
+   "offers": "المنشآت ذات المساءلة العامة تطبق المعايير الدولية المعتمدة في المملكة ومعايير SOCPA الإضافية",
+   "cert": "—",
+   "note": "تاريخ آخر تحديث المذكور في الصفحة 28 يوليو 2022"
+  },
+  {
+   "id": "A4",
+   "cat": "std",
+   "cls": "official",
+   "name": "ملف SOCPA لدى IFAC",
+   "url": "https://www.ifac.org/about-ifac/membership/profile/saudi-arabia",
+   "lang": "EN",
+   "offers": "اعتمدت SOCPA معيار IFRS for SMEs للمنشآت غير ذات المساءلة العامة من يناير 2018 مع إفصاحات إضافية",
+   "cert": "—",
+   "note": ""
+  },
+  {
+   "id": "A5",
+   "cat": "std",
+   "cls": "official",
+   "name": "الهيئة السعودية للمراجعين والمحاسبين SOCPA",
+   "url": "https://socpa.org.sa/",
+   "lang": "AR · EN",
+   "offers": "الجهة المعتمِدة للمعايير في المملكة والترجمة العربية المرخصة",
+   "cert": "زمالة SOCPA",
+   "note": "لم تُفتح صفحة قرارات الاعتماد التفصيلية في هذا الفحص"
+  },
+  {
+   "id": "P1",
+   "cat": "sap",
+   "cls": "official",
+   "name": "SAP Learning",
+   "url": "https://learning.sap.com/",
+   "lang": "EN",
+   "offers": "دورات ومسارات تعلم مجانية",
+   "cert": "سجل تعلم. شارة الشهادة تأتي من الامتحان فقط",
+   "note": ""
+  },
+  {
+   "id": "P2",
+   "cat": "sap",
+   "cls": "official",
+   "name": "Learning Journey · Implementing Management Accounting in SAP S/4HANA",
+   "url": "https://learning.sap.com/learning-journeys/implementing-management-accounting-in-sap-s-4hana",
+   "lang": "EN",
+   "offers": "مسار مجاني يغطي محاسبة التكاليف في S/4HANA",
+   "cert": "يحضّر لشهادة C_TS4CO",
+   "note": ""
+  },
+  {
+   "id": "P3",
+   "cat": "sap",
+   "cls": "official",
+   "name": "Course · Product Cost Planning in SAP S/4HANA",
+   "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana",
+   "lang": "EN",
+   "offers": "تخطيط تكلفة المنتج وتقديرات التكلفة",
+   "cert": "—",
+   "note": ""
+  },
+  {
+   "id": "P4",
+   "cat": "sap",
+   "cls": "official",
+   "name": "Course · Cost Object Controlling in SAP S/4HANA",
+   "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana",
+   "lang": "EN",
+   "offers": "أوامر الإنتاج والعمليات والإقفال والانحرافات",
+   "cert": "—",
+   "note": ""
+  },
+  {
+   "id": "P5",
+   "cat": "sap",
+   "cls": "official",
+   "name": "SAP Certified · S/4HANA Cloud Private Edition, Management Accounting (C_TS4CO)",
+   "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-management-accounting-associates",
+   "lang": "EN",
+   "offers": "امتحان عملي على النظام مدته 3 ساعات، النجاح 59%، ووزن Product Cost Controlling بين 11% و20%",
+   "cert": "شهادة SAP رسمية وشارة رقمية",
+   "note": "بيانات الصفحة كما ظهرت بتاريخ الفحص"
+  },
+  {
+   "id": "P6",
+   "cat": "sap",
+   "cls": "official",
+   "name": "SAP Certified · S/4HANA Cloud Public Edition, Management Accounting",
+   "url": "https://learning.sap.com/certifications/sap-certified-associate-implementation-consultant-sap-s-4hana-cloud-public-edition-management-accounting",
+   "lang": "EN",
+   "offers": "شهادة الإصدار العام السحابي",
+   "cert": "شهادة SAP رسمية",
+   "note": ""
+  },
+  {
+   "id": "P7",
+   "cat": "sap",
+   "cls": "official",
+   "name": "SAP Certification · خطوات الامتحان العملي",
+   "url": "https://learning.sap.com/helpcenter/certification-support/step-by-step-guide-practical-exams",
+   "lang": "EN",
+   "offers": "الامتحان يحتاج اشتراك SAP Learning Hub أو شراء محاولات امتحان",
+   "cert": "—",
+   "note": "لم نشترِ أي اشتراك"
+  },
+  {
+   "id": "P8",
+   "cat": "sap",
+   "cls": "official",
+   "name": "SAP Learning Hub",
+   "url": "https://www.sap.com/training-certification/learning-hub.html",
+   "lang": "EN",
+   "offers": "اشتراك مدفوع: أنظمة تدريب، جلسات مباشرة، أربع محاولات امتحان سنوياً",
+   "cert": "محاولات امتحان SAP الرسمي",
+   "note": ""
+  },
+  {
+   "id": "P9",
+   "cat": "sap",
+   "cls": "official",
+   "name": "انتقال openSAP إلى SAP Learning",
+   "url": "https://learning.sap.com/opensap-course-migration",
+   "lang": "EN",
+   "offers": "openSAP توقفت نهاية يوليو 2024، ونُقلت دوراتها إلى SAP Learning",
+   "cert": "—",
+   "note": ""
+  },
+  {
+   "id": "P10",
+   "cat": "sap",
+   "cls": "official",
+   "name": "SAP Help Portal",
+   "url": "https://help.sap.com/",
+   "lang": "EN",
+   "offers": "التوثيق الرسمي للمعاملات والإعدادات",
+   "cert": "—",
+   "note": "مصدر مراجع S20 إلى S25 وS28"
+  },
+  {
+   "id": "P11",
+   "cat": "sap",
+   "cls": "official",
+   "name": "SAP Community",
+   "url": "https://community.sap.com/",
+   "lang": "EN",
+   "offers": "مدونات وأسئلة وأجوبة",
+   "cert": "—",
+   "note": "مفيد للفهم، ولا نعتمده مرجعاً لمعلومة منشورة"
+  },
+  {
+   "id": "P12",
+   "cat": "sap",
+   "cls": "official",
+   "name": "SAP Partner Finder",
+   "url": "https://partnerfinder.sap.com/partnerNavigator?engagement=Enablement+partners",
+   "lang": "EN",
+   "offers": "الدليل الرسمي لشركاء SAP، ومنه فئة Enablement partners",
+   "cert": "—",
+   "note": "أداة التحقق من أي جهة تقدم نفسها شريكاً لـ SAP"
+  },
+  {
+   "id": "P13",
+   "cat": "sap",
+   "cls": "official",
+   "name": "SAP Authorized Trainer Program",
+   "url": "https://learning.sap.com/authorized-trainer",
+   "lang": "EN",
+   "offers": "برنامج اعتماد المدربين لدى SAP",
+   "cert": "اعتماد مدرب",
+   "note": ""
+  },
+  {
+   "id": "P14",
+   "cat": "sap",
+   "cls": "official",
+   "name": "SAP Training Locations",
+   "url": "https://training.sap.com/training-locations",
+   "lang": "EN",
+   "offers": "مواقع التدريب الرسمية حسب الدولة",
+   "cert": "—",
+   "note": ""
+  },
+  {
+   "id": "T1",
+   "cat": "prov",
+   "cls": "partner",
+   "name": "شركاء SAP بفئة Enablement وموقع في السعودية (22 جهة)",
+   "url": "https://partnerfinder.sap.com/partnerNavigator?engagement=Enablement+partners",
+   "lang": "—",
+   "offers": "منها: Al-Watania Information Systems، Al Moammar Information Systems، Saudi Business Machines، Elm Company، Edraky، Smart National Solutions، Accenture، PwC، KPMG، IBM",
+   "cert": "الشريك لا يصدر شهادة SAP. تصدرها SAP بعد الامتحان",
+   "note": "فئة Enablement لا تعني بالضرورة تقديم دورات عامة للأفراد. اسأل الجهة عن ذلك"
+  },
+  {
+   "id": "T2",
+   "cat": "prov",
+   "cls": "official",
+   "name": "Coursera · SAP Technology Consultant Professional Certificate",
+   "url": "https://www.coursera.org/professional-certificates/sap-technology-consultant",
+   "lang": "EN",
+   "offers": "برنامج من 7 دورات تقدمه SAP على Coursera",
+   "cert": "شهادة Coursera وSAP المهنية، وليست شهادة SAP Certification. تمنح خصم 25% على امتحان SAP",
+   "note": "مدخل عام وليس تخصصاً في التكاليف"
+  },
+  {
+   "id": "T3",
+   "cat": "prov",
+   "cls": "unverified",
+   "name": "Edoxi Training Institute",
+   "url": "https://partnerfinder.sap.com/partnerNavigator?q=Edoxi&queryType=partner",
+   "lang": "EN",
+   "offers": "دورات SAP تجارية في الخليج",
+   "cert": "شهادة إتمام من المزوّد",
+   "note": "لم يظهر في الدليل الرسمي بتاريخ الفحص"
+  },
+  {
+   "id": "T4",
+   "cat": "prov",
+   "cls": "unverified",
+   "name": "ZaranTech",
+   "url": "https://partnerfinder.sap.com/partnerNavigator?q=ZaranTech&queryType=partner",
+   "lang": "EN",
+   "offers": "دورات SAP على الإنترنت وقناة YouTube",
+   "cert": "شهادة إتمام من المزوّد",
+   "note": "لم يظهر في الدليل الرسمي بتاريخ الفحص"
+  },
+  {
+   "id": "T5",
+   "cat": "prov",
+   "cls": "unverified",
+   "name": "Uplatz",
+   "url": "https://partnerfinder.sap.com/partnerNavigator?q=Uplatz&queryType=partner",
+   "lang": "EN",
+   "offers": "دورات SAP على Udemy",
+   "cert": "شهادة إتمام",
+   "note": "لم يظهر في الدليل الرسمي بتاريخ الفحص"
+  },
+  {
+   "id": "T6",
+   "cat": "prov",
+   "cls": "unverified",
+   "name": "BISP Solutions",
+   "url": "https://partnerfinder.sap.com/partnerNavigator?q=BISP&queryType=partner",
+   "lang": "EN",
+   "offers": "دورات SAP على Udemy",
+   "cert": "شهادة إتمام",
+   "note": "لم يظهر في الدليل الرسمي بتاريخ الفحص"
+  },
+  {
+   "id": "T7",
+   "cat": "prov",
+   "cls": "unverified",
+   "name": "Bilginç IT Academy",
+   "url": "https://partnerfinder.sap.com/partnerNavigator?q=Bilginc&queryType=partner",
+   "lang": "EN",
+   "offers": "دورات SAP تجارية",
+   "cert": "شهادة إتمام",
+   "note": "لم يظهر في الدليل الرسمي بتاريخ الفحص"
+  },
+  {
+   "id": "T8",
+   "cat": "prov",
+   "cls": "unverified",
+   "name": "The Knowledge Academy",
+   "url": "https://partnerfinder.sap.com/partnerNavigator?q=Knowledge%20Academy&queryType=partner",
+   "lang": "EN",
+   "offers": "دورات SAP تجارية",
+   "cert": "شهادة إتمام",
+   "note": "لم يظهر في الدليل الرسمي بتاريخ الفحص. النتيجة الوحيدة اسم مختلف"
+  },
+  {
+   "id": "Y1",
+   "cat": "yt",
+   "cls": "official",
+   "name": "SAP",
+   "url": "https://www.youtube.com/@SAP",
+   "lang": "EN",
+   "offers": "قناة الشركة: منتجات وإعلانات",
+   "cert": "لا شهادة",
+   "note": "شارة تحقق YouTube",
+   "activity": "2026-12-16"
+  },
+  {
+   "id": "Y2",
+   "cat": "yt",
+   "cls": "official",
+   "name": "SAP Help and Learning",
+   "url": "https://www.youtube.com/@SAPHelpandLearning",
+   "lang": "EN",
+   "offers": "شروحات وعروض منتجات وخطوات إعداد",
+   "cert": "لا شهادة",
+   "note": "شارة تحقق YouTube، وتصف نفسها بوجهة تعلم حلول SAP",
+   "activity": "2026-12-16"
+  },
+  {
+   "id": "Y3",
+   "cat": "yt",
+   "cls": "independent",
+   "name": "SAP بالعربي (@SapBilarabi)",
+   "url": "https://www.youtube.com/@SapBilarabi",
+   "lang": "AR",
+   "offers": "FICO: إعدادات واستخدام",
+   "cert": "لا شهادة",
+   "note": "مستقل. لا شارة تحقق",
+   "activity": "2026-12-16"
+  },
+  {
+   "id": "Y4",
+   "cat": "yt",
+   "cls": "independent",
+   "name": "SAP Finance Lab",
+   "url": "https://www.youtube.com/@SAPFinanceLab",
+   "lang": "AR",
+   "offers": "مالية SAP S/4HANA",
+   "cert": "لا شهادة",
+   "note": "مستقل. لا شارة تحقق",
+   "activity": "2026-02-01"
+  },
+  {
+   "id": "Y5",
+   "cat": "yt",
+   "cls": "independent",
+   "name": "SAP بالعربى (@kareemadelSAP)",
+   "url": "https://www.youtube.com/@kareemadelSAP",
+   "lang": "AR",
+   "offers": "مدخل إلى مجال SAP ومساراته",
+   "cert": "لا شهادة",
+   "note": "مستقل. لا شارة تحقق",
+   "activity": "2026-03-21"
+  },
+  {
+   "id": "Y6",
+   "cat": "yt",
+   "cls": "independent",
+   "name": "SAP Training (@SAPTrainingArabic)",
+   "url": "https://www.youtube.com/@SAPTrainingArabic",
+   "lang": "AR",
+   "offers": "FI وCO، منها إعداد Controlling Area",
+   "cert": "لا شهادة",
+   "note": "مستقل. لا شارة تحقق",
+   "activity": "2024-11-04"
+  },
+  {
+   "id": "Y7",
+   "cat": "yt",
+   "cls": "independent",
+   "name": "SAP FICO Mastering",
+   "url": "https://www.youtube.com/@SAPFICOMastering",
+   "lang": "EN",
+   "offers": "FICO وأسئلة مقابلات",
+   "cert": "لا شهادة",
+   "note": "مستقل. لا شارة تحقق",
+   "activity": "2026-11-22"
+  },
+  {
+   "id": "Y8",
+   "cat": "yt",
+   "cls": "independent",
+   "name": "Karanam Sreedhar · SAP S/4HANA CO",
+   "url": "https://www.youtube.com/@karanamsreedharsaps4hanaco674",
+   "lang": "EN",
+   "offers": "Material Ledger وتكلفة المنتج",
+   "cert": "لا شهادة",
+   "note": "مستقل. لا شارة تحقق",
+   "activity": "2024-08-24"
+  },
+  {
+   "id": "Y9",
+   "cat": "yt",
+   "cls": "independent",
+   "name": "Simple SAP · MTJ",
+   "url": "https://www.youtube.com/@simplesap_mtj",
+   "lang": "EN",
+   "offers": "أوامر الإنتاج واستلام المنتج التام",
+   "cert": "لا شهادة",
+   "note": "مستقل. لا شارة تحقق",
+   "activity": "2026-04-15"
+  },
+  {
+   "id": "Y10",
+   "cat": "yt",
+   "cls": "unverified",
+   "name": "SAP learning hub (@saplearninghub3025)",
+   "url": "https://www.youtube.com/@saplearninghub3025",
+   "lang": "EN",
+   "offers": "شروحات SAP BW",
+   "cert": "لا شهادة",
+   "note": "الاسم يشبه منتج SAP Learning Hub الرسمي. لا شارة تحقق ولا علاقة مثبتة بـ SAP",
+   "activity": "2024-09-15"
+  },
+  {
+   "id": "L1",
+   "cat": "plat",
+   "cls": "official",
+   "name": "SAP Certification",
+   "url": "https://www.sap.com/training-certification/sap-certification.html",
+   "lang": "EN",
+   "offers": "امتحانات SAP الرسمية بمحاولات مشتراة أو باشتراك Learning Hub",
+   "cert": "شهادة SAP الرسمية",
+   "note": "المسار الوحيد لشهادة SAP"
+  },
+  {
+   "id": "L2",
+   "cat": "plat",
+   "cls": "official",
+   "name": "SAP · الحصول على الشهادة والشارات الرقمية",
+   "url": "https://learning.sap.com/helpcenter/certification-support/getting-certified",
+   "lang": "EN",
+   "offers": "الشارة الرقمية تصدر بعد النجاح ويمكن التحقق منها",
+   "cert": "شارة Credly",
+   "note": ""
+  },
+  {
+   "id": "L3",
+   "cat": "plat",
+   "cls": "independent",
+   "name": "Udemy · شهادات الإتمام",
+   "url": "https://support.udemy.com/hc/articles/14291607637015-Certificates-of-Completion-Frequently-Asked-Questions",
+   "lang": "EN",
+   "offers": "دورات مدفوعة يعدها مدربون مستقلون",
+   "cert": "شهادة إتمام. Udemy تذكر أنها ليست جهة معتمدة",
+   "note": ""
+  },
+  {
+   "id": "L4",
+   "cat": "plat",
+   "cls": "official",
+   "name": "Coursera · برنامج SAP",
+   "url": "https://www.coursera.org/professional-certificates/sap-technology-consultant",
+   "lang": "EN",
+   "offers": "دورات بالفيديو ومشروع تطبيقي",
+   "cert": "شهادة مهنية من Coursera وSAP. ليست امتحان SAP",
+   "note": "تقدمه SAP بنفسها على المنصة"
+  },
+  {
+   "id": "L5",
+   "cat": "plat",
+   "cls": "independent",
+   "name": "YouTube",
+   "url": "https://www.youtube.com/",
+   "lang": "AR · EN",
+   "offers": "فيديو مجاني",
+   "cert": "لا شهادة",
+   "note": "تحقق من شارة القناة وتاريخ آخر فيديو قبل الاعتماد عليها"
+  },
+  {
+   "id": "E1",
+   "cat": "res",
+   "cls": "research",
+   "name": "Dunlosky وزملاؤه 2013 · تقنيات التعلم الفعالة",
+   "url": "https://doi.org/10.1177/1529100612453266",
+   "lang": "EN",
+   "offers": "الاختبار التدريبي والتدريب الموزع حصلا على أعلى تقييم فائدة",
+   "cert": "—",
+   "note": "Psychological Science in the Public Interest 14(1)"
+  },
+  {
+   "id": "E2",
+   "cat": "res",
+   "cls": "research",
+   "name": "Cepeda وزملاؤه 2006 · التدريب الموزع",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+   "lang": "EN",
+   "offers": "الفاصل الأمثل بين المراجعات يطول كلما طالت مدة الاحتفاظ المطلوبة",
+   "cert": "—",
+   "note": "Psychological Bulletin 132(3)"
+  },
+  {
+   "id": "E3",
+   "cat": "res",
+   "cls": "research",
+   "name": "Hattie وTimperley 2007 · قوة التغذية الراجعة",
+   "url": "https://doi.org/10.3102/003465430298487",
+   "lang": "EN",
+   "offers": "التغذية الراجعة المفيدة تجيب: إلى أين أذهب، وأين أنا، وما الخطوة التالية",
+   "cert": "—",
+   "note": "Review of Educational Research 77(1)"
+  },
+  {
+   "id": "E4",
+   "cat": "res",
+   "cls": "research",
+   "name": "W3C · WCAG 2.2",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "lang": "EN",
+   "offers": "معيار إتاحة المحتوى. الحد الأدنى لهدف اللمس 24 بكسل في AA و44 في AAA",
+   "cert": "—",
+   "note": "توصية W3C في 5 أكتوبر 2023"
+  },
+  {
+   "id": "E5",
+   "cat": "res",
+   "cls": "research",
+   "name": "ISO 29993:2017 · خدمات التعلم خارج التعليم النظامي",
+   "url": "https://www.iso.org/standard/70467.html",
+   "lang": "EN",
+   "offers": "متطلبات تحليل الاحتياج وتصميم الخدمة وتقييمها",
+   "cert": "—",
+   "note": "نستخدمه إطاراً للمقارنة فقط. المنصة غير حاصلة عليه"
+  }
+ ],
+ "sap_refs": {
+  "S1": {
+   "title": "SAP Learning · Discussing the Universal Journal",
+   "url": "https://learning.sap.com/courses/outlining-cost-management-and-profitability-analysis/discussing-the-concept-of-the-universal-journal_f62cf151-5562-44f5-8ff6-df16fb232e94",
+   "scope": "SAP S/4HANA"
+  },
+  "S2": {
+   "title": "SAP Learning · Defining General Ledger Account Types",
+   "url": "https://learning.sap.com/courses/defining-general-ledger-master-records/defining-general-ledger-account-types",
+   "scope": "SAP S/4HANA"
+  },
+  "S3": {
+   "title": "SAP Learning · Managing Master Data (Cost Center and Internal Order Accounting)",
+   "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/managing-master-data-2",
+   "scope": "SAP S/4HANA"
+  },
+  "S4": {
+   "title": "SAP Learning · Planning on Cost Centers and Internal Orders",
+   "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/planning-on-cost-centers-and-internal-orders",
+   "scope": "SAP S/4HANA · التخطيط بدفاتر Analysis"
+  },
+  "S5": {
+   "title": "SAP Learning · Defining the Quantity Structure",
+   "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/defining-the-quantity-structure",
+   "scope": "SAP S/4HANA · Product Cost Planning"
+  },
+  "S6": {
+   "title": "SAP Learning · Creating Single-Level Cost Estimates",
+   "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/creating-single-level-cost-estimates",
+   "scope": "SAP S/4HANA · Product Cost Planning"
+  },
+  "S7": {
+   "title": "SAP Learning · Understanding Mark and Release",
+   "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/understanding-mark-and-release",
+   "scope": "SAP S/4HANA · مؤشر السعر S"
+  },
+  "S8": {
+   "title": "SAP Learning · Outlining the MTS Production Process Steps",
+   "url": "https://learning.sap.com/courses/explaining-scenarios-in-production-accounting/outlining-the-mts-production-process-steps_bb95bf39-7d88-429c-ad78-00b67605fa9d",
+   "scope": "إنتاج للمخزون بأمر إنتاج · نطاق 3F0 المرتبط بالأحداث، والنطاق القديم BEI"
+  },
+  "S9": {
+   "title": "SAP Learning · Recalling the Cost Objects used in Lot-based Production Processes",
+   "url": "https://learning.sap.com/courses/detailing-production-accounting-by-order/recalling-the-cost-objects-used-in-lot-based-production-processes-make-to-stock-scenario_ed5967e2-223c-49c4-98a8-bd52e53a28c1",
+   "scope": "إنتاج بالدفعات للمخزون"
+  },
+  "S10": {
+   "title": "SAP Learning · Using Process Orders",
+   "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/using-process-orders",
+   "scope": "SAP S/4HANA · Cost Object Controlling"
+  },
+  "S11": {
+   "title": "SAP Learning · Performing Variance Calculation",
+   "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/performing-variance-calculation",
+   "scope": "SAP S/4HANA · Cost Object Controlling"
+  },
+  "S12": {
+   "title": "SAP Learning · Calculating Work in Process (WIP)",
+   "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/calculating-work-in-process-wip",
+   "scope": "SAP S/4HANA · Product Cost by Period"
+  },
+  "S13": {
+   "title": "SAP Learning · Performing Settlement",
+   "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/performing-settlement",
+   "scope": "SAP S/4HANA · مجمّع تكلفة المنتج"
+  },
+  "S14": {
+   "title": "SAP Learning · Analyzing Costs from Partial Goods Receipts to a Production Order",
+   "url": "https://learning.sap.com/courses/detailing-production-accounting-by-order/analyzing-costs-from-partial-goods-receipts-to-a-production-order_f50c3afc-dc5b-4c58-8554-62638005c416",
+   "scope": "أمر إنتاج للمخزون"
+  },
+  "S15": {
+   "title": "SAP Learning · Explaining the Cost Component Split",
+   "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/explaining-the-cost-component-split",
+   "scope": "SAP S/4HANA · Product Cost Planning"
+  },
+  "S16": {
+   "title": "SAP Learning · Key Features of SAP S/4HANA Manufacturing for PEO",
+   "url": "https://learning.sap.com/learning-journeys/exploring-sap-s-4hana-manufacturing-for-production-engineering-and-operations-peo/identifying-key-features-of-sap-s-4hana-manufacturing-for-production-engineering-and-operations",
+   "scope": "SAP S/4HANA Manufacturing for PEO"
+  },
+  "S17": {
+   "title": "SAP Learning · Understanding Shop Floor Orders in SAP S/4HANA PEO",
+   "url": "https://learning.sap.com/courses/s-4hana-peo-foundational-setup-and-basic-processes/understanding-shop-floor-orders-in-sap-s-4hana-peo",
+   "scope": "SAP S/4HANA PEO"
+  },
+  "S18": {
+   "title": "SAP Help Portal · Manage G/L Account Master Data",
+   "url": "https://help.sap.com/doc/3e37f3538e39b277e10000000a44538d/3.7/en-US/1279a753b9cfdb72e10000000a4450e5.html",
+   "scope": "تطبيق Fiori"
+  },
+  "S20": {
+   "title": "SAP Help Portal · Variance Calculation (KKS1H)",
+   "url": "https://help.sap.com/saphelp_sfin100/helpdata/en/b7/518f53797b590de10000000a44176d/content.htm",
+   "scope": "SAP Accounting powered by SAP HANA"
+  },
+  "S21": {
+   "title": "SAP Learning · Evaluating Production Variances in Margin Analysis",
+   "url": "https://learning.sap.com/courses/detailing-profitability-accounting-for-discrete-industries/evaluating-production-variances-in-margin-analysis_a669fe8c-a22b-436f-b96b-3d8d02443d40",
+   "scope": "SAP S/4HANA Cloud Public Edition · إنتاج للمخزون · ترحيل مرتبط بالأحداث"
+  },
+  "S22": {
+   "title": "SAP Help Portal · Settlement in Product Cost by Order or Period",
+   "url": "https://help.sap.com/doc/21ccd8530439414de10000000a174cb4/2.6/en-US/5c35d85275c8d142e10000000a4450e5.html",
+   "scope": "Product Cost Controlling · إصدار المنتج غير محدد في الصفحة · تذكر المعالجة الجماعية المبنية على SAP HANA"
+  },
+  "S23": {
+   "title": "SAP Help Portal · Period-End Closing in Product Cost by Order: Scenario",
+   "url": "https://help.sap.com/saphelp_me60/helpdata/en/42/15435310cfd873e10000000a4450e5/content.htm",
+   "scope": "SAP ERP 6.0 · Product Cost by Order"
+  },
+  "S24": {
+   "title": "SAP Help Portal · Closing a Production Order (CLSD)",
+   "url": "https://help.sap.com/saphelp_me60/helpdata/en/da/ffb753128eb44ce10000000a174cb4/content.htm",
+   "scope": "SAP ERP 6.0 · Production Orders"
+  },
+  "S25": {
+   "title": "SAP Help Portal · Create Production Order (CO01)",
+   "url": "https://help.sap.com/saphelp_erp60_sp/helpdata/en/21/3e8c53f894ee23e10000000a174cb4/content.htm",
+   "scope": "SAP ERP 6.0 · Production Orders"
+  },
+  "S26": {
+   "title": "SAP Learning · Posting a Goods Issue with Reference",
+   "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/posting-a-goods-issue-with-reference",
+   "scope": "SAP S/4HANA · Inventory Management"
+  },
+  "S27": {
+   "title": "SAP Learning · Posting a Goods Receipt with Reference",
+   "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/posting-a-goods-receipt-with-reference",
+   "scope": "SAP S/4HANA · Inventory Management"
+  },
+  "S28": {
+   "title": "SAP Help Portal · Time Ticket Confirmation for Production Order (CO11N)",
+   "url": "https://help.sap.com/saphelp_erp60_sp/helpdata/en/f3/bbb8535c39b44ce10000000a174cb4/content.htm",
+   "scope": "SAP ERP 6.0 · Shop Floor Control"
+  },
+  "S29": {
+   "title": "SAP Learning · Creating and Releasing Shop Floor Orders",
+   "url": "https://learning.sap.com/courses/s-4hana-peo-foundational-setup-and-basic-processes/creating-and-releasing-shop-floor-orders",
+   "scope": "SAP S/4HANA PEO"
+  }
+ },
+ "ias2_paragraphs_summary": {
+  "12": "تكاليف التحويل: المباشرة على الوحدات مع تحميل منتظم للتكاليف غير المباشرة الثابتة والمتغيرة",
+  "13": "تحميل غير المباشرة الثابتة على أساس الطاقة العادية، وغير المحمّل يُعترف به مصروفاً في فترته",
+  "14": "الإنتاج المشترك: توزيع تكاليف التحويل بأساس منطقي ثابت، والمنتج الثانوي غير الجوهري يُقاس غالباً بصافي القيمة القابلة للتحقق ويُطرح من تكلفة الرئيسي",
+  "16": "الفاقد غير العادي من المواد والعمالة لا يدخل تكلفة المخزون ويُعترف به مصروفاً",
+  "21": "التكلفة المعيارية مقبولة إذا قاربت التكلفة الفعلية، وتراعي المستويات العادية للمواد والعمالة والكفاءة والطاقة، وتُراجع بانتظام"
+ },
+ "cma_part1_topics": {
+  "A.2": "الاعتراف والقياس والتقييم",
+  "B.2": "مفاهيم الموازنة",
+  "C.1": "مقاييس التكلفة والانحراف",
+  "C.2": "مراكز المسؤولية وقطاعات التقرير",
+  "D.1": "مفاهيم القياس",
+  "D.2": "أنظمة التكاليف",
+  "D.3": "التكاليف غير المباشرة",
+  "F.1": "نظم المعلومات"
+ },
+ "mapping": [
+  {
+   "id": "intro",
+   "cma": [
+    "D.1",
+    "F.1"
+   ],
+   "ias": [
+    "12"
+   ],
+   "impact": "قبل أي قيد في SAP يجب أن يعرف المتدرب ما يدخل تكلفة المخزون وما لا يدخلها",
+   "name": "دورة التكلفة في المنشأة الصناعية",
+   "refs": [
+    "S1",
+    "S2",
+    "S8"
+   ]
+  },
+  {
+   "id": "master-data",
+   "cma": [
+    "D.2"
+   ],
+   "ias": [
+    "21"
+   ],
+   "impact": "قائمة المواد والمسار تحدد الكميات العادية التي يُبنى عليها المعيار، فخطؤها يصبح خطأ في المعيار",
+   "name": "بيانات التصنيع التي يقرؤها التقدير",
+   "refs": [
+    "S3",
+    "S5",
+    "S6",
+    "S10"
+   ]
+  },
+  {
+   "id": "cost-centers",
+   "cma": [
+    "D.3",
+    "C.2",
+    "B.2"
+   ],
+   "ias": [
+    "13"
+   ],
+   "impact": "سعر النشاط المخطط أداة لتحميل غير المباشرة. الطاقة التي يُبنى عليها قرار محاسبي يحتاج توثيقاً",
+   "name": "مراكز التكلفة وسعر النشاط",
+   "refs": [
+    "S2",
+    "S3",
+    "S4",
+    "S8"
+   ]
+  },
+  {
+   "id": "product-costing",
+   "cma": [
+    "D.1",
+    "D.2"
+   ],
+   "ias": [
+    "12",
+    "21"
+   ],
+   "impact": "التقدير المعياري مقبول محاسبياً إذا قارب الفعلي، لذا تُقارن نتائجه بالفعلي دورياً",
+   "name": "حساب تكلفة المنتج",
+   "refs": [
+    "S6",
+    "S8",
+    "S11",
+    "S15",
+    "S21"
+   ]
+  },
+  {
+   "id": "standard-cost",
+   "cma": [
+    "D.1",
+    "A.2"
+   ],
+   "ias": [
+    "21"
+   ],
+   "impact": "الإصدار يعيد تقييم المخزون. مراجعة المعيار دورياً شرط لقبوله محاسبياً",
+   "name": "إصدار التكلفة المعيارية",
+   "refs": [
+    "S7"
+   ]
+  },
+  {
+   "id": "production-orders",
+   "cma": [
+    "D.2"
+   ],
+   "ias": [
+    "12"
+   ],
+   "impact": "أمر الإنتاج يجمع تكاليف التحويل الفعلية للدفعة ويقارنها بالمخطط",
+   "name": "تنفيذ أمر الإنتاج",
+   "refs": [
+    "S8",
+    "S14",
+    "S20",
+    "S21",
+    "S22",
+    "S25",
+    "S26",
+    "S27",
+    "S28"
+   ]
+  },
+  {
+   "id": "process-orders",
+   "cma": [
+    "D.2",
+    "D.1"
+   ],
+   "ias": [
+    "14"
+   ],
+   "impact": "توزيع التكاليف على المنتجات المشتركة وطرح المنتج الثانوي يطابقان منطق الفقرة 14",
+   "name": "التصنيع بالعمليات",
+   "refs": [
+    "S9",
+    "S10"
+   ]
+  },
+  {
+   "id": "peo",
+   "cma": [
+    "D.2"
+   ],
+   "ias": [],
+   "impact": "لا يوجد ربط مباشر بفقرة من IAS 2. الدرس يخص بنية الأوامر في التجميع المعقد",
+   "name": "التجميع المعقد في PEO",
+   "refs": [
+    "S9",
+    "S16",
+    "S17",
+    "S29"
+   ]
+  },
+  {
+   "id": "actual-cost",
+   "cma": [
+    "C.1",
+    "A.2"
+   ],
+   "ias": [
+    "13",
+    "16"
+   ],
+   "impact": "تسوية الانحراف إلى حساب فروق الأسعار إجراء نظامي. أما فصل الفاقد غير العادي أو الطاقة غير المستغلة فقرار محاسبي يُوثق خارج المحاكي",
+   "name": "إقفال أمر الإنتاج",
+   "refs": [
+    "S4",
+    "S7",
+    "S8",
+    "S11",
+    "S12",
+    "S14",
+    "S20",
+    "S22",
+    "S23",
+    "S24"
+   ]
+  },
+  {
+   "id": "variance",
+   "cma": [
+    "C.1"
+   ],
+   "ias": [
+    "16",
+    "21"
+   ],
+   "impact": "انحراف الكمية 20 كغ يحتاج حكماً: هل هو ضمن الهدر العادي أم فاقد غير عادي يُحمّل مصروفاً",
+   "name": "تحليل الانحرافات",
+   "refs": [
+    "S7",
+    "S8",
+    "S11",
+    "S21"
+   ]
+  },
+  {
+   "id": "factory",
+   "cma": [
+    "C.1",
+    "F.1"
+   ],
+   "ias": [
+    "16"
+   ],
+   "impact": "تتبع الانحراف إلى المستند يقدم الدليل الذي يقوم عليه الحكم المحاسبي على الفاقد",
+   "name": "تتبع الانحراف إلى المستند",
+   "refs": [
+    "S8",
+    "S11",
+    "S14",
+    "S21"
+   ]
+  },
+  {
+   "id": "sim:order",
+   "name": "محاكي أمر الإنتاج",
+   "cma": [
+    "D.2",
+    "C.1"
+   ],
+   "ias": [
+    "12",
+    "16"
+   ],
+   "refs": [
+    "S8",
+    "S11",
+    "S14",
+    "S20",
+    "S21",
+    "S22",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28"
+   ],
+   "impact": "يدرّب على تسلسل الأمر حتى الإقفال. لا يحاكي قرار تصنيف الفاقد"
+  },
+  {
+   "id": "sim:std",
+   "name": "محاكي التكلفة المعيارية",
+   "cma": [
+    "D.1",
+    "A.2"
+   ],
+   "ias": [
+    "21"
+   ],
+   "refs": [
+    "S7"
+   ],
+   "impact": "إعادة التقييم عند الإصدار أثر مباشر على قيمة المخزون"
+  },
+  {
+   "id": "sim:kp",
+   "name": "محاكي سعر النشاط",
+   "cma": [
+    "D.3",
+    "B.2"
+   ],
+   "ias": [
+    "13"
+   ],
+   "refs": [
+    "S3",
+    "S4"
+   ],
+   "impact": "السعر المخطط يحدد معدل تحميل غير المباشرة"
+  }
+ ],
+ "benchmark": [
+  {
+   "k": "مخرجات تعلم قابلة للقياس ومربوطة بإطار معترف به",
+   "basis": [
+    "M3",
+    "P5"
+   ],
+   "st": "part",
+   "now": "لكل درس سؤال عمل وخلاصة، والربط بأقسام CMA وشهادة SAP مضاف في هذه الصفحة",
+   "next": "صياغة مخرجين أو ثلاثة قابلة للقياس لكل درس"
+  },
+  {
+   "k": "تدريب استرجاعي بالأسئلة",
+   "basis": [
+    "E1"
+   ],
+   "st": "met",
+   "now": "أسئلة في كل درس مع تصحيح فوري",
+   "next": ""
+  },
+  {
+   "k": "مراجعة متباعدة",
+   "basis": [
+    "E1",
+    "E2"
+   ],
+   "st": "part",
+   "now": "صندوق الأخطاء بمواعيد 1 و3 و7 أيام",
+   "next": "إضافة فواصل أطول ومراجعة مختلطة بين الدروس"
+  },
+  {
+   "k": "تغذية راجعة تشرح السبب والخطوة التالية",
+   "basis": [
+    "E3"
+   ],
+   "st": "met",
+   "now": "تفسير لكل خيار خاطئ، وتلميحات في المحاكي لا تكشف الحل",
+   "next": ""
+  },
+  {
+   "k": "تطبيق عملي في بيئة مشابهة للعمل",
+   "basis": [
+    "P5",
+    "P8"
+   ],
+   "st": "part",
+   "now": "ثلاثة محاكيات تدريبية، وليست نظام SAP",
+   "next": "توجيه المتدرب إلى أنظمة التدريب الرسمية عند الاستعداد للشهادة"
+  },
+  {
+   "k": "تقييم ختامي بحالات عملية",
+   "basis": [
+    "M2"
+   ],
+   "st": "gap",
+   "now": "لا يوجد اختبار ختامي لكل وحدة",
+   "next": "حالة عملية أصلية لكل وحدة بأسلوب الأسئلة المبنية على حالة"
+  },
+  {
+   "k": "الإتاحة",
+   "basis": [
+    "E4"
+   ],
+   "st": "part",
+   "now": "تباين ألوان مختبر، وأهداف لمس 44 بكسل، واختصارات لوحة مفاتيح",
+   "next": "مراجعة بقارئ شاشة"
+  },
+  {
+   "k": "تحديث المحتوى وتوثيق الإصدار",
+   "basis": [
+    "P9"
+   ],
+   "st": "part",
+   "now": "تاريخ مراجعة وسجل مصادر بتاريخ فحص",
+   "next": "سجل تغييرات لكل درس وفحص سنوي للروابط"
+  },
+  {
+   "k": "تأهيل المدرب ومراجعة الخبير",
+   "basis": [
+    "P13"
+   ],
+   "st": "gap",
+   "now": "المعد مرشح CMA وتدرّب ذاتياً على SAP، ولم يراجع المحتوى خبير SAP بعد",
+   "next": "مراجعة مستقلة من خبير SAP CO"
+  },
+  {
+   "k": "ربط واضح بمسار الشهادة",
+   "basis": [
+    "M1",
+    "P5"
+   ],
+   "st": "met",
+   "now": "كل درس مربوط بقسم CMA وبمراجع SAP، مع شرح من يمنح كل شهادة",
+   "next": ""
+  },
+  {
+   "k": "تقييم أثر التعلم",
+   "basis": [
+    "E5"
+   ],
+   "st": "gap",
+   "now": "التقدم محفوظ محلياً فقط، ولا توجد بيانات أثر",
+   "next": "نموذج رأي اختياري دون تسجيل"
+  }
+ ],
+ "roadmap": [
+  [
+   "مراجعة خبير SAP CO للدروس الـ11 والمحاكيات",
+   "أعلى أثر: صحة المحتوى. تحتاج اختيار مراجع مستقل"
+  ],
+  [
+   "مخرجات تعلم قابلة للقياس لكل درس",
+   "سريع ويجعل الربط بمنهج CMA وشهادة SAP قابلاً للفحص"
+  ],
+  [
+   "حالة عملية ختامية لكل وحدة",
+   "يسد فجوة التقييم الختامي بمحتوى أصلي"
+  ],
+  [
+   "توسيع المراجعة المتباعدة",
+   "فواصل أطول ومراجعة مختلطة"
+  ],
+  [
+   "مراجعة الإتاحة بقارئ شاشة",
+   "يكمل ما اختُبر آلياً"
+  ],
+  [
+   "سجل تغييرات وفحص سنوي للمصادر",
+   "يحافظ على صلاحية الروابط والإصدارات"
+  ]
+ ],
+ "not_documented": [
+  "صفحة IMA الرئيسية imanet.org لم تُفتح من بيئة الفحص، فاعتمدنا روابط المنهج المنشورة في IMA Middle East",
+  "نص IAS 2 الكامل في ifrs.org لم يُقرأ آلياً، فتحققنا من أرقام الفقرات عبر نسخ منشورة للمعيار",
+  "صفحات help.sap.com/docs تمنع القراءة الآلية، والمراجع الحالية من SAP Learning وصفحات SAP Help القديمة",
+  "لم يُعثر على ملف قرارات SOCPA التفصيلية لاعتماد IAS 2، والمرجع هو ملفا IFRS Foundation وIFAC",
+  "أعداد المشتركين في YouTube لم تُسجل لأنها لم تظهر بصيغة قابلة للتحقق",
+  "مزوّدو التدريب المستقلون فُحصوا بالاسم في دليل SAP فقط، ولم تُفحص وثائقهم التجارية",
+  "علاقة HOCK بالمحتوى العربي لـ CMA غير موثقة. الموثق إعلان FMAA بالعربية فقط"
+ ]
+}
