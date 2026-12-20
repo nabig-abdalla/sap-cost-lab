@@ -12,6 +12,7 @@
  "categories": {
   "cma": "منهج CMA",
   "std": "المعايير المحاسبية",
+  "law": "الأنظمة والضريبة",
   "sap": "تدريب SAP الرسمي",
   "prov": "مزوّدو التدريب",
   "yt": "قنوات YouTube",
@@ -140,6 +141,50 @@
    "offers": "الجهة المعتمِدة للمعايير في المملكة والترجمة العربية المرخصة",
    "cert": "زمالة SOCPA",
    "note": "لم تُفتح صفحة قرارات الاعتماد التفصيلية في هذا الفحص"
+  },
+  {
+   "id": "A6",
+   "cat": "std",
+   "cls": "official",
+   "name": "IFRS 15 Revenue from Contracts with Customers · IFRS Foundation",
+   "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs15.html",
+   "lang": "EN",
+   "offers": "تكاليف تنفيذ العقد: الفقرة 95 شروط الاعتراف بها أصلاً، والفقرة 97 التكاليف المرتبطة مباشرة بالعقد",
+   "cert": "—",
+   "note": "يُستخدم في مسارات المشاريع. نربط بالفقرات ولا ننسخها"
+  },
+  {
+   "id": "A7",
+   "cat": "law",
+   "cls": "official",
+   "name": "هيئة الزكاة والضريبة والجمارك · دليل خصم ضريبة المدخلات",
+   "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Input-Tax-Deduction-under-VAT-Provisions.pdf",
+   "lang": "EN",
+   "offers": "شروط خصم ضريبة المدخلات للشخص المسجل",
+   "cert": "—",
+   "note": "النسخة الثالثة، مايو 2026. النسخة العربية هي المعتمدة عند الاختلاف"
+  },
+  {
+   "id": "A8",
+   "cat": "law",
+   "cls": "official",
+   "name": "هيئة الزكاة والضريبة والجمارك · دليل النشاط الاقتصادي في ضريبة القيمة المضافة",
+   "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-VAT-Provisions-Related-to-Economic-Activity.pdf",
+   "lang": "EN",
+   "offers": "النسبة الأساسية 15% على المبيعات والمشتريات الخاضعة، ومفهوما ضريبة المخرجات والمدخلات",
+   "cert": "—",
+   "note": ""
+  },
+  {
+   "id": "A9",
+   "cat": "law",
+   "cls": "official",
+   "name": "وزارة المالية · نظام المنافسات والمشتريات الحكومية ولائحته التنفيذية",
+   "url": "https://www.mof.gov.sa/Knowledgecenter/newGovTendandProcLow/Documents/GovT2026.pdf",
+   "lang": "AR",
+   "offers": "المادة 41: ضمان ابتدائي بين 1% و2% من قيمة العرض. المادة 21: وثائق المنافسة تشمل طرق الدفع وآلية الغرامات",
+   "cert": "—",
+   "note": "النسخة 05، يونيو 2026"
   },
   {
    "id": "P1",
