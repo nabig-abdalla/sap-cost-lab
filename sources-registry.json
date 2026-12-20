@@ -17,6 +17,7 @@
   "prov": "مزوّدو التدريب",
   "yt": "قنوات YouTube",
   "plat": "المنصات والشهادات",
+  "biz": "مفاهيم الأعمال والتحقق",
   "res": "أساس معيار الجودة"
  },
  "sources": [
@@ -602,6 +603,28 @@
    "offers": "فيديو مجاني",
    "cert": "لا شهادة",
    "note": "تحقق من شارة القناة وتاريخ آخر فيديو قبل الاعتماد عليها"
+  },
+  {
+   "id": "B1",
+   "cat": "biz",
+   "cls": "official",
+   "name": "ACCA · EPSM الوحدة 4: Commercial awareness and business acumen",
+   "url": "https://accaglobal.com/an/en/student/ethics/ethics-and-professional-skills/epsmsyllabus/epsm-unit-4-syllabus.html",
+   "lang": "EN",
+   "offers": "منهج وحدة تعرض الوعي التجاري والفطنة التجارية قسمين مستقلين",
+   "cert": "—",
+   "note": "مرجع للمفهومين في قسم Business Model. لم يُنسخ نصه"
+  },
+  {
+   "id": "B2",
+   "cat": "biz",
+   "cls": "official",
+   "name": "AmericanHort · American Standard for Nursery Stock",
+   "url": "https://www.americanhort.org/nursery-standards/",
+   "lang": "EN",
+   "offers": "معيار ANSI لقياس النباتات وتحديد مقاساتها: الارتفاع والانتشار وقطر الساق Caliper",
+   "cert": "—",
+   "note": "مثال لمرجع قياسي في مشاريع Landscape. الطبعة المعتمدة ANSI Z60.1 لعام 2014، ومراجعة أحدث باسم Z60.2"
   },
   {
    "id": "E1",
