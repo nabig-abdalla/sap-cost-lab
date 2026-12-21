@@ -7,7 +7,7 @@
 <meta name="description" content="تعلّم كيف تُحسب تكلفة الإنتاج في SAP، وتتبع الأرقام من أرض المصنع إلى تقارير التكاليف والانحرافات">
 <meta name="author" content="نابغ عبدالله">
 <meta name="theme-color" content="#f7f6f3">
-<meta name="cia-build" content="2026-12-20.4">
+<meta name="cia-build" content="2026-12-21.1">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:title" content="CMA in Action · محاسبة التكاليف الصناعية في SAP S/4HANA">
@@ -474,7 +474,7 @@ section[id^="sec-"]{scroll-margin-top:calc(var(--shell-h,56px) + 56px)}
 .dlgc{background:#fff;border:1px solid var(--line2);border-radius:6px;width:min(520px,100%);max-height:min(80vh,640px);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
 .dlgh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2);background:var(--surface2)}
 .dlgh h3{font:600 16px/1.4 var(--f-body)}
-.x{border:1px solid var(--line2);background:#fff;border-radius:4px;width:36px;height:36px;cursor:pointer}
+.x{border:1px solid var(--line2);background:#fff;border-radius:4px;width:44px;height:44px;cursor:pointer;flex:none}
 .dlgb{padding:14px 16px;overflow-y:auto;display:grid;gap:12px;align-content:start}
 .vhl,.mpl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .vhi{width:100%;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:start;border:1px solid var(--line2);background:#fff;border-radius:4px;padding:10px 12px;cursor:pointer;min-height:44px}
@@ -644,10 +644,40 @@ ol.cyc{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .nextcta{display:flex;justify-content:flex-start;margin-top:22px}
 .nextcta .btn{min-height:48px;font-size:16px}
 .callout.before{margin-top:14px}.callout.before .btn{justify-self:start;margin-top:4px}
+/* ===== trainee profile ===== */
+.pfb{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:4px 12px 4px 6px;border:1px solid var(--line2);background:var(--surface);border-radius:22px;cursor:pointer;color:var(--fg2);font-size:13.5px;white-space:nowrap;max-width:160px}
+.pfb:hover{border-color:var(--head);color:var(--head)}
+.pfb .pfi{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--head);font-weight:600;flex:none}
+.pfb.on .pfi{background:var(--head);color:#fff}
+.pfb .pft{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pff{display:grid;gap:12px}
+.dlgc:has(.pff){max-height:min(94vh,780px)}
+.pfl{display:grid;gap:6px;min-width:0}
+.pfl label{font-size:14px;font-weight:600;color:var(--head)}
+.pfl input,.pfl select{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:4px;background:#fff;padding:10px 12px;font-size:16px}
+.pfl input[dir=ltr]{text-align:right;font-variant-numeric:tabular-nums}
+.pfl input:focus,.pfl select:focus{outline:2px solid var(--head);outline-offset:1px;border-color:var(--head)}
+.pfl [aria-invalid=true]{border-color:var(--bad);background:var(--bad-soft)}
+.pfh{font-size:12.5px;color:var(--muted)}
+.pfe{font-size:13.5px;color:var(--bad);font-weight:500;margin:0}
+.pfp{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface2);color:var(--fg2)}
+.pfb2 .btn{min-height:46px}
+.pfb2 .pfdel{color:var(--bad);border-color:transparent;padding-inline:8px}
+.pfhi{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:14px 0 0;font-size:14.5px;color:var(--fg2)}
+.pflnk{background:none;border:0;padding:0 4px;min-height:44px;color:var(--head);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14.5px}
+.pfc{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:1px solid var(--line2);border-radius:6px;padding:14px 16px;background:var(--surface);margin-block:14px}
+.pfc>div{min-width:0;display:grid;gap:4px}
+.pfc h2{font:600 16px/1.4 var(--f-body);margin:0}
+.pfc p{margin:0}
+.pfrow{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14.5px}
+.pfrow span{color:var(--fg2)}
+.pfc .btn{min-height:44px}
+@media (max-width:400px){.shell .brand .mark{display:none}}
+@media (max-width:760px){.pfb{padding:4px;border-radius:50%;width:44px;justify-content:center}.pfb .pft{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.dlgc:has(.pff){max-height:94vh}}
 </style>
 </head>
 <body>
-<p class="sro" id="build">CMA in Action · تحديث 2026-12-20 · أمر إنتاج بعدة مواد خام</p>
+<p class="sro" id="build">CMA in Action · تحديث 2026-12-21 · بيانات المتدرب</p>
 <script>document.documentElement.lang="ar";document.documentElement.dir="rtl"</script>
 <button class="skip" data-jump="app">تخطَّ إلى المحتوى</button>
 <header class="shell" id="shell">
@@ -658,6 +688,7 @@ ol.cyc{list-style:none;padding:0;margin:0;display:grid;gap:12px}
     <button class="icb" data-search="1" aria-label="بحث أو رمز معاملة">بحث</button>
     <span class="pg" id="pg" role="img"></span>
     <button class="mpb" id="mpb" data-mp="1" aria-haspopup="dialog">الرسائل</button>
+    <button class="pfb" id="pfb" data-pf="1" aria-haspopup="dialog" aria-label="بياناتي"></button>
     <a class="btn pri sm" id="startbtn" href="#intro">ابدأ التدريب</a>
   </div>
   <nav class="subnav" id="subnav" aria-label="التنقل"></nav>
@@ -688,6 +719,52 @@ const KEY="cia:v2";
 let ST={ans:{},last:null,sim:{}};
 try{const r=localStorage.getItem(KEY);if(r)ST=Object.assign(ST,JSON.parse(r))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+/* ---------- trainee profile (separate key; progress key cia:v2 untouched) ---------- */
+const PKEY="cia:profile:v1";
+const PF_JOBS=["محاسب تكاليف","محاسب عام","مدير مالي","طالب محاسبة","مهندس إنتاج","صاحب مصنع","أخرى"];
+const PF_CITIES=["الرياض","جدة","مكة المكرمة","المدينة المنورة","الدمام","الخبر","الظهران","الأحساء","الجبيل","الطائف","تبوك","بريدة","أبها","خميس مشيط","حائل","جازان","نجران","ينبع","أخرى"];
+let PF=null;try{const r=localStorage.getItem(PKEY);if(r)PF=JSON.parse(r)}catch(e){PF=null}
+function pfSave(){try{localStorage.setItem(PKEY,JSON.stringify(PF))}catch(e){}}
+function pfHas(){return !!(PF&&PF.name&&PF.phone)}
+/* Saudi mobile: 05XXXXXXXX, 5XXXXXXXX, +9665XXXXXXXX, 9665XXXXXXXX, 009665XXXXXXXX → +9665XXXXXXXX */
+function normPhone(v){let s=String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[\s\-().\u200e\u200f\u202a-\u202e]/g,"");
+  if(s.startsWith("00"))s="+"+s.slice(2);
+  let m=s.match(/^(?:\+?966|0)?(5\d{8})$/);return m?"+966"+m[1]:null}
+const localPhone=p=>p?"0"+p.slice(4):"";
+function pfFirst(){return pfHas()?PF.name.trim().split(/\s+/)[0]:""}
+function pfJob(){return PF?(PF.job==="أخرى"&&PF.jobOther?PF.jobOther:PF.job):""}
+function pfCity(){return PF?(PF.city==="أخرى"&&PF.cityOther?PF.cityOther:PF.city):""}
+function pfOpts(L,v){return `<option value="">اختر</option>`+L.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}
+function openProfile(first){const p=PF||{};const has=pfHas();
+  openDlg(has?"تعديل بياناتي":"أهلاً بك في CMA in Action",`<form id="pff" class="pff" novalidate>
+   <p class="small muted">${has?"عدّل ما تريد ثم احفظ.":"عرّفنا بك في أربعة حقول لنربطها بتقدمك. يمكنك التخطي والدخول مباشرة."}</p>
+   <div class="pfl"><label for="pf-name">الاسم</label><input id="pf-name" name="name" type="text" autocomplete="name" maxlength="60" value="${esc(p.name||"")}" placeholder="مثال: أحمد علي" required></div>
+   <div class="pfl"><label for="pf-phone">رقم الجوال</label><input id="pf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" value="${esc(localPhone(p.phone))}" placeholder="05xxxxxxxx" aria-describedby="pf-phone-h pf-phone-e" required><span class="pfh" id="pf-phone-h">يقبل 05xxxxxxxx أو <span dir="ltr">+9665xxxxxxxx</span></span><span class="pfe" id="pf-phone-e" role="alert" hidden></span></div>
+   <div class="pfl"><label for="pf-job">المهنة</label><select id="pf-job" name="job" required>${pfOpts(PF_JOBS,p.job)}</select><input id="pf-jobo" name="jobOther" type="text" maxlength="40" placeholder="اكتب مهنتك (اختياري)" aria-label="المهنة الأخرى" value="${esc(p.jobOther||"")}" ${p.job==="أخرى"?"":"hidden"}></div>
+   <div class="pfl"><label for="pf-city">المدينة</label><select id="pf-city" name="city" required>${pfOpts(PF_CITIES,p.city)}</select><input id="pf-cityo" name="cityOther" type="text" maxlength="40" placeholder="اكتب مدينتك (اختياري)" aria-label="المدينة الأخرى" value="${esc(p.cityOther||"")}" ${p.city==="أخرى"?"":"hidden"}></div>
+   <p class="pfe" id="pf-err" role="alert" hidden></p>
+   <p class="pfp small">تُحفظ بياناتك في متصفحك على هذا الجهاز فقط، ولا تُرسل إلى أي جهة؛ المنصة بلا خادم.</p>
+   <div class="btns pfb2"><button class="btn pri" type="submit">${has?"حفظ التعديل":"احفظ وادخل"}</button><button class="btn ghost" type="button" data-pfskip="1">${has?"إلغاء":"تخطَّ الآن"}</button>${has?`<button class="btn ghost pfdel" type="button" data-pfdel="1">حذف بياناتي من هذا الجهاز</button>`:""}</div>
+  </form>`,$("#pfb"));
+  closeDlg.on=has?null:pfSkip;
+  const n=$("#pf-name");if(n&&!has)n.focus()}
+function pfSkip(){closeDlg.on=null;if(!pfHas()){PF={v:1,skipped:true,at:new Date().toISOString()};pfSave()}closeDlg();pfShell();if(curRoute()==="progress"||curRoute()==="home")render()}
+function pfErr(id,msg){const e=$("#"+id);if(!e)return;e.textContent=msg||"";e.hidden=!msg}
+function pfSubmit(f){const g=k=>(f.elements[k].value||"").trim();const name=g("name").replace(/\s+/g," "),ph=normPhone(g("phone")),job=g("job"),city=g("city");
+  pfErr("pf-phone-e","");pfErr("pf-err","");f.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));
+  const bad=[];if(name.length<2)bad.push(["pf-name","اكتب اسمك (حرفان على الأقل)."]);
+  if(!ph)bad.push(["pf-phone",g("phone")?"رقم الجوال غير صحيح. اكتبه 10 أرقام تبدأ بـ \u206605\u2069، أو بصيغة \u2066+9665\u2069 ثم 8 أرقام.":"اكتب رقم جوالك."]);
+  if(!job)bad.push(["pf-job","اختر مهنتك."]);if(!city)bad.push(["pf-city","اختر مدينتك."]);
+  if(bad.length){bad.forEach(([id])=>$("#"+id).setAttribute("aria-invalid","true"));const pm=bad.find(b=>b[0]==="pf-phone");if(pm)pfErr("pf-phone-e",pm[1]);
+    const rest=bad.filter(b=>b[0]!=="pf-phone").map(b=>b[1]);if(rest.length)pfErr("pf-err",rest.join(" "));$("#"+bad[0][0]).focus();return}
+  const now=new Date().toISOString(),had=pfHas();
+  PF={v:1,name,phone:ph,job,jobOther:job==="أخرى"?g("jobOther"):"",city,cityOther:city==="أخرى"?g("cityOther"):"",progressKey:KEY,at:(PF&&PF.at)||now,upd:now};
+  pfSave();closeDlg.on=null;closeDlg();pfShell();toast(had?"حُفظ التعديل":"أهلاً "+pfFirst()+"، حُفظت بياناتك");if(curRoute()==="progress"||curRoute()==="home")render()}
+function pfDelete(){PF={v:1,skipped:true,at:new Date().toISOString()};pfSave();closeDlg.on=null;closeDlg();pfShell();toast("حُذفت بياناتك من هذا الجهاز");if(curRoute()==="progress"||curRoute()==="home")render()}
+function pfShell(){const b=$("#pfb");if(!b)return;const h=pfHas();b.innerHTML=h?`<span class="pfi" aria-hidden="true">${esc(pfFirst().slice(0,1))}</span><span class="pft">${esc(pfFirst())}</span>`:`<span class="pfi" aria-hidden="true">+</span><span class="pft">بياناتي</span>`;
+  b.setAttribute("aria-label",h?`بياناتي: ${PF.name}. تعديل`:"أدخل بياناتك");b.classList.toggle("on",h)}
+function pfHome(){return `<p class="pfhi">${pfHas()?`أهلاً ${esc(pfFirst())}`:"تتدرب دون بيانات"}<button class="pflnk" data-pf="1">${pfHas()?"تعديل بياناتي":"أدخل بياناتي"}</button></p>`}
+function pfCard(){const h=pfHas();return `<section class="pfc" aria-labelledby="pfc-h"><div><h2 id="pfc-h">بياناتي</h2>${h?`<p class="pfrow"><b>${esc(PF.name)}</b><span>${esc(pfJob())}</span><span>${esc(pfCity())}</span><span dir="ltr" class="num">${esc(localPhone(PF.phone))}</span></p>`:`<p class="small muted">لم تُدخل بياناتك بعد. أدخلها متى شئت لتُربط بتقدمك على هذا الجهاز.</p>`}<p class="small muted">محفوظة في متصفحك على هذا الجهاز فقط، ولا تُرسل إلى أي جهة.</p></div><button class="btn sm ${h?"ghost":"pri"}" data-pf="1">${h?"تعديل بياناتي":"أدخل بياناتي"}</button></section>`}
 
 /* ---------- progress ---------- */
 function lessonScore(l){const ids=l.qs;const ok=ids.filter(i=>ST.ans[i]&&ST.ans[i].ok).length;const tried=ids.filter(i=>ST.ans[i]).length;return{ok,tried,n:ids.length,done:ok===ids.length}}
@@ -790,7 +867,7 @@ function renderShell(r){const cur=LMAP[r]?"lessons":(SYSMAP[r]||r==="sunk-cost"|
   $("#pg").innerHTML=`<span class="pgt">${o.pct}%</span><span class="pgm" aria-hidden="true"><i style="width:${o.pct}%"></i></span>`;
   document.documentElement.style.setProperty("--pgw",o.pct+"%");
   $("#pg").title=`التقدم: ${o.ok} من ${o.n} إجابة صحيحة`;$("#pg").setAttribute("aria-label",$("#pg").title);
-  msgBadge();
+  msgBadge();pfShell();
 }
 function renderChrome(){
   $("#cc").innerHTML=`<summary aria-label="بطاقة التواصل"><span class="d"></span><b>${SITE.short}</b><span>${SITE.cardRole}</span></summary>
@@ -832,7 +909,7 @@ function vHome(){
     <span class="kicker">CMA in Action</span>
     <h1>تتبّع تكلفة الإنتاج في SAP، من أرض المصنع إلى تقرير الانحراف</h1>
     <p class="lead">مسار عربي مجاني في محاسبة التكاليف الصناعية على SAP S/4HANA. تبدأ بأمر إنتاج ببيانات تدريبية محددة، وتحسب تكلفته، وتنفّذه في محاكاة تدريبية، ثم تفسّر انحرافه وتقفله بالترتيب الصحيح</p>
-    <div class="btns"><a class="btn pri" href="${nx?"#"+nx.id:"#intro"}">ابدأ التدريب</a><a class="btn" href="#sim">جرّب المحاكي</a><a class="btn" href="#systems">أنظمة التكاليف</a>${resume}</div>
+    <div class="btns"><a class="btn pri" href="${nx?"#"+nx.id:"#intro"}">ابدأ التدريب</a><a class="btn" href="#sim">جرّب المحاكي</a><a class="btn" href="#systems">أنظمة التكاليف</a>${resume}</div>${pfHome()}
     ${SIM_WARN}
   </section>
   ${grp("ابدأ",startT)}${grp("المفضلة",favT)}${grp("آخر ما فُتح",recT)}
@@ -965,6 +1042,7 @@ function vProgress(){
   const simRows=Object.entries(SIMS).map(([k,v])=>({k,t:v.t,d:Object.keys(SS(k).done).length,n:k==="order"?8:k==="std"?3:2}));
   return `<div class="view">${pageHead([["تقدمي"]])}<section><span class="kicker">تقدمي</span><h1>أين وصلت</h1>
   <p class="muted small">يُحفظ تقدمك في هذا المتصفح فقط</p>
+  ${pfCard()}
   <div class="stats"><div class="stat"><span class="v num">${done}/${LESSONS.length}</span><span class="k">دروس مكتملة</span></div>
   <div class="stat"><span class="v num">${ok}/${all.length}</span><span class="k">إجابات صحيحة</span></div>
   <div class="stat"><span class="v num">${Math.round(ok/all.length*100)}%</span><span class="k">نسبة الإكمال · حاولت ${tried} سؤالاً</span></div></div>
@@ -1476,7 +1554,7 @@ function tcGo(){const raw=(val("tc")||"").trim().toUpperCase().replace(/\s+/g,""
 /* ---------- dialogs: value help, messages, shortcuts ---------- */
 let VHT=null,LASTF=null;
 function openDlg(title,body,ret){LASTF=ret||document.activeElement;const d=$("#dlg");d.innerHTML=`<div class="dlgc" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div class="dlgh"><h3 id="dlgt">${title}</h3><button class="x" data-close="1" aria-label="إغلاق (Esc)">✕</button></div><div class="dlgb">${body}</div></div>`;d.hidden=false;const f=d.querySelector(".vhi,button.x");if(f)f.focus()}
-function closeDlg(){const d=$("#dlg");if(d.hidden)return;d.hidden=true;d.innerHTML="";if(LASTF&&document.contains(LASTF))LASTF.focus()}
+function closeDlg(){const d=$("#dlg");if(d.hidden)return;if(closeDlg.on){const f=closeDlg.on;closeDlg.on=null;f();return}d.hidden=true;d.innerHTML="";if(LASTF&&document.contains(LASTF))LASTF.focus()}
 function openVH(id){VHT=id;const list=id==="tc"?vhTc():VH[id];if(!list)return;
   openDlg("مساعدة القيم F4 · قيم تدريبية",`<p class="small muted">اختر قيمة لتُدخلها في الحقل. القيم من بيانات المنصة أو أمثلة SAP، وليست بيانات نظام فعلي</p><ul class="vhl" role="listbox">${list.map((v,i)=>`<li><button class="vhi" role="option" data-vhv="${esc(v[0])}"><b class="num">${esc(v[0])}</b><span>${esc(v[1])} ${rf(v[2]||"")}</span></button></li>`).join("")}</ul>`,document.getElementById(id))}
 function pickVH(v){const el=document.getElementById(VHT);closeDlg();if(!el)return;el.value=v;el.dispatchEvent(new Event("change",{bubbles:true}));el.focus()}
@@ -1515,7 +1593,7 @@ window.addEventListener("resize",setShellH);
 document.addEventListener("click",e=>{
   if(!e.target.closest(".cmdw")){const b=$("#sr");if(b&&!b.hidden){b.hidden=true;$("#cmd").setAttribute("aria-expanded","false")}}
   if(e.target.id==="dlg"){closeDlg();return}
-  const t=e.target.closest("[data-q],[data-qn],[data-copy],[data-tab],[data-step],[data-act],[data-tcgo],[data-simreset],[data-sim],[data-reset],[data-fav],[data-back],[data-jump],[data-alv],[data-f4],[data-vhv],[data-close],[data-mp],[data-mpclear],[data-keys],[data-sri],[data-hint],[data-stepnav],[data-search],[data-resume],[data-resetdlg],[data-resetok],[data-rq],[data-rqn],[data-revnext],[data-boxdel]");if(!t)return;
+  const t=e.target.closest("[data-q],[data-qn],[data-copy],[data-tab],[data-step],[data-act],[data-tcgo],[data-simreset],[data-sim],[data-reset],[data-fav],[data-back],[data-jump],[data-alv],[data-f4],[data-vhv],[data-close],[data-mp],[data-mpclear],[data-keys],[data-sri],[data-hint],[data-stepnav],[data-search],[data-resume],[data-resetdlg],[data-resetok],[data-rq],[data-rqn],[data-revnext],[data-boxdel],[data-pf],[data-pfskip],[data-pfdel]");if(!t)return;
   const d=t.dataset;
   if(d.q){answer(d.q,Number(d.o))}
   else if(d.qn){answer(d.qn,val("in-"+d.qn))}
@@ -1547,11 +1625,14 @@ document.addEventListener("click",e=>{
   else if(d.rq){reviewAnswer(d.rq,Number(d.o))}
   else if(d.rqn){reviewAnswer(d.rqn,val("rin-"+d.rqn))}
   else if(d.revnext){REV=null;render();const c=document.querySelector(".rv");if(c)c.scrollIntoView({block:"nearest"})}
+  else if(d.pf){openProfile(false)}
+  else if(d.pfskip){pfSkip()}
+  else if(d.pfdel){pfDelete()}
   else if(d.boxdel){delete ST.box[d.boxdel];save();render();renderShell(curRoute());toast("حُذف من الصندوق")}
 });
 document.addEventListener("keydown",e=>{const t=e.target,typing=/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName);
   if(e.key==="Escape"){if(!$("#dlg").hidden){closeDlg();return}const b=$("#sr");if(!b.hidden){b.hidden=true;$("#cmd").setAttribute("aria-expanded","false");$("#cmd").blur()}$("#shell").classList.remove("srch");return}
-  if(!$("#dlg").hidden){if(e.key==="Tab"){const f=[...$("#dlg").querySelectorAll("button")];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}return}
+  if(!$("#dlg").hidden){if(e.key==="Tab"){const f=[...$("#dlg").querySelectorAll("button,input:not([hidden]),select,a[href]")];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}return}
   if(t.id==="cmd"){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!SR.length)return;SRI=(SRI+(e.key==="ArrowDown"?1:-1)+SR.length)%SR.length;document.querySelectorAll(".sri").forEach(x=>{const on=Number(x.dataset.sri)===SRI;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});$("#cmd").setAttribute("aria-activedescendant","sr-"+SRI);const el=$("#sr-"+SRI);if(el)el.scrollIntoView({block:"nearest"})}
     else if(e.key==="Enter"){e.preventDefault();const raw=t.value.trim().toUpperCase().replace(/\s+/g,"");if(openTcode(raw)){t.value="";$("#sr").hidden=true;t.blur();return}if(SRI>=0)openSR(SRI)}return}
   if(e.key==="F4"){e.preventDefault();if(t.id&&(VH[t.id]||t.id==="tc"))openVH(t.id);return}
@@ -1576,9 +1657,13 @@ document.addEventListener("change",e=>{const t=e.target;const m={cc1:"country",c
   else if(t.id==="ls"){LF.st=t.value;$("#lal").innerHTML=lessonALV()}
   else if(t.id==="gl1"){GL=t.value;$("#gl").innerHTML=glossList()}
   else if(t.id==="rc"){RC=t.value;$("#rgl").innerHTML=regList()}
+  else if(t.id==="pf-job"||t.id==="pf-city"){const o=$("#"+t.id+"o");if(o){o.hidden=t.value!=="أخرى";if(!o.hidden)o.focus()}}
   else if(t.id==="o-pc"){SS("order").pc=t.value;save();$("#simbox").innerHTML=simBox()}});
 document.addEventListener("focusin",e=>{if(e.target.id==="cmd"&&e.target.value.trim())renderSR()});
+document.addEventListener("submit",e=>{if(e.target.id==="pff"){e.preventDefault();pfSubmit(e.target)}});
+document.addEventListener("input",e=>{if(e.target.id==="pf-phone"&&!$("#pf-phone-e").hidden&&normPhone(e.target.value)){pfErr("pf-phone-e","");e.target.removeAttribute("aria-invalid")}});
 renderChrome();setShellH();route();
+if(!PF)openProfile(true);
 </script>
 </body>
 </html>
